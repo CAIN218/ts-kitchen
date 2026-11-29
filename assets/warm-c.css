@@ -2012,3 +2012,22 @@ html[data-warm="c"] .wc-car .car-s:not(#_):not(#_){scroll-snap-align:center;flex
   html[data-warm="c"] .wrap.about:not(#_):not(#_):not(#_) .wc-car .car-dots{flex:none}
   html[data-warm="c"] .wrap.about:not(#_):not(#_):not(#_){column-gap:clamp(16px,2vw,32px)!important}
 }
+/* 23回目：店舗写真の帯（.wc-car.strip）。横長 4:3 を画面の端から端まで並べる。PC 3枚・タブレット 2枚・スマホ 1枚＋両隣 */
+html[data-warm="c"] section.blk:has(.wc-car.strip){overflow-x:clip}
+html[data-warm="c"] .wrap.about .about-ph.wc-car.strip:not(#_):not(#_):not(#_):not(#_){display:block!important;width:100vw!important;max-width:none!important;margin:0 0 0 calc(50% - 50vw)!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;overflow:hidden!important;background:none!important;align-self:start!important;position:relative}
+html[data-warm="c"] .wc-car.strip .car-track:not(#_):not(#_):not(#_){display:flex;gap:var(--gap,16px);overflow:visible;padding:0!important;height:auto;scroll-snap-type:none;touch-action:pan-y;cursor:grab;will-change:transform;user-select:none;-webkit-user-select:none;outline-offset:-4px}
+html[data-warm="c"] .wc-car.strip .car-track:active{cursor:grabbing}
+html[data-warm="c"] .wc-car.strip .car-s:not(#_):not(#_):not(#_){flex:0 0 var(--sw,86vw)!important;width:var(--sw,86vw);height:auto!important;aspect-ratio:4/3!important;margin:0}
+html[data-warm="c"] .wc-car.strip .car-s img{pointer-events:none;-webkit-user-drag:none}
+html[data-warm="c"] .wc-car.strip .car-dots:not(#_):not(#_):not(#_){margin-top:14px}
+/* 並び：スマホ・タブレットは 見出し → 導入文 → 写真の帯 → 3項目。PC は 上段に 見出し・導入文（左）と 3項目（右）、下段に写真の帯 */
+@media(max-width:1023px){
+  html[data-warm="c"] .wrap.about:has(.wc-car.strip):not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"h2" "lead" "ph" "pts"!important;grid-template-rows:none!important}
+  html[data-warm="c"] .wrap.about:has(.wc-car.strip):not(#_):not(#_):not(#_) .about-ph.wc-car.strip{margin-bottom:32px!important}
+  html[data-warm="c"] .wrap.about:has(.wc-car.strip):not(#_):not(#_):not(#_) .lead{margin-bottom:28px!important}
+}
+@media(min-width:1024px){
+  html[data-warm="c"] .wrap.about:has(.wc-car.strip):not(#_):not(#_):not(#_){grid-template-columns:minmax(0,5fr) minmax(0,6fr)!important;grid-template-areas:"h2 pts" "lead pts" "ph ph"!important;grid-template-rows:auto 1fr auto!important;column-gap:clamp(40px,5vw,96px)!important}
+  html[data-warm="c"] .wrap.about:has(.wc-car.strip):not(#_):not(#_):not(#_) .lead{margin:0 0 48px!important}
+  html[data-warm="c"] .wrap.about:has(.wc-car.strip):not(#_):not(#_):not(#_) .points{margin:8px 0 48px!important}
+}
