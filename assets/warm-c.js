@@ -218,7 +218,7 @@
    送りはなめらかに（自前のイージングで動かし、その間だけ scroll-snap を外す）。触っている間・操作の直後・画面外・タブが裏の時は止める */
 (function(){
   var d=document,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  [].forEach.call(d.querySelectorAll('.wc-car'),function(car){
+  [].forEach.call(d.querySelectorAll('.wc-car:not(.strip)'),function(car){
     var tr=car.querySelector('.car-track'),dots=car.querySelector('.car-dots'),en=(d.documentElement.getAttribute('lang')||'').indexOf('en')===0;
     function slides(){return [].slice.call(tr.querySelectorAll('.car-s'))}
     function build(){dots.innerHTML='';slides().forEach(function(s,k){var b=d.createElement('button');b.type='button';b.className='car-dot';
@@ -252,3 +252,53 @@
 })();
 
 /* 21c回目（yuga 2026-11-26）：ファーストビューは触ってもスクロールでき、動き（2秒）は止めずに最後まで再生する（ロック・スキップなし） */
+
+/* 23回目（yuga「カルーセルがスクエアなのを変えたい。3枚表示させる版を」）：店舗写真を横長で横に並べ、PC は3枚・タブレットは2枚・スマホは1枚（両隣が少し見える）。
+   画面の端から端まで帯のように並べ、終わりなく1枚ずつ送る（前後に複製を置いて、端に来たら気づかれないように位置を戻す）。
+   指・マウスのドラッグ、丸、← → キーで操作。4.5秒ごとに自動送り。触っている間・操作の直後・画面外・タブが裏の時・動きを減らす設定では止める */
+(function(){
+  var d=document,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [].forEach.call(d.querySelectorAll('.wc-car.strip'),function(car){
+    var tr=car.querySelector('.car-track'),dots=car.querySelector('.car-dots'),en=(d.documentElement.getAttribute('lang')||'').indexOf('en')===0;
+    var orig=[].slice.call(tr.querySelectorAll('.car-s')),n=0,cur=0,busy=false,GAP=0,sw=0,base=0;
+    function per(){var w=innerWidth;return w>=1024?3:w>=768?2:1}
+    function measure(){var wrap=car.parentElement,cs=getComputedStyle(wrap),r=wrap.getBoundingClientRect(),cr=car.getBoundingClientRect();
+      var inner=r.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),left=r.left+parseFloat(cs.paddingLeft)-cr.left,p=per();
+      GAP=p===1?10:16;sw=p===1?inner*.86:(inner-GAP*(p-1))/p;base=p===1?left+(inner-sw)/2:left;car.style.setProperty('--sw',sw+'px');car.style.setProperty('--gap',GAP+'px')}
+    function x(i){return base-(i+n)*(sw+GAP)}
+    function place(anim){tr.style.transition=anim&&!reduce?'transform .9s cubic-bezier(.65,0,.35,1)':'none';tr.style.transform='translate3d('+x(cur)+'px,0,0)'}
+    function upd(){var k=((cur%n)+n)%n;[].forEach.call(dots.children,function(b,j){if(j===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+    function go(i){if(!n)return;cur=i;busy=true;place(true);upd();if(reduce)done()}
+    function done(){busy=false;if(cur<0||cur>=n){cur=((cur%n)+n)%n;place(false);void tr.offsetWidth}}
+    tr.addEventListener('transitionend',function(e){if(e.target===tr)done()});
+    function setup(){
+      orig=orig.filter(function(s){var im=s.querySelector('img');return s.isConnected&&!(im&&im.complete&&im.naturalWidth===0)});
+      [].forEach.call(tr.querySelectorAll('.car-s'),function(s){s.remove()});n=orig.length;if(!n)return;
+      var pre=d.createDocumentFragment(),post=d.createDocumentFragment();
+      orig.forEach(function(s){var a=s.cloneNode(true),b=s.cloneNode(true);[a,b].forEach(function(c){c.setAttribute('aria-hidden','true');c.setAttribute('inert','');c.removeAttribute('role');c.removeAttribute('aria-label')});pre.appendChild(a);post.appendChild(b)});
+      tr.appendChild(pre);orig.forEach(function(s){tr.appendChild(s)});tr.appendChild(post);
+      dots.innerHTML='';orig.forEach(function(s,k){var b=d.createElement('button');b.type='button';b.className='car-dot';b.setAttribute('aria-label',en?('Photo '+(k+1)):((k+1)+'枚目の写真'));
+        b.addEventListener('click',function(){pauseFor(8000);var c=((cur%n)+n)%n;go(cur+(k-c))});dots.appendChild(b)});
+      measure();cur=Math.min(cur,n-1);place(false);upd()}
+    /* 読めない写真（WordPress 側の画像など）は外してから並べ直す */
+    var pend=orig.map(function(s){var im=s.querySelector('img');if(!im||im.complete)return Promise.resolve();return new Promise(function(r){im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true});setTimeout(r,4000)})});
+    orig.forEach(function(s){var im=s.querySelector('img');if(im)im.loading='eager'});
+    setup();Promise.all(pend).then(function(){var bad=orig.some(function(s){var im=s.querySelector('img');return im&&im.complete&&im.naturalWidth===0});if(bad)setup()});
+    addEventListener('resize',function(){measure();place(false)});
+    /* ドラッグ・スワイプ */
+    var sx=0,sy=0,dx=0,drag=false,lock=null;
+    tr.addEventListener('pointerdown',function(e){if(busy)return;drag=true;lock=null;sx=e.clientX;sy=e.clientY;dx=0;pauseFor(8000)});
+    addEventListener('pointermove',function(e){if(!drag)return;dx=e.clientX-sx;var dy=e.clientY-sy;if(lock===null&&(Math.abs(dx)>6||Math.abs(dy)>6))lock=Math.abs(dx)>Math.abs(dy);
+      if(lock){tr.style.transition='none';tr.style.transform='translate3d('+(x(cur)+dx)+'px,0,0)'}});
+    function end(){if(!drag)return;drag=false;if(lock&&Math.abs(dx)>40){var k=Math.max(1,Math.round(Math.abs(dx)/(sw+GAP)));go(cur+(dx<0?k:-k))}else if(lock)place(true)}
+    addEventListener('pointerup',end);addEventListener('pointercancel',end);
+    tr.addEventListener('click',function(e){if(Math.abs(dx)>6){e.preventDefault();e.stopPropagation()}},true);
+    tr.addEventListener('dragstart',function(e){e.preventDefault()});
+    car.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();pauseFor(8000);if(!busy)go(cur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();pauseFor(8000);if(!busy)go(cur-1)}});
+    var hold=false,seen=false,resume=0;function pauseFor(ms){resume=Date.now()+ms}
+    if(!reduce){setInterval(function(){if(hold||drag||!seen||d.hidden||Date.now()<resume||busy)return;go(cur+1)},4500);
+      if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting},{threshold:.4}).observe(car);else seen=true;
+      car.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hold=true});car.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hold=false});
+      car.addEventListener('focusin',function(){hold=true});car.addEventListener('focusout',function(){hold=false})}
+  });
+})();

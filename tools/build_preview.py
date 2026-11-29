@@ -31,7 +31,7 @@ def sub1(pat, rep, s, **kw):
     assert c == 1, pat
     return n
 
-WARM_V = '20261126h'
+WARM_V = '20261129a'
 WARM_NAME = {'a': ('白い食卓', 'Light'), 'b': ('黒板と赤い扉', 'Chalkboard'), 'c': ('紺の誌面', 'Navy')}
 def warm(x, look, name, lang, up, rel):
     """Warm Editorial のデモ用。文言は変えず、上乗せCSS・data属性・デモの切り替え（フッター最下部）だけを足す。
@@ -510,7 +510,7 @@ for name in PAGES:
                         c = f'<figcaption>{cap}</figcaption>' if cap else ''
                         return (f'<figure class="car-s" role="group" aria-roledescription="slide" aria-label="{i + 1} / {len(slides)}">'
                                 f'<img src="{u}"{wh}{hqa} alt="{alt}" loading="{"eager" if i == 0 else "lazy"}" decoding="async" data-car-img>{c}</figure>')
-                    car = (f'<div class="about-ph r3 wc-car" role="region" aria-roledescription="carousel" aria-label="{T("店舗の写真", "Restaurant photos")}">'
+                    car = (f'<div class="about-ph r3 wc-car strip" role="region" aria-roledescription="carousel" aria-label="{T("店舗の写真", "Restaurant photos")}">'
                            f'<div class="car-track" tabindex="0">' + ''.join(slide(i, sl) for i, sl in enumerate(slides)) + '</div>'
                            f'<div class="car-dots"></div></div>')
                     x, n = re.subn(r'<div class="about-ph r3"><img class="a1" [^>]*></div>', lambda m: car, x, count=1)
