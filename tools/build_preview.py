@@ -1,4 +1,4 @@
-"""src/ の5ページから、プレビュー split/（日本語 / 、英語 /en/）を作る。
+"""src/ の5ページから、デモ warm-c/（日本語 / 、英語 /en/）を作る（split/ は 2026-11-29 に廃止）。
 読み込むCSS・JS（renew〜renew14 の改修分）はすべて assets/ の中にある。ほかのデモは 2026-11-22 yuga の指示で削除（git の履歴から戻せる）。
 本文・リンク・フォームの送信先は元ページのまま。"""
 import re, pathlib, os, sys
@@ -287,7 +287,7 @@ for name in PAGES:
     h = h.replace('</body>', '<script src="form.js?v=' + V + '"></script></body>', 1)
     # ── 日本語・英語を別URLに分けた版（split/）：/ と /en/ の2系統。公開サイトと同じ並びのフォルダで、リンクは相対パス ──
     #    Warm Editorial のデモ（warm-a/ 白い食卓、warm-b/ 黒板と赤い扉、warm-c/ 紺の誌面）も、同じページに上乗せCSSとHTML変換（warm()）を足して作る（2026-11-24。yuga が選ぶまで src/ には入れない）
-    for out, look in (('split', None), ('warm-c', 'c')):  # 2026-11-29 yuga「いらないページ消しちゃって」：使わなくなった案A（warm-a）・案B（warm-b）は作らない
+    for out, look in (('warm-c', 'c'),):  # 2026-11-29 yuga「いらないページ消しちゃって」「splitも」：案A・案B・split/ のプレビューは作らない（warm-c だけ）  # 2026-11-29 yuga「いらないページ消しちゃって」：使わなくなった案A（warm-a）・案B（warm-b）は作らない
         for lang in ('ja', 'en'):
             d = root/out/(('en'/pathlib.Path(LS.SLUG[name])) if lang == 'en' else pathlib.Path(LS.SLUG[name]))
             def rel(page, l, _d=d, _o=out):
@@ -308,7 +308,7 @@ for name in PAGES:
             x = LS.fix_links(x, lang, rel)
             x = re.sub(r'(href|src)=(\\?["\'])(renew\d*\.(?:css|js)|form\.js)', lambda m: f'{m.group(1)}={m.group(2)}{up}assets/{m.group(3)}', x)
             x = x.replace('../src/', up + 'src/')
-            x = x.replace('</head>', f'<link rel="stylesheet" href="{up}split/stores.css?v=20261122a"></head>', 1)
+            x = x.replace('</head>', f'<link rel="stylesheet" href="{up}assets/stores.css?v=20261122a"></head>', 1)
             x = x.replace(r"(\.\.\/src\/)?images\/", r"(\.\.\/)*(src\/)?images\/")
             title, desc = (None, None)
             if lang == 'en':

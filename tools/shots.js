@@ -2,7 +2,7 @@
 /* QA 用の撮影スクリプト（Playwright。環境に入っているものを使い、追加のインストールはしない）
    使い方（リポジトリの一番上で）:
      node tools/shots.js --site warm-c --pages index,menu --widths 375,390 --langs ja,en --out /mnt/project-files/<作業>/shots/qa
-   省略時: --site split  --pages index,menu,about,consulting,media  --widths 375,390,430,768,1440  --langs ja,en
+   省略時: --site warm-c  --pages index,menu,about,consulting,media  --widths 375,390,430,768,1440  --langs ja,en
    オプション: --query "fv=2&bg=b"（URL に付けて撮る） --top（ファーストビューだけ撮る。省略時はページ全体） --drawer（SP幅でメニューを開いた状態も撮る）
    出力: {out}/{page}-{lang}-{width}.png と {out}/report.json。
    各画面で、横スクロール（はみ出し）、コンソールのエラー、読み込めなかったローカルのファイルを記録し、最後に一覧を表示する。
@@ -13,7 +13,7 @@ let pw; try { pw = require('playwright'); } catch (e) { pw = require('/opt/node-
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > -1 ? process.argv[i + 1] : d; };
 const flag = k => process.argv.includes('--' + k);
 const ROOT = path.resolve(__dirname, '..');
-const site = arg('site', 'split');
+const site = arg('site', 'warm-c');
 const pages = arg('pages', 'index,menu,about,consulting,media').split(',');
 const widths = arg('widths', '375,390,430,768,1440').split(',').map(Number);
 const langs = arg('langs', 'ja,en').split(',');
