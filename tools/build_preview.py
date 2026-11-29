@@ -58,8 +58,6 @@ def warm(x, look, name, lang, up, rel):
           + ' / '.join(
               (f'<b aria-current="true">{lab}</b>' if k == look else f'<a href="{up}{d}/{cur_path(name, lang)}">{lab}</a>')
               for k, d, lab in (('split', 'split', '今のデザイン' if lang == 'ja' else 'Current'),
-                                ('a', 'warm-a', 'A ' + WARM_NAME['a'][0 if lang == 'ja' else 1]),
-                                ('b', 'warm-b', 'B ' + WARM_NAME['b'][0 if lang == 'ja' else 1]),
                                 ('c', 'warm-c', 'C ' + WARM_NAME['c'][0 if lang == 'ja' else 1])))
           + '</p>')
     if look == 'c':
@@ -289,7 +287,7 @@ for name in PAGES:
     h = h.replace('</body>', '<script src="form.js?v=' + V + '"></script></body>', 1)
     # ── 日本語・英語を別URLに分けた版（split/）：/ と /en/ の2系統。公開サイトと同じ並びのフォルダで、リンクは相対パス ──
     #    Warm Editorial のデモ（warm-a/ 白い食卓、warm-b/ 黒板と赤い扉、warm-c/ 紺の誌面）も、同じページに上乗せCSSとHTML変換（warm()）を足して作る（2026-11-24。yuga が選ぶまで src/ には入れない）
-    for out, look in (('split', None), ('warm-a', 'a'), ('warm-b', 'b'), ('warm-c', 'c')):
+    for out, look in (('split', None), ('warm-c', 'c')):  # 2026-11-29 yuga「いらないページ消しちゃって」：使わなくなった案A（warm-a）・案B（warm-b）は作らない
         for lang in ('ja', 'en'):
             d = root/out/(('en'/pathlib.Path(LS.SLUG[name])) if lang == 'en' else pathlib.Path(LS.SLUG[name]))
             def rel(page, l, _d=d, _o=out):
