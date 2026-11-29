@@ -2,8 +2,8 @@
 
 ## リポジトリ
 - `src/`：本番（WordPress）用の元データ。`tools/build_wp.py` で `wp/` を作る。
-- `split/`：新デザインのプレビュー（日本語 `split/`、英語 `split/en/`）。`python3 tools/build_preview.py` で `src/` から作り直す。共通のCSS・JSは `assets/`。
-- 生成されたHTML（`split/`、`wp/`）は手で直さず、元を直して作り直す。
+- `warm-c/`：採用デザイン（紺の誌面）のデモ（日本語 `warm-c/`、英語 `warm-c/en/`）。`python3 tools/build_preview.py` のあと `python3 tools/build_products_demo.py` を2回で `src/` から作り直す。共通のCSS・JSは `assets/`。（`split/` は 2026-11-29 に廃止）
+- 生成されたHTML（`warm-c/`、`wp/`）は手で直さず、元を直して作り直す。
 
 ## 守ること
 - 公開中サイトの文章・数字・名前・アレルギー表記・画像は変えない。食い違いは「要確認事項」として報告する。
