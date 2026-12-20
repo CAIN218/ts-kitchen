@@ -10,7 +10,7 @@ import html as _html
 import phrase
 R = pathlib.Path(__file__).resolve().parent.parent
 C = R / "warm-c"
-V = "20261221c"
+V = "20261221d"
 
 # 商品の文章（日本語はお店から届いたもの。書き換えない）
 CONTENT = json.loads((R / "tools" / "products_content.json").read_text(encoding="utf-8"))
@@ -28,7 +28,10 @@ def main_html(lang, up):
     esc = lambda s: _html.escape(s, quote=True)
     ps = lambda c: "".join(f'<p class="pd-tx">{esc(p)}</p>' for p in c["p"])
     ul = lambda cls, xs: f'<ul class="{cls}">' + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>"
-    slot = lambda k, n: f'<div class="pd-slot" data-slot="{k}" role="img" aria-label="{n}"{slot_style(k, up)}></div>'
+    def slot(k, n):
+        """写真が無い間の空の枠は、読み上げの対象にしない。"""
+        st = slot_style(k, up)
+        return f'<div class="pd-slot" data-slot="{k}" ' + (f'role="img" aria-label="{n}"{st}' if st else 'aria-hidden="true"') + '></div>'
     mix, hot = CONTENT["mix"][lang], CONTENT["hotsauce"][lang]
     lis = "".join(f'<li class="pd-item">{slot(k, n)}<h3 class="pd-name">{n}</h3></li>' for k, n in (
         ("tempura", t("天ぷら粉", "Tempura batter mix")), ("karaage", t("唐揚げ粉", "Karaage mix")), ("takoyaki", t("たこ焼き粉", "Takoyaki mix"))))

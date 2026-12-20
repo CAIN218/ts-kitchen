@@ -564,7 +564,7 @@ for name in PAGES:
                     x = re.sub(r'(<div class="hero-in">\n?\s*)(<h1 .*?</h1>)(.*?)(<div class="fv8-panel">)', lambda m: m.group(1) + m.group(3) + m.group(4) + m.group(2), x, count=1, flags=re.S)
             if look == 'c' and lang == 'en':
                 # 2026-12-21（yuga）：英語のボタンをそろえる（予約は Book a table、メニューは View menu）
-                for a_, b_ in (('>Make a reservation<', '>Book a table<'), ('>Book<', '>Book a table<'), ('>See the menu<', '>View menu<')):
+                for a_, b_ in (('>Make a reservation<', '>Book a table<'), ('>Book<', '>Book a table<'), ('>See the menu<', '>View menu<'), ('aria-label="メニュー"', 'aria-label="Menu"')):
                     x = x.replace(a_, b_)
             d.mkdir(parents=True, exist_ok=True)
             (d/'index.html').write_text(x, encoding='utf-8')
