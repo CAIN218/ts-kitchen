@@ -125,7 +125,7 @@
   });
 })();
 /* 13回目：FV の帯とヘッダーは、写真の表示と文字の読み込みが済んでから動かす（途中で読み込みが重なると、がくっと止まるため）。最大 1.2 秒待つ */
-(function(){var r=document.documentElement;if(r.getAttribute('data-fv')!=='8'||!document.querySelector('.fv8-panel')){r.classList.remove('fv-wait');return}r.classList.add('fv-wait');
+(function(){var r=document.documentElement;if(r.getAttribute('data-fv')!=='8'||!document.querySelector('.fv8-panel')){r.classList.remove('fv-wait');return} /* fv-wait は head で付けてある。ここで付け直すと、読み込みが遅い時に動き出した写真がまた止まる */
   var done=false,go=function(){if(done)return;done=true;requestAnimationFrame(function(){r.classList.remove('fv-wait')})};
   var im=document.querySelector('.fvx-band img'),ps=[];if(im&&im.decode)ps.push(im.decode().catch(function(){}));if(document.fonts&&document.fonts.ready)ps.push(document.fonts.ready);
   Promise.all(ps).then(go);setTimeout(go,1200);
