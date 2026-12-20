@@ -7,13 +7,12 @@
 - 店舗の住所・電話はフッター（既存）から読み取って使う（書き写さない）"""
 import re, json, pathlib
 import html as _html
-import phrase
+import phrase, news
 R = pathlib.Path(__file__).resolve().parent.parent
 C = R / "warm-c"
-V = "20261221e"
+V = "20261221h"
 
 # 商品の文章（日本語はお店から届いたもの。書き換えない）
-NEWS = json.loads((R / "tools" / "news.json").read_text(encoding="utf-8"))["items"]
 CONTENT = json.loads((R / "tools" / "products_content.json").read_text(encoding="utf-8"))
 
 NAV = {"ja": ("商品", "会社概要", "卸売・お取り扱い"), "en": ("Products", "About us", "Wholesale")}
@@ -21,21 +20,6 @@ NAV = {"ja": ("商品", "会社概要", "卸売・お取り扱い"), "en": ("Pro
 # 商品の写真（ファイル, 幅, 高さ）。ホットソースと天ぷら粉はトップと同じ写真。唐揚げ粉・たこ焼き粉はパッケージの画像（日英とも同じ。2026-12-21 yuga）
 PHOTO = {"hotsauce": ("src/images/hotsauce.png", 0, 0), "tempura": ("src/images/tempura-mix.png", 0, 0),
          "karaage": ("assets/img/products/karaage-pack.jpg", 800, 1000), "takoyaki": ("assets/img/products/takoyaki-pack-front.jpg", 800, 1000)}
-
-def news(lang):
-    """トップの「お知らせ」。新しい順に3件。"""
-    MON = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
-    def day(s):
-        p = [int(v) for v in s.split("-")]
-        if lang == "ja": return "".join(f"{v}{u}" for v, u in zip(p, "年月日"))
-        return str(p[0]) if len(p) == 1 else f"{MON[p[1] - 1]} " + (f"{p[2]}, " if len(p) > 2 else "") + str(p[0])
-    li = ""
-    for n in sorted(NEWS, key=lambda n: n["date"], reverse=True)[:3]:
-        t = _html.escape(n[lang], quote=False)
-        if n.get("url"): t = f'<a href="{_html.escape(n["url"])}">{t}</a>'
-        li += f'<li><time datetime="{n["date"]}">{day(n["date"])}</time><p><span lang="{lang}">{t}</span></p></li>'
-    return (f'<section class="news" id="news" aria-labelledby="news-h"><div class="wrap"><h2 id="news-h"><span lang="{lang}">'
-            f'{"お知らせ" if lang == "ja" else "News"}</span></h2><ul>{li}</ul></div></section>\n')
 
 
 def main_html(lang, up):
@@ -87,30 +71,43 @@ def main_html(lang, up):
 
 HEAD_JS = ('<script>document.documentElement.setAttribute("data-bg","b")</script>')
 
-def make_page(lang):
+def shell(lang, page, main, title, desc, css):
+    """お問い合わせのページをひな形に、<main>・題名・説明・CSS だけを差し替えたページを作る（商品、お知らせ一覧）。main は (up, ひな形) を受け取って <main> を返す関数"""
     up = "../../" if lang == "ja" else "../../../"
     src = (C / ("media" if lang == "ja" else "en/media") / "index.html").read_text(encoding="utf-8")
-    html = re.sub(r'<main id="top">.*?</main>', lambda m: main_html(lang, up), src, flags=re.S)
+    html = re.sub(r'<main id="top">.*?</main>', lambda m: main(up, src), src, flags=re.S)
     t = (lambda a, b: a if lang == "ja" else b)
-    html = re.sub(r"<title>.*?</title>", t("<title>商品｜Gluten Free T's Kitchen</title>", "<title>Products | Gluten Free T's Kitchen</title>"), html)
-    html = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % t(
-        "Gluten Free T's Kitchen のオリジナル商品（天ぷら粉、ホットソースほか）のご紹介。販売は店頭のみ。卸売・お取り扱いのご相談も受け付けています。",
-        "Original products from Gluten Free T's Kitchen: tempura batter mix, hot sauce and more. Sold in store only. Wholesale inquiries welcome."), html)
-    html = html.replace('data-page="media"', 'data-page="products"')
+    html = re.sub(r"<title>.*?</title>", lambda m: f"<title>{title}</title>", html)
+    html = re.sub(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{desc}">', html)
+    html = html.replace('data-page="media"', f'data-page="{page}"')
     # 背景・FV の小さなスクリプト（トップの wc-fv は読まない）
     html = re.sub(r'<script>\(function\(\)\{var r=document\.documentElement,q=new URLSearchParams.*?</script>', lambda m: HEAD_JS, html, count=1, flags=re.S)
-    html = re.sub(r'(<link rel="stylesheet" href="[./]*assets/warm-c\.css[^"]*">)', r'\1<link rel="stylesheet" href="%sassets/products.css?v=%s">' % (up, V), html, count=1)
+    html = re.sub(r'(<link rel="stylesheet" href="[./]*assets/warm-c\.css[^"]*">)', r'\1<link rel="stylesheet" href="%sassets/%s?v=%s">' % (up, css, V), html, count=1)
     # ナビの現在地（お問い合わせ → 商品）
     html = html.replace(' class="on" aria-current="page"', "").replace(' aria-current="page"', "")
-    html = html.replace(f'<a href="../products/"><span lang="{lang}">{NAV[lang][0]}</span></a>',
-                        f'<a href="./" aria-current="page"><span lang="{lang}">{NAV[lang][0]}</span></a>')
+    if page == "products":
+        html = html.replace(f'<a href="../products/"><span lang="{lang}">{NAV[lang][0]}</span></a>',
+                            f'<a href="./" aria-current="page"><span lang="{lang}">{NAV[lang][0]}</span></a>')
     # お問い合わせのリンク（ひな形では ./ になっている）を media へ
     html = re.sub(r'<a href="\./"><span lang="%s">(%s)</span></a>' % (lang, t("お問い合わせ", "Contact")), r'<a href="../media/"><span lang="%s">\1</span></a>' % lang, html)
     if lang == "ja":
-        html = html.replace('href="../en/media/"', 'href="../en/products/"')
+        html = html.replace('href="../en/media/"', f'href="../en/{page}/"')
     else:
-        html = html.replace('href="../../media/"', 'href="../../products/"')
+        html = html.replace('href="../../media/"', f'href="../../{page}/"')
     return html
+
+def make_page(lang):
+    t = (lambda a, b: a if lang == "ja" else b)
+    return shell(lang, "products", lambda up, src: main_html(lang, up), t("商品｜Gluten Free T's Kitchen", "Products | Gluten Free T's Kitchen"), t(
+        "Gluten Free T's Kitchen のオリジナル商品（天ぷら粉、ホットソースほか）のご紹介。販売は店頭のみ。卸売・お取り扱いのご相談も受け付けています。",
+        "Original products from Gluten Free T's Kitchen: tempura batter mix, hot sauce and more. Sold in store only. Wholesale inquiries welcome."), "products.css")
+
+def make_news(lang):
+    t = (lambda a, b: a if lang == "ja" else b)
+    def body(up, src):
+        return news.main(lang, up, re.search(r'href="(https://www\.tablecheck\.com/[^"]+)"', src).group(1), V)
+    return shell(lang, "news", body, t("お知らせ一覧｜Gluten Free T's Kitchen", "What's New | Gluten Free T's Kitchen"),
+                 t("Gluten Free T's Kitchen からのお知らせ一覧。", "News from Gluten Free T's Kitchen."), "news.css")
 
 def add_nav(path, lang, prefix):
     s = path.read_text(encoding="utf-8"); nav, about, _ = NAV[lang]
@@ -118,7 +115,7 @@ def add_nav(path, lang, prefix):
     # 会社概要のリンクの直前に「商品」を足す。会社概要のページでは class="on" が href の後ろに付くので、その形も拾う。
     # すでに「商品」が直前にあるリンクには足さない（ヘッダー・ドロワー・フッターのどれか1つだけ足りない場合もあるため、1か所ずつ見る）
     link = f'<a href="{prefix}products/"><span lang="{lang}">{nav}</span></a>'
-    pat = re.compile(r'(?<!%s)(<a(?: class="[^"]*")? href="[^"]*"(?: class="[^"]*")?(?: aria-current="page")?><span lang="%s">%s</span></a>)' % (re.escape(link), lang, about))
+    pat = re.compile(r'(?<!%s)(<a(?! class="nw-btn")(?: class="[^"]*")? href="[^"]*"(?: class="[^"]*")?(?: aria-current="page")?><span lang="%s">%s</span></a>)' % (re.escape(link), lang, about))
     s, n = pat.subn(lambda m: link + m.group(1), s)
     path.write_text(s, encoding="utf-8"); print(path, "nav", n)
 
@@ -142,6 +139,8 @@ def main():
     for lang in ("ja", "en"):
         out = C / ("products" if lang == "ja" else "en/products"); out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(make_page(lang), encoding="utf-8")
+        out = C / ("news" if lang == "ja" else "en/news"); out.mkdir(parents=True, exist_ok=True)
+        (out / "index.html").write_text(make_news(lang), encoding="utf-8")
     for lang, base in (("ja", C), ("en", C / "en")):
         for p in [base / "index.html"] + sorted(base.glob("*/index.html")):
             if lang == "ja" and p.parent.name == "en": continue
@@ -162,10 +161,10 @@ def main():
         s = s.replace('<div class="shop-sns">', '<div class="shop-sns">\n' + entry(lang, up), 1)
         # お知らせは FV のすぐ下、「店舗・営業時間」の前
         s = re.sub(r'<section class="news" id="news".*?</section>\n?', "", s, count=1, flags=re.S)
-        s, k = re.subn(r'(?=<section class="blk stores" id="stores">)', lambda m: news(lang), s, count=1)
+        s, k = re.subn(r'(?=<section class="blk stores" id="stores">)', lambda m: news.top(lang), s, count=1)
         assert k == 1, "index: news"
-        s = re.sub(r'<link rel="stylesheet" href="[./]*assets/products\.css[^"]*">', "", s)
-        s = re.sub(r'(<link rel="stylesheet" href="[./]*assets/warm-c\.css[^"]*">)', r'\1<link rel="stylesheet" href="%sassets/products.css?v=%s">' % (up, V), s, count=1)
+        s = re.sub(r'<link rel="stylesheet" href="[./]*assets/(?:products|news)\.css[^"]*">', "", s)
+        s = re.sub(r'(<link rel="stylesheet" href="[./]*assets/warm-c\.css[^"]*">)', r'\1<link rel="stylesheet" href="%sassets/products.css?v=%s"><link rel="stylesheet" href="%sassets/news.css?v=%s">' % (up, V, up, V), s, count=1)
         p.write_text(s, encoding="utf-8"); print(p, "entry", n)
     for p in ja_pages():
         p.write_text(phrase.add(p.read_text(encoding="utf-8")), encoding="utf-8")
