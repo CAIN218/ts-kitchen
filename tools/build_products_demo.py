@@ -13,7 +13,7 @@ V = "20261125v3"
 # 商品ごとの特徴・用途は tools/products_content.json に書くと表示される（無い間は何も出さない）。
 # 形：{"tempura": {"ja": "…", "en": "…"}, "hotsauce": {...}, ...}。文面は店からの正式なものだけを入れる
 _CF = R / "tools" / "products_content.json"
-CONTENT = json.loads(_CF.read_text()) if _CF.exists() else {}
+CONTENT = json.loads(_CF.read_text(encoding="utf-8")) if _CF.exists() else {}
 
 NAV = {"ja": ("商品", "会社概要", "卸売・お取り扱い"), "en": ("Products", "About us", "Wholesale")}
 
@@ -55,7 +55,7 @@ HEAD_JS = ('<script>document.documentElement.setAttribute("data-bg","b")</script
 
 def make_page(lang):
     up = "../../" if lang == "ja" else "../../../"
-    src = (C / ("media" if lang == "ja" else "en/media") / "index.html").read_text()
+    src = (C / ("media" if lang == "ja" else "en/media") / "index.html").read_text(encoding="utf-8")
     html = re.sub(r'<main id="top">.*?</main>', lambda m: main_html(lang, up), src, flags=re.S)
     t = (lambda a, b: a if lang == "ja" else b)
     html = re.sub(r"<title>.*?</title>", t("<title>商品｜Gluten Free T's Kitchen</title>", "<title>Products | Gluten Free T's Kitchen</title>"), html)
@@ -79,14 +79,14 @@ def make_page(lang):
     return html
 
 def add_nav(path, lang, prefix):
-    s = path.read_text(); nav, about, _ = NAV[lang]
+    s = path.read_text(encoding="utf-8"); nav, about, _ = NAV[lang]
     if f'aria-current="page"><span lang="{lang}">{nav}</span>' in s: return
     # 会社概要のリンクの直前に「商品」を足す。会社概要のページでは class="on" が href の後ろに付くので、その形も拾う。
     # すでに「商品」が直前にあるリンクには足さない（ヘッダー・ドロワー・フッターのどれか1つだけ足りない場合もあるため、1か所ずつ見る）
     link = f'<a href="{prefix}products/"><span lang="{lang}">{nav}</span></a>'
     pat = re.compile(r'(?<!%s)(<a(?: class="[^"]*")? href="[^"]*"(?: class="[^"]*")?(?: aria-current="page")?><span lang="%s">%s</span></a>)' % (re.escape(link), lang, about))
     s, n = pat.subn(lambda m: link + m.group(1), s)
-    path.write_text(s); print(path, "nav", n)
+    path.write_text(s, encoding="utf-8"); print(path, "nav", n)
 
 def entry(lang, up):
     """TOP の入口：オンラインショップとは別の、静かな1項目（写真なし・帯なし）"""
@@ -101,7 +101,7 @@ def entry(lang, up):
 def main():
     for lang in ("ja", "en"):
         out = C / ("products" if lang == "ja" else "en/products"); out.mkdir(parents=True, exist_ok=True)
-        (out / "index.html").write_text(make_page(lang))
+        (out / "index.html").write_text(make_page(lang), encoding="utf-8")
     for lang, base in (("ja", C), ("en", C / "en")):
         for p in [base / "index.html"] + sorted(base.glob("*/index.html")):
             if lang == "ja" and p.parent.name == "en": continue
@@ -109,19 +109,19 @@ def main():
             add_nav(p, lang, "" if p.parent == base else "../")
     # お問い合わせの種類に「卸売・お取り扱い」を足す
     for lang, p in (("ja", C / "media/index.html"), ("en", C / "en/media/index.html")):
-        s = p.read_text()
+        s = p.read_text(encoding="utf-8")
         if 'value="wholesale"' not in s:
             s = re.sub(r'(<option value="catering">[^<]*</option>)', lambda m: m.group(1) + f'<option value="wholesale">{NAV[lang][2]}</option>', s, count=1)
-            p.write_text(s)
+            p.write_text(s, encoding="utf-8")
     # TOP の入口（前の版の入口、またはオンラインショップ準備中の帯を置き換える）
     for lang, p, up in (("ja", C / "index.html", "../"), ("en", C / "en/index.html", "../../")):
-        s = p.read_text()
+        s = p.read_text(encoding="utf-8")
         # 前の版の入口（SNS の帯の中）を消し、SNS の帯（div.shop-sns）の直前に独立の帯として置く
         s, n = re.subn(r'<section class="(?:blk )?(?:shop|pd-entry)" id="shop".*?</section>\n?', "", s, count=1, flags=re.S)
         # 9回目（HP全体 作る係）：SNS の帯（div.shop-sns）の中の先頭に置き、「商品｜公式SNS」の2列にする（帯の外だと SNS が左の細い列に寄って小さくなっていた）
         s = s.replace('<div class="shop-sns">', '<div class="shop-sns">\n' + entry(lang, up), 1)
         s = re.sub(r'<link rel="stylesheet" href="[./]*assets/products\.css[^"]*">', "", s)
         s = re.sub(r'(<link rel="stylesheet" href="[./]*assets/warm-c\.css[^"]*">)', r'\1<link rel="stylesheet" href="%sassets/products.css?v=%s">' % (up, V), s, count=1)
-        p.write_text(s); print(p, "entry", n)
+        p.write_text(s, encoding="utf-8"); print(p, "entry", n)
 
 if __name__ == "__main__": main()
