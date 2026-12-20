@@ -155,7 +155,7 @@ yuga かお店に確認が要るもの。勝手に直さない。
 ## yuga の判断待ち
 - 英語の本の題名（暫定 "Healthy Rice-Flour Plates from a Gluten-Free Chef"、公式の英題なし）。
 - GDPR / プライバシーポリシーの本文（デモは仮の文）。プライバシーポリシーのURLも無い。
-- お問い合わせの本番の導線（CF7 の転送先、フォーム統合のやり方）。
+- お問い合わせの本番の導線（フォーム統合のやり方。宛先は 61@glutenfree.co.jp で確定）。
 - 英語の「メニューを見る」の言い方、種類ラベルの英語。
 - JA の会社名が英語ページに混ざっている点（英語のグループ名・コピーライト）。
 - 英語の日英アレルギー注意書きの表現。
@@ -167,13 +167,11 @@ yuga かお店に確認が要るもの。勝手に直さない。
 
 ## お店に確認
 - メニューの MSG（英語メニューだけにある）。
-- 「5万人」の数字。
-- L.O.：原宿 21:00、他は 20:30 の違い。
-- 賞の年。GIG / GFFS / GFCO の呼び方。
-- 61@ と glutenfree@ のどちらをメールの宛先にするか。
-- Instagram の再接続（お店のログインが必要）。
+- カナダの賞の「グランプリ」の根拠（バッジには Product of the Year 2020 / Pantry Items とだけある。賞状などで確認）。
+- ケータリングのチラシ画像と Instagram の画像に印刷された glutenfree@ のアドレス（61@ に統一するなら画像の作り直しが必要）。
+- Instagram の再接続（お店のログインが必要。2026-12-21 yuga「待って」＝保留）。
 - コンサル英語ページの h3 `certificationsupport`。SNSリンクの文言。SP のドロワーに IG / YT のアイコンを置くか。
-- メニュー画像・営業時間・定休日が最新か（定期的に）。
+- メニュー画像・営業時間・定休日が最新か（定期的に。メニュー画像と L.O. は 2026-12-21 yuga 確認済み）。
 
 ## 技術的な宿題
 - Fraunces の Google Fonts URL（上記）。
@@ -198,6 +196,10 @@ yuga かお店に確認が要るもの。勝手に直さない。
 - 2026-12-20：Windows の Claude Code ＋ Playwright ＋ Codex レビュー（読み取り専用）へ移行。この引き継ぎ資料を作成。
 - 2026-12-20：お問い合わせフォームの企業名は**任意で確定**（yuga）。warm-c は対応済み。`src/media.html` は必須（*）のまま、本番の CF7 は未確認。フォーム統合を本番に反映するときに任意にそろえる。
 - 2026-12-20：本の題名は『グルテンフリーシェフが考えた 米粉レシピのヘルシープレート』で確定（yuga 再確認）。`src/about.html`・`src/consulting.html` は古い題名（「教える」）のまま。本番（4209・4223）は先に直さず、**warm-c の公開時にまとめて直す**（yuga）。
+- 2026-12-21（yuga）：FV の動きは、少しでもスクロール・スワイプしたらすぐ終えて帯とヘッダーを出す（何もしなければ2秒）。メニューの一番上の料理写真はなし。PC のデザインは OK。
+- 2026-12-21（yuga）：「5万人」・L.O.（原宿21:00、他20:30）・メニュー画像は正しい。問い合わせのメールはすべて 61@glutenfree.co.jp。店舗写真は Canva のものを使う。日英は分ける。公開はすべての作業が終わってから。
+- 2026-12-21：スマホの日本語の改行は `tools/phrase.py`（BudouX）がビルド時に文節の印を入れて決める。`word-break:auto-phrase` は iPhone の Safari で効かないため。
+- 2026-12-21 調査：GIG＝団体名。飲食店向けの認証は旧名 GFFS、2020年8月から "Validated Gluten-Free Safe Spot"。GFCO は商品向けの別の認証。今の表記「GIG認証（Gluten Free Safe Spot）」でよい。
 
 ## 専門家9人（`.claude/agents/`）
 researcher・brand-strategist・art-director・ux-designer・ui-designer・content・frontend-engineer・design-critic・qa。必要なときだけ呼ぶ。小さな修正は総括1人で。critic と QA は Critical / High / Medium / Low で指摘し、Critical・High が残るうちはデモに出さない。モデルは art-director・frontend-engineer・design-critic が Opus、それ以外は Sonnet。

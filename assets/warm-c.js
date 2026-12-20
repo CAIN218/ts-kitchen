@@ -310,3 +310,10 @@
       car.addEventListener('focusin',function(){hold=true});car.addEventListener('focusout',function(){hold=false})}
   });
 })();
+
+/* 2026-12-21：スマホでは Instagram の写真を Instagram の行のすぐ下へ移す（見た目と、読み上げ・キー操作の順番をそろえる）。PC は元の位置（2つのアカウントの下） */
+(function(){
+  var ig=document.querySelector('.shop-sns .ig'),li=document.querySelector('.shop-sns .sns-list li');if(!ig||!li||!window.matchMedia)return;
+  var ul=li.parentNode,mq=matchMedia('(max-width:767px)'),put=function(){if(mq.matches)li.appendChild(ig);else ul.parentNode.insertBefore(ig,ul.nextSibling)};
+  put();if(mq.addEventListener)mq.addEventListener('change',put);else if(mq.addListener)mq.addListener(put);
+})();

@@ -3,12 +3,12 @@
 CSS の word-break:auto-phrase は Chrome 系だけで、iPhone の Safari では効かない。そこでビルド時に BudouX で文節を求めて印を入れ、
 スマホ幅だけ word-break:keep-all（assets/warm-c.css の最後）にして、印の位置でだけ折り返す。PC の改行は今までどおり。
 番地・電話番号のような「7-8-5」は <span class="nb"> で包み、途中で折らない。
-準備：python -m pip install budoux"""
+準備：python -m pip install -r tools/requirements.txt"""
 import re, html as H
 try:
     import budoux
 except ImportError as e:
-    raise SystemExit("budoux がありません。python -m pip install budoux を実行してください") from e
+    raise SystemExit("budoux がありません。python -m pip install -r tools/requirements.txt を実行してください") from e
 
 MARK = "<wbr data-p>"
 _P = budoux.load_default_japanese_parser()
@@ -33,6 +33,8 @@ def breaks(t):
     for c in _P.parse(t):
         out.add(pos)
         pos += len(c)
+    # 漢字と漢字の間では割らない（「笑／顔」のような誤りを防ぐ）
+    out -= {i for i in out if 0 < i < len(t) and _kind(t[i - 1]) == _kind(t[i]) == "j"}
     for i in range(1, len(t)):
         a, b = t[i - 1], t[i]
         if a in "、。・／」』）" or b in "「『（" or t[max(0, i - 2):i] in ("——", "――"):
@@ -49,8 +51,12 @@ def breaks(t):
                 kat = t[i - 4:i] if _kind(t[i]) == "j" else t[i:i + 4]
                 if len(kan) == 2 and all(_kind(c) == "j" for c in kan) and len(kat) == 4 and all(_kind(c) == "k" for c in kat):
                     out.add(i)
-    # 「として」「による」「について」は割らない
-    out -= {i for i in out if 0 < i < len(t) and t[i - 1] in "とに" and re.match("して|した|よる|より|よって|ついて|おいて|とって", t[i:])}
+    # 「として」「による」「について」「につき」は割らない
+    out -= {i for i in out if 0 < i < len(t) and t[i - 1] in "とに" and re.match("して|した|する|よる|より|よって|ついて|つき|おいて|とって", t[i:])}
+    # 閉じかっこの直後の助詞（「…」を）と、ひとまとまりの言葉は割らない
+    out -= {i for i in out if 0 < i < len(t) and t[i - 1] in "」』）" and "ぁ" <= t[i] <= "ん"}
+    for a, b in (("その", "他"), ("取り", "入れ"), ("可能な", "限り"), ("ご覧", "ください")):
+        out -= {m.start() + len(a) for m in re.finditer(a + b, t)}
     # 最後の行に2〜3文字だけ残さない（「…にも／対応」）
     out -= {i for i in out if len(re.sub(r"[、。！？」』）\s]", "", t[i:])) < 5}
     return {i for i in out if 0 < i < len(t) and t[i] not in NO_HEAD and t[i - 1] not in NO_TAIL
@@ -58,7 +64,7 @@ def breaks(t):
 
 
 def strip(x):
-    return re.sub(r'<span class="nb">([^<]*)</span>', r"\1", x.replace(MARK, ""))
+    return re.sub(r'<span class="nb" data-p>([^<]*)</span>', r"\1", x.replace(MARK, ""))
 
 
 def add(x):
@@ -80,7 +86,7 @@ def add(x):
         ok, new = breaks(t), {}
         for i, (p, u) in enumerate(units):
             new.setdefault(p, []).append((MARK if i in ok else "") + u)
-        nb = lambda m: f'<span class="nb">{m.group(0)}</span>'
+        nb = lambda m: f'<span class="nb" data-p>{m.group(0)}</span>'
         last = max(new)
         for p, us in new.items():
             s = _NUM.sub(nb, "".join(us))
@@ -90,7 +96,7 @@ def add(x):
         if i % 2 == 0:
             if s:
                 run.append(i)
-        elif not _INLINE.match(s):
-            flush()
+        elif not _INLINE.match(s) or (s[:3].lower() == "<a " and not parts[i - 1].strip() and i > 1 and parts[i - 2].lower() == "</a>"):
+            flush()  # 段落などの区切りと、並んだリンク（ナビ）の境目
     flush()
     return head + sep + pre + "".join(parts)
