@@ -2042,19 +2042,20 @@ html[data-warm="c"] .nb{white-space:nowrap}
   /* コンサルの大見出しは、文の切れ目（、）で2行に収める（4行に割れていた） */
   html[data-warm="c"][lang="ja"] body[data-page="consulting"] .cons-hero h1:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:clamp(20px,7.2vw,34px)!important;letter-spacing:0!important}
 }
-/* 2) トップの「商品」と「公式SNS」（スマホ）：商品は画面幅いっぱいの棚に大きく並べ、行き先は丸いボタンに。SNS は Instagram → その写真 → YouTube の順にまとめる */
+/* 2) トップの「商品」と「公式SNS」（スマホ）：商品は写真を大きく並べ（背景の帯は 2026-12-21 に廃止。前後の帯と合わせて色が変わりすぎるため）、行き先は丸いボタンに。SNS は Instagram → その写真 → YouTube の順にまとめる */
 @media(max-width:767px){
-  html[data-warm="c"] .shop-sns:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){row-gap:64px!important}
+  html[data-warm="c"] .shop-sns:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){row-gap:80px!important}
+  html[data-warm="c"] .shop-sns .sns-sec h2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-bottom:20px!important}
   html[data-warm="c"] .shop-sns>.pd-entry:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){align-items:stretch!important}
   html[data-warm="c"] .shop-sns .pd-entry-in:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:contents!important}
   html[data-warm="c"] .shop-sns .pd-entry h2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:1}
   html[data-warm="c"] .shop-sns .pd-entry p:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:2;margin:0 0 24px!important}
-  html[data-warm="c"] .shop-sns .pd-entry-ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:3;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;justify-items:center;gap:0;margin:0 calc(-1*var(--gutter)) 24px!important;padding:32px var(--gutter) 28px;background:var(--kinari)}
+  html[data-warm="c"] .shop-sns .pd-entry-ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:3;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;justify-items:center;gap:0;margin:4px 0 28px!important;padding:0}
   html[data-warm="c"] .shop-sns .pd-entry-ph img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){height:clamp(168px,48vw,208px)!important;max-width:100%!important}
   html[data-warm="c"] .shop-sns .pd-entry a.pd-go:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:4;display:flex!important;align-items:center;justify-content:center;min-height:52px;border:1px solid var(--ink)!important;border-radius:999px!important;text-decoration:none;font-weight:600}
   html[data-warm="c"] .shop-sns .sns-list:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0!important}
   html[data-warm="c"] .shop-sns .sns-list li:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block!important}
-  html[data-warm="c"] .shop-sns .ig:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:4px 0 20px!important}
+  html[data-warm="c"] .shop-sns .ig:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:16px 0 36px!important;gap:12px!important}
   html[data-warm="c"] .shop-sns .sns-item:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){align-items:center!important;height:auto!important;padding:12px 0!important;min-height:56px}
   html[data-warm="c"] .shop-sns .sns-logo:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:44px!important;height:44px!important}
   html[data-warm="c"] .shop-sns .sns-tx:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){flex:1;min-width:0;display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
@@ -2072,4 +2073,10 @@ html[data-warm="c"] body[data-page="menu"] .menu-sec:not(#_):not(#_):not(#_):not
   html[data-warm="c"] .shop-sns .sns-tx:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important}
   html[data-warm="c"] .shop-sns .sns-handle:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-area:2/1!important}
   html[data-warm="c"] .shop-sns .sns-go:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-area:3/1!important;justify-self:start}
+}
+/* 6) 公式SNS（PC・タブレット）：見出し・アカウント・写真の間を広げる（yuga「余白が少しきつい」） */
+@media(min-width:768px){
+  html[data-warm="c"] .shop-sns .sns-sec h2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-bottom:24px!important}
+  html[data-warm="c"] .shop-sns .sns-list:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-bottom:36px!important}
+  html[data-warm="c"] .shop-sns .ig:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){gap:16px!important}
 }
