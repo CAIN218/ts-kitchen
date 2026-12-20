@@ -6,6 +6,7 @@
 - FV は2案：?fv=a（既定・紺の舞台）／?fv=b（2商品分割）。選んだものは localStorage（wc-pdfv）に残し、html[data-pdfv] で切り替える
 - 店舗の住所・電話はフッター（既存）から読み取って使う（書き写さない）"""
 import re, json, pathlib
+import phrase
 R = pathlib.Path(__file__).resolve().parent.parent
 C = R / "warm-c"
 V = "20261125v3"
@@ -98,7 +99,13 @@ def entry(lang, up):
             # 15回目（HP全体 作る係）：代表的な商品の写真（既存の画像）
             f'<a class="pd-entry-ph" href="products/" tabindex="-1" aria-hidden="true"><img src="{up}src/images/hotsauce.png" alt="" loading="lazy"><img src="{up}src/images/tempura-mix.png" alt="" loading="lazy"></a></section>\n')
 
+def ja_pages():
+    return [p for p in [C / "index.html"] + sorted(C.glob("*/index.html")) if p.parent.name != "en"]
+
 def main():
+    # 文節の改行位置（tools/phrase.py）は、外してから組み立て、最後に日本語の全ページへ入れ直す（何度実行しても同じ結果）
+    for p in ja_pages():
+        p.write_text(phrase.strip(p.read_text(encoding="utf-8")), encoding="utf-8")
     for lang in ("ja", "en"):
         out = C / ("products" if lang == "ja" else "en/products"); out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(make_page(lang), encoding="utf-8")
@@ -123,5 +130,7 @@ def main():
         s = re.sub(r'<link rel="stylesheet" href="[./]*assets/products\.css[^"]*">', "", s)
         s = re.sub(r'(<link rel="stylesheet" href="[./]*assets/warm-c\.css[^"]*">)', r'\1<link rel="stylesheet" href="%sassets/products.css?v=%s">' % (up, V), s, count=1)
         p.write_text(s, encoding="utf-8"); print(p, "entry", n)
+    for p in ja_pages():
+        p.write_text(phrase.add(p.read_text(encoding="utf-8")), encoding="utf-8")
 
 if __name__ == "__main__": main()

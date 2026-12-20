@@ -128,7 +128,15 @@
 (function(){var r=document.documentElement;if(r.getAttribute('data-fv')!=='8'||!document.querySelector('.fv8-panel'))return;r.classList.add('fv-wait');
   var done=false,go=function(){if(done)return;done=true;requestAnimationFrame(function(){r.classList.remove('fv-wait')})};
   var im=document.querySelector('.fvx-band img'),ps=[];if(im&&im.decode)ps.push(im.decode().catch(function(){}));if(document.fonts&&document.fonts.ready)ps.push(document.fonts.ready);
-  Promise.all(ps).then(go);setTimeout(go,1200)})();
+  Promise.all(ps).then(go);setTimeout(go,1200);
+  /* 2026-12-21（yuga「ちょっと動かしたらアニメーションが終わって、ご予約や上のタブを出してほしい」）：
+     スクロール・スワイプ・ホイール・キー操作があったら、待ち時間を飛ばして帯とヘッダーをすぐ（約0.25秒で）出す。スクロールは止めない */
+  var ev=['scroll','wheel','touchmove','keydown'],hurry=function(){
+    ev.forEach(function(n){removeEventListener(n,hurry)});done=true;r.classList.remove('fv-wait');
+    if(!document.getAnimations)return;
+    document.getAnimations().forEach(function(a){if(!/^wc-fv8-/.test(a.animationName||'')||a.playState==='finished')return;
+      var t=a.effect.getTiming();if((a.currentTime||0)<t.delay)a.currentTime=t.delay;a.updatePlaybackRate(3)})};
+  ev.forEach(function(n){addEventListener(n,hurry,{passive:true})})})();
 
 /* 16回目（yuga 2026-11-25「受賞歴のアニメーションの線がない」）：renew14.js は最初の年表（沿革）だけに線を引く。2つ目以降（会社概要の受賞歴）にも同じ線と表示の流れを付ける */
 (function(){
@@ -301,4 +309,11 @@
       car.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hold=true});car.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hold=false});
       car.addEventListener('focusin',function(){hold=true});car.addEventListener('focusout',function(){hold=false})}
   });
+})();
+
+/* 2026-12-21：スマホでは Instagram の写真を Instagram の行のすぐ下へ移す（見た目と、読み上げ・キー操作の順番をそろえる）。PC は元の位置（2つのアカウントの下） */
+(function(){
+  var ig=document.querySelector('.shop-sns .ig'),li=document.querySelector('.shop-sns .sns-list li');if(!ig||!li||!window.matchMedia)return;
+  var ul=li.parentNode,mq=matchMedia('(max-width:767px)'),put=function(){var a=document.activeElement,f=ig.contains(a);if(mq.matches)li.appendChild(ig);else ul.parentNode.insertBefore(ig,ul.nextSibling);if(f)a.focus({preventScroll:true})};
+  put();if(mq.addEventListener)mq.addEventListener('change',put);else if(mq.addListener)mq.addListener(put);
 })();

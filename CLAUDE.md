@@ -41,6 +41,7 @@ codex exec --sandbox read-only "このリポジトリの現在のブランチを
 
 ## ビルドの順番
 ```
+python3 -m pip install -r tools/requirements.txt   # 初回だけ（日本語の改行位置を決める BudouX）
 python3 tools/build_preview.py          # src/ → warm-c/ （日本語 warm-c/、英語 warm-c/en/）
 python3 tools/build_products_demo.py    # 商品ページ。2回実行する（ナビに「商品」を入れるため）
 python3 tools/build_wp.py               # src/ → wp/ （WordPress に貼る断片）

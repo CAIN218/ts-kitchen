@@ -31,7 +31,7 @@ def sub1(pat, rep, s, **kw):
     assert c == 1, pat
     return n
 
-WARM_V = '20261129a'
+WARM_V = '20261221a'
 WARM_NAME = {'a': ('白い食卓', 'Light'), 'b': ('黒板と赤い扉', 'Chalkboard'), 'c': ('紺の誌面', 'Navy')}
 def warm(x, look, name, lang, up, rel):
     """Warm Editorial のデモ用。文言は変えず、上乗せCSS・data属性・デモの切り替え（フッター最下部）だけを足す。
@@ -145,6 +145,8 @@ def warm_c_html(x, name, lang, up, rel):
                  f'<a class="btn line" href="{rel("menu", lang)}"><span lang="{lang}">{"メニューを見る" if ja else "See the menu"}</span></a>', x)
         # 私たちのレストランについて：ドアの写真 → 店内の写真
         x = sub1(r'<img class="a1" src="([^"]*?)entrance\.jpg"', r'<img class="a1" src="\1interior.jpg" width="450" height="303"', x)
+        # 2026-12-21（yuga「お問い合わせはすべて61@」）：表示するメールアドレスを 61@ にそろえる
+        x = x.replace('<p class="mail">glutenfree@glutenfree.co.jp</p>', '<p class="mail">61@glutenfree.co.jp</p>')
         # ケータリング：メールソフトを開くボタン → お問い合わせ（種類＝ケータリング）。メールアドレスの表記は残す
         # 4回目：ボタンの文言は「ご相談」/「Ask us」（yuga 2026-11-25「お問い合わせではなく、ご相談に」。英語は要確認）
         x = sub1(r'<a class="btn" href="mailto:glutenfree@glutenfree\.co\.jp\?subject=[^"]*"><span lang="(?:ja|en)">(?:メールで相談する|Email us)</span></a>',
@@ -477,6 +479,8 @@ for name in PAGES:
                         ('グルテンフリーシェフが教える米粉のヘルシープレート', 'グルテンフリーシェフが考えた 米粉レシピのヘルシープレート'),
                         ('December: first book, a rice-flour healthy plate cookbook by a gluten-free chef, published by', 'December: first book, "Healthy Rice-Flour Plates from a Gluten-Free Chef" (in Japanese), published by'),
                     ]
+                    # 2026-12-21：検索結果に出る説明文だけ「GFCO認証レストラン」と残っていた。GFCO は商品向けの認証なので、確定済みの呼び方（GIG認証）にそろえる
+                    NAME_FIX += [('アジア初のGFCO認証レストラン創業者', 'アジア初のGIG認証レストラン創業者')]
                     for a_, b_ in NAME_FIX:
                         x = x.replace(a_, b_)
                     # 18回目（yuga 2026-11-25「全ての写真は元データを使って画質の良いものに」）：
@@ -514,9 +518,7 @@ for name in PAGES:
                     x, n = re.subn(r'<div class="about-ph r3"><img class="a1" [^>]*></div>', lambda m: car, x, count=1)
                     assert n == 1, 'index: about-ph carousel'
                 if look == 'c' and name == 'menu':
-                    # 15回目（yuga 2026-11-25「料理写真を主役に」）：見出しのすぐ下に料理写真の帯。メニュー表はその下にすぐ続く
-                    x, n = re.subn(r'(<div class="page-hero"><div class="wrap">.*?</div></div>)', lambda m: m.group(1) + f'\n<figure class="menu-photo"><img src="{up}src/images/food.jpg" alt="" width="1464" height="943" loading="eager" decoding="async"></figure>', x, count=1, flags=re.S)
-                    assert n == 1, 'menu: hero'
+                    # 2026-12-21（yuga「メニューの一番上の写真はなし」）：15回目に足した料理写真の帯をやめ、見出しのすぐ下にメニュー表を置く
                     # 16回目（yuga 2026-11-25「新しいほうを採用」）：上野広小路店の料理メニューは英語ページも2026年8月版（日本語と同じ画像）
                     x, n = re.subn(r"ueno:\[\['dish',\{ja:'2026/08/1\.png',en:'2021/08/[^']*'\}\]", "ueno:[['dish','2026/08/1.png']", x)
                     assert n == 1, 'menu: ueno image'
