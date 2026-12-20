@@ -10,17 +10,32 @@ import html as _html
 import phrase
 R = pathlib.Path(__file__).resolve().parent.parent
 C = R / "warm-c"
-V = "20261221d"
+V = "20261221e"
 
 # 商品の文章（日本語はお店から届いたもの。書き換えない）
+NEWS = json.loads((R / "tools" / "news.json").read_text(encoding="utf-8"))["items"]
 CONTENT = json.loads((R / "tools" / "products_content.json").read_text(encoding="utf-8"))
 
 NAV = {"ja": ("商品", "会社概要", "卸売・お取り扱い"), "en": ("Products", "About us", "Wholesale")}
 
-def slot_style(k, up):
-    """写真ファイルがある時だけ背景に指定する（無い間は空の枠だけで、404を出さない）。"""
-    f = R / "assets" / "img" / "products" / f"slot-{k}.jpg"
-    return f' style="background-image:url({up}assets/img/products/slot-{k}.jpg)"' if f.exists() else ""
+# 商品の写真（ファイル, 幅, 高さ）。ホットソースと天ぷら粉はトップと同じ写真。唐揚げ粉・たこ焼き粉はパッケージの画像（日英とも同じ。2026-12-21 yuga）
+PHOTO = {"hotsauce": ("src/images/hotsauce.png", 0, 0), "tempura": ("src/images/tempura-mix.png", 0, 0),
+         "karaage": ("assets/img/products/karaage-pack.jpg", 800, 1000), "takoyaki": ("assets/img/products/takoyaki-pack-front.jpg", 800, 1000)}
+
+def news(lang):
+    """トップの「お知らせ」。新しい順に3件。"""
+    MON = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+    def day(s):
+        p = [int(v) for v in s.split("-")]
+        if lang == "ja": return "".join(f"{v}{u}" for v, u in zip(p, "年月日"))
+        return str(p[0]) if len(p) == 1 else f"{MON[p[1] - 1]} " + (f"{p[2]}, " if len(p) > 2 else "") + str(p[0])
+    li = ""
+    for n in sorted(NEWS, key=lambda n: n["date"], reverse=True)[:3]:
+        t = _html.escape(n[lang], quote=False)
+        if n.get("url"): t = f'<a href="{_html.escape(n["url"])}">{t}</a>'
+        li += f'<li><time datetime="{n["date"]}">{day(n["date"])}</time><p><span lang="{lang}">{t}</span></p></li>'
+    return (f'<section class="news" id="news" aria-labelledby="news-h"><div class="wrap"><h2 id="news-h"><span lang="{lang}">'
+            f'{"お知らせ" if lang == "ja" else "News"}</span></h2><ul>{li}</ul></div></section>\n')
 
 
 def main_html(lang, up):
@@ -29,9 +44,9 @@ def main_html(lang, up):
     ps = lambda c: "".join(f'<p class="pd-tx">{esc(p)}</p>' for p in c["p"])
     ul = lambda cls, xs: f'<ul class="{cls}">' + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>"
     def slot(k, n):
-        """写真が無い間の空の枠は、読み上げの対象にしない。"""
-        st = slot_style(k, up)
-        return f'<div class="pd-slot" data-slot="{k}" ' + (f'role="img" aria-label="{n}"{st}' if st else 'aria-hidden="true"') + '></div>'
+        f, w, h = PHOTO[k]
+        size = f' width="{w}" height="{h}"' if w else ""
+        return f'<div class="pd-slot" data-slot="{k}"><img src="{up}{f}" alt="{n}{t("のパッケージ", " package")}"{size} loading="lazy" decoding="async"></div>'
     mix, hot = CONTENT["mix"][lang], CONTENT["hotsauce"][lang]
     lis = "".join(f'<li class="pd-item">{slot(k, n)}<h3 class="pd-name">{n}</h3></li>' for k, n in (
         ("tempura", t("天ぷら粉", "Tempura batter mix")), ("karaage", t("唐揚げ粉", "Karaage mix")), ("takoyaki", t("たこ焼き粉", "Takoyaki mix"))))
@@ -145,6 +160,10 @@ def main():
         s, n = re.subn(r'<section class="(?:blk )?(?:shop|pd-entry)" id="shop".*?</section>\n?', "", s, count=1, flags=re.S)
         # 9回目（HP全体 作る係）：SNS の帯（div.shop-sns）の中の先頭に置き、「商品｜公式SNS」の2列にする（帯の外だと SNS が左の細い列に寄って小さくなっていた）
         s = s.replace('<div class="shop-sns">', '<div class="shop-sns">\n' + entry(lang, up), 1)
+        # お知らせは FV のすぐ下、「店舗・営業時間」の前
+        s = re.sub(r'<section class="news" id="news".*?</section>\n?', "", s, count=1, flags=re.S)
+        s, k = re.subn(r'(?=<section class="blk stores" id="stores">)', lambda m: news(lang), s, count=1)
+        assert k == 1, "index: news"
         s = re.sub(r'<link rel="stylesheet" href="[./]*assets/products\.css[^"]*">', "", s)
         s = re.sub(r'(<link rel="stylesheet" href="[./]*assets/warm-c\.css[^"]*">)', r'\1<link rel="stylesheet" href="%sassets/products.css?v=%s">' % (up, V), s, count=1)
         p.write_text(s, encoding="utf-8"); print(p, "entry", n)

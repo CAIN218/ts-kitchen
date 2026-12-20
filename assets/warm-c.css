@@ -2080,3 +2080,30 @@ html[data-warm="c"] body[data-page="menu"] .menu-sec:not(#_):not(#_):not(#_):not
   html[data-warm="c"] .shop-sns .sns-list:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-bottom:36px!important}
   html[data-warm="c"] .shop-sns .ig:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){gap:16px!important}
 }
+
+/* ───────── 2026-12-21（yuga「最初のアニメーションが、がくんってなる」） ───────── */
+/* 1) ヘッダーの高さを固定する：読み込みの途中で写真の位置が12pxずれ、スクロールするとヘッダーが縮んでページ全体が8pxずれていた */
+html[data-warm="c"]{--hd-h:64px}
+html[data-warm="c"] .hd:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd-in,html[data-warm="c"] .hd.scrolled:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd-in{box-sizing:border-box!important;height:64px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}
+@media(min-width:768px){
+  html[data-warm="c"]{--hd-h:76px}
+  html[data-warm="c"] .hd:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd-in,html[data-warm="c"] .hd.scrolled:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .hd-in{height:76px!important}
+}
+/* 2) 帯の中の見出し・文・ボタンは、帯と一緒に1つの動きにする（別々に動いて、二重に跳ねて見えていた） */
+html[data-warm="c"][data-fv="8"] .fv8-panel:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(h1,.hero-sub,.row,.sub){animation:none!important}
+
+/* ───────── トップの「お知らせ」（最新3件。tools/news.json） ───────── */
+html[data-warm="c"] .news:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:56px 0 0!important;background:var(--paper)}
+html[data-warm="c"] .news .wrap:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:1296px!important;margin:0 auto!important;padding:0 var(--gutter)!important;box-sizing:border-box}
+html[data-warm="c"] .news h2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0 0 20px!important}
+html[data-warm="c"] .news ul:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){list-style:none;margin:0!important;padding:0!important;display:grid;gap:18px}
+html[data-warm="c"] .news li:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:grid;gap:2px;margin:0!important;padding:0!important}
+html[data-warm="c"] .news time:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:13px;line-height:1.7;color:#7a5414;font-weight:600}
+html[data-warm="c"] .news p:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0!important;font-size:15px;line-height:1.8;color:var(--ink)!important}
+html[data-warm="c"] .news a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:inherit;text-decoration:underline;text-underline-offset:5px}
+@media(min-width:768px){
+  html[data-warm="c"] .news:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:72px 0 0!important}
+  html[data-warm="c"] .news .wrap:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 64px;align-items:start}
+  html[data-warm="c"] .news li:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:8.5em minmax(0,1fr);gap:16px}
+  html[data-warm="c"] .news time:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:14px;line-height:1.93}
+}
