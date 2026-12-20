@@ -197,6 +197,7 @@ yuga かお店に確認が要るもの。勝手に直さない。
 - 2026-11-29：warm-a/b と split/ を削除、warm-c が運用前のプレビュー。
 - 2026-12-20：Windows の Claude Code ＋ Playwright ＋ Codex レビュー（読み取り専用）へ移行。この引き継ぎ資料を作成。
 - 2026-12-20：お問い合わせフォームの企業名は**任意で確定**（yuga）。warm-c は対応済み。`src/media.html` は必須（*）のまま、本番の CF7 は未確認。フォーム統合を本番に反映するときに任意にそろえる。
+- 2026-12-20：本の題名は『グルテンフリーシェフが考えた 米粉レシピのヘルシープレート』で確定（yuga 再確認）。`src/about.html`・`src/consulting.html` は古い題名（「教える」）のまま。本番（4209・4223）は先に直さず、**warm-c の公開時にまとめて直す**（yuga）。
 
 ## 専門家9人（`.claude/agents/`）
 researcher・brand-strategist・art-director・ux-designer・ui-designer・content・frontend-engineer・design-critic・qa。必要なときだけ呼ぶ。小さな修正は総括1人で。critic と QA は Critical / High / Medium / Low で指摘し、Critical・High が残るうちはデモに出さない。モデルは art-director・frontend-engineer・design-critic が Opus、それ以外は Sonnet。
