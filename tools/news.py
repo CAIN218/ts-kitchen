@@ -1,0 +1,57 @@
+"""お知らせ：トップの最新3件と、一覧ページ（warm-c/news/・warm-c/en/news/）の中身を作る。build_products_demo.py から呼ぶ。
+内容は tools/news.json、見た目は assets/news.css、絞り込み・開閉・ページ切り替えは assets/news.js。JS が無い時は全件を開いた状態で読める。"""
+import json, pathlib, re
+from html import escape
+
+ITEMS = json.loads((pathlib.Path(__file__).with_name("news.json")).read_text(encoding="utf-8"))["items"]
+CATS = {"important": ("重要", "Important"), "hours": ("営業時間", "Hours"), "menu": ("メニュー", "Menu"),
+        "catering": ("ケータリング", "Catering"), "media": ("メディア", "Media"), "store": ("店舗", "Locations")}
+# 絞り込み（値, 日本語, 英語）。「重要・営業時間」は2つのカテゴリをまとめて出す（assets/news.js）
+TABS = (("all", "すべて", "All"), ("important", "重要・営業時間", "Important & Hours"), ("menu", "メニュー", "Menu"),
+        ("catering", "ケータリング", "Catering"), ("media", "メディア", "Media"))
+assert len({n["id"] for n in ITEMS}) == len(ITEMS), "news.json: id が重複"
+for _n in ITEMS:
+    assert re.fullmatch(r"\d{4}(-\d{2}(-\d{2})?)?", _n["date"]) and _n["cat"] in CATS, _n["id"]
+
+def ordered():
+    return sorted(ITEMS, key=lambda n: n["date"], reverse=True)
+
+def _meta(n, i):
+    # コメントは、文節の改行の印（tools/phrase.py）がバッジと題名の間に入らないようにする区切り
+    return (f'<span class="nw-meta"><time datetime="{n["date"]}">{n["date"].replace("-", ".")}</time>'
+            f'<span class="nw-cat is-{n["cat"]}">{CATS[n["cat"]][i]}</span></span><!--/-->')
+
+def top(lang):
+    i = int(lang == "en")
+    li = "".join(f'<li><a href="news/#{n["id"]}">{_meta(n, i)}<span class="nw-t" lang="{lang}">{escape(n[lang], quote=False)}</span></a></li>' for n in ordered()[:3])
+    return (f'<section class="news" id="news" aria-labelledby="news-h"><div class="wrap"><h2 id="news-h"><span lang="{lang}">{("お知らせ", "News")[i]}</span></h2>'
+            f'<div><ul class="nw-top">{li}</ul><p class="nw-more"><a href="news/"><span lang="{lang}">{("一覧を見る", "View All")[i]}</span><span class="nw-gt" aria-hidden="true">&gt;</span></a></p></div></div></section>\n')
+
+def _href(page, reserve):
+    return {"reserve": reserve, "contact": "../media/", "catering": "../media/?type=catering#contact"}.get(page) or f"../{page}/"
+
+def main(lang, up, reserve, v):
+    i = int(lang == "en"); out = ""
+    for n in ordered():
+        body = "".join(f'<p lang="{lang}">{escape(p, quote=False)}</p>' for p in n.get("body", {}).get(lang, []))
+        links = "".join(f'<a class="nw-btn" href="{escape(_href(l["page"], reserve))}"><span lang="{lang}">{escape(l[lang])}</span></a>' for l in n.get("links", []))
+        row = f'{_meta(n, i)}<span class="nw-t" lang="{lang}">{escape(n[lang], quote=False)}</span>'
+        if body or links:
+            row = (f'<h2 class="nw-h"><button type="button" class="nw-row" id="b-{n["id"]}" aria-expanded="true" aria-controls="p-{n["id"]}">{row}<span class="nw-ic" aria-hidden="true"></span></button></h2>'
+                   f'<div class="nw-panel" id="p-{n["id"]}"><div class="nw-in"><div class="nw-body">{body}' + (f'<div class="nw-links">{links}</div>' if links else "") + '</div></div></div>')
+        else:
+            row = f'<h2 class="nw-h"><span class="nw-row is-plain">{row}</span></h2>'
+        out += f'<li class="nw-item" id="{n["id"]}" data-cat="{n["cat"]}">{row}</li>'
+    tabs = "".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{(a, escape(b))[i]}</button>' for k, a, b in TABS)
+    h1 = "<span>What's New /</span> <span>お知らせ一覧</span>" if lang == "ja" else "What's New"
+    return f'''<main id="top" class="nw">
+<div class="nw-wrap">
+  <h1 class="nw-h1">{h1}</h1>
+  <div class="nw-tabs" role="group" aria-label="{("カテゴリで絞り込む", "Filter by category")[i]}" hidden>{tabs}</div>
+  <p class="nw-status" role="status"></p>
+  <ul class="nw-list" id="nw-list">{out}</ul>
+  <p class="nw-none" hidden>{("このカテゴリのお知らせは、まだありません。", "There is no news in this category yet.")[i]}</p>
+  <nav class="nw-pager" aria-label="{("ページ切り替え", "Pages")[i]}" hidden></nav>
+</div>
+<script src="{up}assets/news.js?v={v}"></script>
+</main>'''
