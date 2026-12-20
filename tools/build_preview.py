@@ -196,7 +196,7 @@ def warm_c_html(x, name, lang, up, rel):
         x = x.replace('For interview requests, coverage and other media inquiries, please use the form below.',
                       'For media, consulting, catering and other inquiries, please use the form below.')
         x = sub1(r'(<form class="cf7 demo"[^>]*>\n\s*)', lambda m: m.group(1) + contact_type_field(lang), x)
-        # 企業名は任意に（個人の方・ケータリングのお客様も送れるように。要確認）
+        # 企業名は任意に（個人の方・ケータリングのお客様も送れるように。2026-12-20 yuga 確定）
         x = sub1(r'(<span lang="(?:ja|en)">(?:企業名|Company name)</span>) <em>\*</em>', r'\1', x)
     if name == 'about':
         # 数字帯の長い語がSPで「認証レ／ストラン」と切れないよう、折り返してよい位置だけを示す（文字は変えない）

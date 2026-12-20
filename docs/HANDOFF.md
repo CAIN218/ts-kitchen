@@ -155,7 +155,7 @@ yuga かお店に確認が要るもの。勝手に直さない。
 ## yuga の判断待ち
 - 英語の本の題名（暫定 "Healthy Rice-Flour Plates from a Gluten-Free Chef"、公式の英題なし）。
 - GDPR / プライバシーポリシーの本文（デモは仮の文）。プライバシーポリシーのURLも無い。
-- お問い合わせの本番の導線（CF7 の転送先、フォーム統合のやり方、企業名を任意にするか）。
+- お問い合わせの本番の導線（CF7 の転送先、フォーム統合のやり方）。
 - 英語の「メニューを見る」の言い方、種類ラベルの英語。
 - JA の会社名が英語ページに混ざっている点（英語のグループ名・コピーライト）。
 - 英語の日英アレルギー注意書きの表現。
@@ -196,6 +196,7 @@ yuga かお店に確認が要るもの。勝手に直さない。
 - 2026-11-26：FV はスクロールを止めず、アニメを毎回2秒フルで再生。
 - 2026-11-29：warm-a/b と split/ を削除、warm-c が運用前のプレビュー。
 - 2026-12-20：Windows の Claude Code ＋ Playwright ＋ Codex レビュー（読み取り専用）へ移行。この引き継ぎ資料を作成。
+- 2026-12-20：お問い合わせフォームの企業名は**任意で確定**（yuga）。warm-c は対応済み。`src/media.html` は必須（*）のまま、本番の CF7 は未確認。フォーム統合を本番に反映するときに任意にそろえる。
 
 ## 専門家9人（`.claude/agents/`）
 researcher・brand-strategist・art-director・ux-designer・ui-designer・content・frontend-engineer・design-critic・qa。必要なときだけ呼ぶ。小さな修正は総括1人で。critic と QA は Critical / High / Medium / Low で指摘し、Critical・High が残るうちはデモに出さない。モデルは art-director・frontend-engineer・design-critic が Opus、それ以外は Sonnet。
