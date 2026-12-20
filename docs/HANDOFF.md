@@ -153,9 +153,8 @@ WordPress には何もしないこと。以後の作業は CLAUDE.md の流れ�
 yuga かお店に確認が要るもの。勝手に直さない。
 
 ## yuga の判断待ち
-- 英語の本の題名（暫定 "Healthy Rice-Flour Plates from a Gluten-Free Chef"、公式の英題なし）。
-- GDPR / プライバシーポリシーの本文（デモは仮の文）。プライバシーポリシーのURLも無い。
-- お問い合わせの本番の導線（フォーム統合のやり方。宛先は 61@glutenfree.co.jp で確定）。
+- プライバシーポリシー：下書き `docs/privacy-policy-draft.md`（2026-12-21）。お店の確認待ち。OK が出たらデモのフォームと専用ページに入れる。
+- お問い合わせフォームは、公開時にデモどおり1つにまとめる（2026-12-21 yuga）。宛先は 61@glutenfree.co.jp。
 - 英語の「メニューを見る」の言い方、種類ラベルの英語。
 - JA の会社名が英語ページに混ざっている点（英語のグループ名・コピーライト）。
 - 英語の日英アレルギー注意書きの表現。
@@ -166,11 +165,10 @@ yuga かお店に確認が要るもの。勝手に直さない。
 - Flamingo / メールログの導入、GA に店のスタッフを管理者追加、GAのデータを yuga と見る（11/30目安だった）。
 
 ## お店に確認
-- メニューの MSG（英語メニューだけにある）。
-- カナダの賞の「グランプリ」の根拠（バッジには Product of the Year 2020 / Pantry Items とだけある。賞状などで確認）。
-- ケータリングのチラシ画像と Instagram の画像に印刷された glutenfree@ のアドレス（61@ に統一するなら画像の作り直しが必要）。
+- MSG：本番の英語メニュー（`src/menu.html`）にだけ「MSG 不使用」とある。warm-c の英語は 2026-11-25 に日本語に合わせたため、すでに MSG の記載なし。全店で不使用か、お店に確認（2026-12-21 yuga）。
+- 英語の会社名（Iino Co., Ltd. / Tainoikako Co., Ltd.）が正しいか（2026-12-21 yuga「お店に確認」）。
 - Instagram の再接続（お店のログインが必要。2026-12-21 yuga「待って」＝保留）。
-- コンサル英語ページの h3 `certificationsupport`。SNSリンクの文言。SP のドロワーに IG / YT のアイコンを置くか。
+- SNSリンクの文言。SP のドロワーに IG / YT のアイコンを置くか。
 - メニュー画像・営業時間・定休日が最新か（定期的に。メニュー画像と L.O. は 2026-12-21 yuga 確認済み）。
 
 ## 技術的な宿題
@@ -203,3 +201,6 @@ yuga かお店に確認が要るもの。勝手に直さない。
 
 ## 専門家9人（`.claude/agents/`）
 researcher・brand-strategist・art-director・ux-designer・ui-designer・content・frontend-engineer・design-critic・qa。必要なときだけ呼ぶ。小さな修正は総括1人で。critic と QA は Critical / High / Medium / Low で指摘し、Critical・High が残るうちはデモに出さない。モデルは art-director・frontend-engineer・design-critic が Opus、それ以外は Sonnet。
+- 2026-12-21（yuga）：商品の見出しは「お店で買える商品」（トップと商品ページ。英語は一覧で決めるまで "T's Products" のまま）。カナダの賞は「グランプリ」を外す。ケータリングのチラシと、同じチラシが写った Instagram の1枚はサイトから外す。いずれも warm-c のみ反映済みで、`src/`・本番は公開時に直す。
+- 2026-12-21（yuga）：商品ページの写真は新しく撮る。本の英題は "Healthy Rice-Flour Plates from a Gluten-Free Chef" で確定。商品の文章はお店から届いたので、yuga から受け取って `tools/products_content.json` に入れる。
+- 2026-12-21（yuga）：公開後に、問い合わせの控えを WordPress に残す（Flamingo）ことと、セキュリティの追加設定を行う。実行の前に、あらためて yuga の確認を取る。
