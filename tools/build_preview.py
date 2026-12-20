@@ -31,7 +31,7 @@ def sub1(pat, rep, s, **kw):
     assert c == 1, pat
     return n
 
-WARM_V = '20261221c'
+WARM_V = '20261221e'
 WARM_NAME = {'a': ('白い食卓', 'Light'), 'b': ('黒板と赤い扉', 'Chalkboard'), 'c': ('紺の誌面', 'Navy')}
 def warm(x, look, name, lang, up, rel):
     """Warm Editorial のデモ用。文言は変えず、上乗せCSS・data属性・デモの切り替え（フッター最下部）だけを足す。
@@ -138,7 +138,9 @@ def warm_c_html(x, name, lang, up, rel):
     x = x.replace('</head>', '<script>(function(){var r=document.documentElement,q=new URLSearchParams(location.search),s=window.localStorage,g=function(k){try{return s.getItem(k)}catch(e){return null}},p=function(k,v){try{s.setItem(k,v)}catch(e){}};'
                   'r.setAttribute("data-bg","b");'  # 背景は B 玄米に決定（yuga 2026-11-25）。切り替えはやめた
                   
-                  'r.setAttribute("data-fv","8")})()</script></head>', 1)  # 12回目：FV は「全画面の写真からふわっと」（fv=8）に決定（yuga 2026-11-25）。切り替えはやめた
+                  'r.setAttribute("data-fv","8");'
+                  # 写真の拡大が「動く→止まる→また動く」とならないよう、描画の前から止めておく。外すのは warm-c.js（読めなかった時のために3秒で必ず外す）
+                  'r.classList.add("fv-wait");setTimeout(function(){r.classList.remove("fv-wait")},3000)})()</script></head>', 1)  # 12回目：FV は「全画面の写真からふわっと」（fv=8）に決定（yuga 2026-11-25）。切り替えはやめた
     if name == 'index':
         # TOPの2つ目のボタン：店舗を見る → メニューを見る（menu へ）
         x = sub1(r'<a class="btn line" href="#stores"><span lang="(ja|en)">(店舗を見る|See locations)</span></a>',

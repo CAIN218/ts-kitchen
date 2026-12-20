@@ -1,0 +1,8 @@
+{
+  "_note": "トップの「お知らせ」。date（YYYY、YYYY-MM、YYYY-MM-DD のどれか）の新しい順に3件だけ出る。url は無くてもよい。今の3件は会社概要の沿革の文をそのまま使った仮の内容（2026-12-21）",
+  "items": [
+    {"date": "2026-04", "ja": "原宿に3店舗目オープン", "en": "3rd location opened in Harajuku"},
+    {"date": "2025-12", "ja": "主婦と生活社より初の書籍『グルテンフリーシェフが考えた 米粉レシピのヘルシープレート』発売", "en": "First book, \"Healthy Rice-Flour Plates from a Gluten-Free Chef\" (in Japanese), published by Shufu to Seikatsu Sha"},
+    {"date": "2024", "ja": "アパホテル上野広小路1階に2店舗目オープン", "en": "Opened our 2nd location on the ground floor of APA Hotel Ueno-Hirokoji"}
+  ]
+}

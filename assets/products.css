@@ -25,6 +25,9 @@ html[data-warm="c"] .pd .pd-spec li:not(#_)::before{content:"";position:absolute
 html[data-warm="c"] .pd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px;margin-top:40px!important}
 html[data-warm="c"] .pd-slot{aspect-ratio:4/5;background-color:var(--kinari);background-size:cover;background-position:center;background-repeat:no-repeat}
 html[data-warm="c"] .pd-hot .pd-slot{aspect-ratio:1/1;margin-bottom:32px}
+/* 写真は切れないように枠の中へ収める（袋・瓶・パッケージの形がそろって見えるように） */
+html[data-warm="c"] .pd-slot{display:flex;align-items:center;justify-content:center;padding:9%;box-sizing:border-box;overflow:hidden}
+html[data-warm="c"] .pd .pd-slot img:not(#_){display:block;width:100%!important;height:100%!important;max-width:100%;object-fit:contain}
 html[data-warm="c"] .pd .pd-name:not(#_){font-family:var(--f-head);font-weight:500!important;font-size:18px!important;line-height:1.5;letter-spacing:.02em;color:var(--ink)!important;margin:14px 0 0!important}
 html[data-warm="c"] .pd .pd-end:not(#_){font-family:var(--f-head);font-size:clamp(18px,1.8vw,22px)!important;line-height:1.8;color:var(--ink)!important;margin:40px 0 0!important}
 html[data-warm="c"] .pd .pd-hot .pd-h2:not(#_){margin-bottom:8px!important}
