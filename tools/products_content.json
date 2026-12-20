@@ -1,0 +1,35 @@
+{
+  "_note": "商品の文章。日本語はお店から届いたもの（2026-12-21）。英語はその訳で、お店の確認前。カナダの賞の行だけは、サイト全体の表記（グランプリを外す・パントリー部門）にそろえている",
+  "mix": {
+    "ja": {
+      "h": "グルテンフリー専門店が開発したオリジナルミックス粉",
+      "p": ["Gluten Free T's Kitchenが原材料とおいしさにこだわり、独自に開発した天ぷら粉・唐揚げ粉・たこ焼き粉。", "驚くほど簡単に、おいしく仕上がるのが特徴です。", "毎日のお食事やお弁当、ホームパーティーなど、さまざまなシーンでご活用いただけます。食事制限の有無にかかわらず、どなたにもお楽しみいただける商品です。"],
+      "spec": ["グルテンフリー", "ヴィーガン仕様", "28品目アレルゲン原材料不使用", "無添加", "保存料不使用", "グルテンフリー専用工場で製造"],
+      "end": "食の制限を超えて、誰もが一緒においしい食卓を囲める喜びを。"
+    },
+    "en": {
+      "h": "Original mixes developed by a gluten-free restaurant",
+      "p": ["Tempura, karaage and takoyaki mixes developed by Gluten Free T's Kitchen, with care for both ingredients and flavor.", "They are surprisingly easy to use, with delicious results.", "Enjoy them for everyday meals, bento, home parties and many other occasions. They are made for everyone, with or without dietary restrictions."],
+      "spec": ["Gluten-free", "Vegan", "Made without ingredients containing the 28 Japanese-listed allergens", "Additive-free", "No preservatives", "Made in a dedicated gluten-free facility"],
+      "end": "The joy of everyone sharing a delicious meal together, beyond dietary restrictions."
+    }
+  },
+  "hotsauce": {
+    "ja": {
+      "h": "T's HOT SAUCE",
+      "sub": "国内外で受賞したグルテンフリー＆ヴィーガン万能調味料",
+      "award": ["農林水産省主催 フード・アクション・ニッポン アワード2019 受賞", "グルテンフリーオブザイヤー カナダ2020 パントリー部門 受賞"],
+      "p": ["Gluten Free T's Kitchenが独自に開発した、具だくさんの万能ホットソース。", "餃子や春巻き、炒め物、パスタ、肉料理、魚料理など、ジャンルを問わず幅広い料理にお使いいただけます。マヨネーズと混ぜてディップソースにするのもおすすめです。"],
+      "spec": ["グルテンフリー", "ヴィーガン仕様", "動物性原材料不使用", "無添加"],
+      "end": "ひとさじで、いつもの料理がワンランク上のおいしさに。"
+    },
+    "en": {
+      "h": "T's HOT SAUCE",
+      "sub": "An award-winning gluten-free and vegan all-purpose sauce, recognized in Japan and abroad",
+      "award": ["Food Action Nippon Award 2019, organized by Japan's Ministry of Agriculture, Forestry and Fisheries", "Gluten-Free Canada Product of the Year 2020, Pantry Items"],
+      "p": ["A chunky, all-purpose hot sauce developed by Gluten Free T's Kitchen.", "Use it with all kinds of dishes: gyoza, spring rolls, stir-fries, pasta, meat and fish. It also makes a great dip mixed with mayonnaise."],
+      "spec": ["Gluten-free", "Vegan", "No animal-derived ingredients", "Additive-free"],
+      "end": "One spoonful takes your usual cooking up a level."
+    }
+  }
+}

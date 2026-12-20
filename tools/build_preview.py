@@ -31,7 +31,7 @@ def sub1(pat, rep, s, **kw):
     assert c == 1, pat
     return n
 
-WARM_V = '20261221b'
+WARM_V = '20261221c'
 WARM_NAME = {'a': ('白い食卓', 'Light'), 'b': ('黒板と赤い扉', 'Chalkboard'), 'c': ('紺の誌面', 'Navy')}
 def warm(x, look, name, lang, up, rel):
     """Warm Editorial のデモ用。文言は変えず、上乗せCSS・data属性・デモの切り替え（フッター最下部）だけを足す。
@@ -562,6 +562,10 @@ for name in PAGES:
                     # 9回目：FV の文字（H1〜注記）を .fv8-panel で包む。試し案 ?fv=8 で「下からふわっと出る板」にするため。写真1枚の案（fv=7）では display:contents で今まで通り
                     x = re.sub(r'(<div class="hero-in">.*?</p>\n)(\s*<p lang="(?:ja|en)" class="hero-sub">.*?<div class="sub">.*?</div>)', lambda m: m.group(1) + '<div class="fv8-panel">' + m.group(2) + '</div>', x, count=1, flags=re.S)
                     x = re.sub(r'(<div class="hero-in">\n?\s*)(<h1 .*?</h1>)(.*?)(<div class="fv8-panel">)', lambda m: m.group(1) + m.group(3) + m.group(4) + m.group(2), x, count=1, flags=re.S)
+            if look == 'c' and lang == 'en':
+                # 2026-12-21（yuga）：英語のボタンをそろえる（予約は Book a table、メニューは View menu）
+                for a_, b_ in (('>Make a reservation<', '>Book a table<'), ('>Book<', '>Book a table<'), ('>See the menu<', '>View menu<'), ('aria-label="メニュー"', 'aria-label="Menu"')):
+                    x = x.replace(a_, b_)
             d.mkdir(parents=True, exist_ok=True)
             (d/'index.html').write_text(x, encoding='utf-8')
     print(name)
