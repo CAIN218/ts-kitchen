@@ -90,13 +90,14 @@ def add(x):
         last = max(new)
         for p, us in new.items():
             s = _NUM.sub(nb, "".join(us))
+            s = re.sub(r"[ぁ-ん]{1,8} →", nb, s)  # 行末の矢印だけが次の行に落ちないように
             parts[p] = _TAIL.sub(nb, s) if p == last and len(t) > 12 else s
 
     for i, s in enumerate(parts):
         if i % 2 == 0:
             if s:
                 run.append(i)
-        elif not _INLINE.match(s) or (s[:3].lower() == "<a " and not parts[i - 1].strip() and i > 1 and parts[i - 2].lower() == "</a>"):
+        elif not _INLINE.match(s) or (re.match(r"<a\s", s, re.I) and not parts[i - 1].strip() and i > 1 and parts[i - 2].lower() == "</a>"):
             flush()  # 段落などの区切りと、並んだリンク（ナビ）の境目
     flush()
     return head + sep + pre + "".join(parts)

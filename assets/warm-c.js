@@ -314,6 +314,6 @@
 /* 2026-12-21：スマホでは Instagram の写真を Instagram の行のすぐ下へ移す（見た目と、読み上げ・キー操作の順番をそろえる）。PC は元の位置（2つのアカウントの下） */
 (function(){
   var ig=document.querySelector('.shop-sns .ig'),li=document.querySelector('.shop-sns .sns-list li');if(!ig||!li||!window.matchMedia)return;
-  var ul=li.parentNode,mq=matchMedia('(max-width:767px)'),put=function(){if(mq.matches)li.appendChild(ig);else ul.parentNode.insertBefore(ig,ul.nextSibling)};
+  var ul=li.parentNode,mq=matchMedia('(max-width:767px)'),put=function(){var a=document.activeElement,f=ig.contains(a);if(mq.matches)li.appendChild(ig);else ul.parentNode.insertBefore(ig,ul.nextSibling);if(f)a.focus({preventScroll:true})};
   put();if(mq.addEventListener)mq.addEventListener('change',put);else if(mq.addListener)mq.addListener(put);
 })();
