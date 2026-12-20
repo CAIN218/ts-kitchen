@@ -39,7 +39,7 @@ def main_html(lang, up):
     return f'''<main id="top" class="pd">
 <section class="pd-fv" aria-labelledby="pd-h1">
   <div class="pd-wrap pd-fv-tx">
-    <h1 id="pd-h1" class="pd-h1">{t("T&#39;sの商品", "T&#39;s Products")}</h1>
+    <h1 id="pd-h1" class="pd-h1">{t("お店で買える商品", "T&#39;s Products")}</h1>
     <p class="pd-lead">{t("T&#39;sオリジナルの商品です。販売は店頭のみです。", "Original T&#39;s products. Sold at our restaurants only.")}</p>
     <p class="pd-jump"><a class="pd-go" href="#wholesale">{t("卸売をご希望の事業者様へ", "For wholesale inquiries")}</a></p>
   </div>
@@ -93,7 +93,7 @@ def entry(lang, up):
     """TOP の入口：オンラインショップとは別の、静かな1項目（写真なし・帯なし）"""
     t = (lambda a, b: a if lang == "ja" else b)
     return (f'<section class="pd-entry" id="shop" aria-labelledby="pd-entry-h"><div class="pd-entry-in">'
-            f'<h2 id="pd-entry-h"><span lang="{lang}">{t("T&#39;sの商品", "T&#39;s Products")}</span></h2>'
+            f'<h2 id="pd-entry-h"><span lang="{lang}">{t("お店で買える商品", "T&#39;s Products")}</span></h2>'
             f'<p><span lang="{lang}">{t("お店で販売している、T&#39;sオリジナルの商品です。", "Original T&#39;s products, sold at our restaurants.")}</span></p>'
             f'<a class="pd-go" href="products/"><span lang="{lang}">{t("商品を見る", "See the products")}</span></a></div>'
             # 15回目（HP全体 作る係）：代表的な商品の写真（既存の画像）

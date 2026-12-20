@@ -31,7 +31,7 @@ def sub1(pat, rep, s, **kw):
     assert c == 1, pat
     return n
 
-WARM_V = '20261221a'
+WARM_V = '20261221b'
 WARM_NAME = {'a': ('白い食卓', 'Light'), 'b': ('黒板と赤い扉', 'Chalkboard'), 'c': ('紺の誌面', 'Navy')}
 def warm(x, look, name, lang, up, rel):
     """Warm Editorial のデモ用。文言は変えず、上乗せCSS・data属性・デモの切り替え（フッター最下部）だけを足す。
@@ -158,10 +158,8 @@ def warm_c_html(x, name, lang, up, rel):
         m_bl = re.search(r'\n\s*<a class="btn line" href="' + re.escape(m_fl.group(1)) + r'"[^>]*><span lang="(?:ja|en)">([^<]*)</span></a>', x)
         assert m_bl
         x = x.replace(m_bl.group(0), '', 1).replace(m_fl.group(0), '', 1)
-        flyer = (f'\n    <a class="flyer" href="{m_fl.group(1)}" target="_blank" rel="noopener">{m_fl.group(2)}'
-                 f'<span class="flyer-go"><span lang="{lang}">{m_bl.group(1)}</span></span>'
-                 + m_fl.group(3).replace('<span>', '<span class="flyer-tap">', 1) + '</a>')
-        x = sub1(r'(<div class="row">\s*<a class="btn" href="[^"]*type=catering#contact">.*?</a>\s*</div>)', lambda m: m.group(1) + flyer, x, flags=re.S)
+        # 2026-12-21（yuga）：チラシはサイトから外す（印刷のメールが古い glutenfree@ のため）。同じチラシが写っている Instagram の1枚も外す
+        x = sub1(r'\s*<a href="https://www\.instagram\.com/p/DbQieC3T6Cr/"[^>]*></a>', '', x)
         # 4回目：FV の3案（?fv=1|2|3）用の写真。今の FV（fv なし）では表示しない（display:none と loading=lazy で読み込まない）
         pics = ''.join(f'<img class="fv-{k}" src="{up}src/images/{f}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">'
                        for k, f, w, h in (('food', 'food.jpg', 1464, 943), ('ent', 'entrance.jpg', 1200, 800),
@@ -466,12 +464,14 @@ for name in PAGES:
                         ('GFFS認証', 'GIG認証'),
                         ('GFFS (Gluten-Free Food Service) certified', 'GIG (Gluten Free Safe Spot) certified'),
                         ('GFFS-certified', 'GIG-certified'),
-                        ('プロダクト・オブ・ザ・イヤー<br>2020 グランプリ', 'グルテンフリーオブザイヤー<br>カナダ2020 グランプリ'),
-                        ('Product of the Year<br>2020 Grand Prix', 'Gluten-Free Canada Product<br>of the Year 2020 Grand Prix'),
+                        ('プロダクト・オブ・ザ・イヤー<br>2020 グランプリ', 'グルテンフリーオブザイヤー<br>カナダ2020'),
+                        ('Product of the Year<br>2020 Grand Prix', 'Gluten-Free Canada Product<br>of the Year 2020'),
                         ('alt="Gluten-Free Product of the Year 2020"', 'alt="Gluten-Free Canada Product of the Year 2020"'),
-                        ('カナダ グルテンフリーオブザイヤー2020 パントリー部門 グランプリ', 'グルテンフリーオブザイヤー カナダ2020 パントリー部門 グランプリ'),
-                        ('Gluten-Free Product of the Year 2020 Canada, Pantry category Grand Prix', 'Gluten-Free Canada Product of the Year 2020, Pantry Items Grand Prix'),
-                        ('Gluten-Free Product of the Year 2020, Canada — Pantry category Grand Prix', 'Gluten-Free Canada Product of the Year 2020, Pantry Items Grand Prix'),
+                        ('カナダ グルテンフリーオブザイヤー2020 パントリー部門 グランプリ', 'グルテンフリーオブザイヤー カナダ2020 パントリー部門'),
+                        # 2026-12-21（yuga）：受賞マークに無い「グランプリ」を外す
+                        ('グルテンフリーオブザイヤー カナダ2020 パントリー部門 グランプリ受賞', 'グルテンフリーオブザイヤー カナダ2020 パントリー部門 受賞'),
+                        ('Gluten-Free Product of the Year 2020 Canada, Pantry category Grand Prix', 'Gluten-Free Canada Product of the Year 2020, Pantry Items'),
+                        ('Gluten-Free Product of the Year 2020, Canada — Pantry category Grand Prix', 'Gluten-Free Canada Product of the Year 2020, Pantry Items'),
                     ]
                     # 21回目（yuga 2026-11-26「グルテンフリーシェフが考えた 米粉レシピのヘルシープレート これ本の正式名」）：本の名前を正式名に。英題は正式なものが無いので、コンサルの書き方にそろえる（要確認）
                     NAME_FIX += [
