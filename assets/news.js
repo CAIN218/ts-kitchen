@@ -27,18 +27,22 @@
       pager.appendChild(btn('>',page+1,{name:L('次のページ','Next page'),off:page===pages}))}
     if(say)status.textContent=L(hit.length+'件中 '+show.length+'件を表示',show.length+' of '+hit.length+' shown')}
 
-  function openHash(){var id=decodeURIComponent(location.hash.slice(1)),li=id&&d.getElementById(id);if(!li||items.indexOf(li)<0)return false;
+  function openHash(){var id=location.hash.slice(1),li=id&&d.getElementById(id);if(!li||items.indexOf(li)<0)return false;
     if(!match(li))cat='all';page=Math.floor(items.filter(match).indexOf(li)/PER)+1;render();set(li,true);save('#'+id);
     li.scrollIntoView({block:'start'});return true}
 
-  list.addEventListener('click',function(e){var b=e.target.closest('button.nw-row');if(b)set(b.closest('.nw-item'),b.getAttribute('aria-expanded')!=='true')});
+  list.addEventListener('click',function(e){var b=e.target.closest('button.nw-row');if(!b)return;
+    var li=b.closest('.nw-item'),open=b.getAttribute('aria-expanded')!=='true',now=location.hash;set(li,open);
+    /* 最後に開いた1件を URL に残す。それを閉じたら消す */
+    save(open?'#'+li.id:now==='#'+li.id?'':now)});
   tabsBox.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cat=b.getAttribute('data-f');page=1;render(true);save()});
   pager.addEventListener('click',function(e){var b=e.target.closest('button[data-p]');if(!b)return;page=+b.getAttribute('data-p');render(true);save();
-    var now=pager.querySelector('[aria-current]');if(now)now.focus({preventScroll:true});tabsBox.scrollIntoView({block:'start'})});
+    /* 読む位置と一緒に、キーボードの位置も一覧の先頭へ戻す */
+    list.focus({preventScroll:true});tabsBox.scrollIntoView({block:'start'})});
   addEventListener('hashchange',openHash);
 
   var q=new URLSearchParams(location.search),c=q.get('cat');if(tabs.some(function(t){return t.getAttribute('data-f')===c}))cat=c;page=parseInt(q.get('page'),10)||1;
-  items.forEach(function(li){set(li,false)});list.classList.add('nw-ready');tabsBox.hidden=false;
+  items.forEach(function(li){set(li,false)});list.classList.add('nw-ready');list.tabIndex=-1;tabsBox.hidden=false;
   render();openHash();
   /* 初めの表示では開閉の動きを付けない */
   requestAnimationFrame(function(){requestAnimationFrame(function(){list.classList.add('nw-anim')})});

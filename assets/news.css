@@ -38,6 +38,8 @@ html[data-warm="c"] .nw-h:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin
 html[data-warm="c"] .nw-row:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){appearance:none;position:relative;display:grid;gap:6px;width:100%;box-sizing:border-box;margin:0;padding:18px 36px 18px 0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none;font:inherit;color:var(--ink)!important;text-align:left}
 html[data-warm="c"] button.nw-row:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){cursor:pointer}
 /* 開閉の印：＋ → − */
+html[data-warm="c"] .nw-list:focus{outline:none!important}
+html[data-warm="c"] .nw-list:not(.nw-ready) .nw-ic{display:none}
 html[data-warm="c"] .nw-ic{position:absolute;right:4px;top:50%;width:16px;height:16px;margin-top:-8px}
 html[data-warm="c"] .nw-ic::before,html[data-warm="c"] .nw-ic::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;background:var(--acc-text-on-cream)}
 html[data-warm="c"] .nw-ic::after{transform:rotate(90deg)}

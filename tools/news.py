@@ -1,6 +1,6 @@
 """お知らせ：トップの最新3件と、一覧ページ（warm-c/news/・warm-c/en/news/）の中身を作る。build_products_demo.py から呼ぶ。
 内容は tools/news.json、見た目は assets/news.css、絞り込み・開閉・ページ切り替えは assets/news.js。JS が無い時は全件を開いた状態で読める。"""
-import json, pathlib, re
+import datetime, json, pathlib, re
 from html import escape
 
 ITEMS = json.loads((pathlib.Path(__file__).with_name("news.json")).read_text(encoding="utf-8"))["items"]
@@ -12,6 +12,7 @@ TABS = (("all", "すべて", "All"), ("important", "重要・営業時間", "Imp
 assert len({n["id"] for n in ITEMS}) == len(ITEMS), "news.json: id が重複"
 for _n in ITEMS:
     assert re.fullmatch(r"\d{4}(-\d{2}(-\d{2})?)?", _n["date"]) and _n["cat"] in CATS, _n["id"]
+    datetime.date.fromisoformat((_n["date"] + "-01-01")[:10])  # 2026-13-40 のような日付はここで止まる
 
 def ordered():
     return sorted(ITEMS, key=lambda n: n["date"], reverse=True)
