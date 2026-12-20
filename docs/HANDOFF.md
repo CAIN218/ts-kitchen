@@ -1,0 +1,201 @@
+# 引き継ぎ資料（2026-12-20）クラウドのプロジェクト → Windows の Claude Code
+
+このファイルは、これまでクラウドの「Claude プロジェクト」で進めてきた作業を、yuga の Windows PC（`D:\Repos\ts-kitchen`）の Claude Code に移すためのものです。パスワードや秘密情報は書いていません（ログインは yuga 本人が行う）。
+
+- 第1部：Windows 移行の手順（先にこれを読む）
+- 第2部：サイトと作業の現状
+- 第3部：未解決・要確認の一覧
+- 第4部：これまでの決定の記録
+
+---
+
+# 第1部　Windows 移行の手順
+
+## 0. 新しい作業の形
+```
+yuga ↔ Claude Code（総括）→ 必要な担当だけサブエージェント → Playwright で動作テスト
+     → Codex が読み取り専用で独立レビュー → 問題あれば Claude が修正 → 再確認
+     → yuga に報告 → GitHub にマージ → yuga の OK → WordPress の本番に反映
+```
+ルールの詳細は同じリポジトリの `CLAUDE.md`。専門家9人の定義は `.claude/agents/`。
+
+## 1. 道具を入れる（初回だけ）
+PowerShell で順に実行します（すでに入っているものは飛ばす）。
+
+1. **Git**：`winget install --id Git.Git -e`
+2. **Node.js（LTS）**：`winget install --id OpenJS.NodeJS.LTS -e` → 新しい PowerShell を開き `node -v`
+3. **Python 3**：`winget install --id Python.Python.3.12 -e` → `python --version`（ビルドスクリプト用。`python3` が無ければ `python` で読み替える）
+4. **GitHub CLI**：`winget install --id GitHub.cli -e` → `gh auth login`（ブラウザで CAIN218 としてログイン）
+5. **Claude Code**：公式の手順に従う（`winget install Anthropic.ClaudeCode`、または `npm install -g @anthropic-ai/claude-code`）。入れたら `claude` で起動し、ログイン。うまくいかないときは https://docs.claude.com/ の Claude Code のセットアップを見る。
+6. **Codex CLI**：`npm install -g @openai/codex` → `codex` を一度起動して ChatGPT アカウントでログイン。
+   - Windows ネイティブでサンドボックスが動かない場合は **WSL** を使う：管理者 PowerShell で `wsl --install` → 再起動 → WSL の中で Node と Codex を入れ直す（`npm install -g @openai/codex`）。レビューは `cd /mnt/d/Repos/ts-kitchen` で実行する。
+7. **Playwright**（動作テスト・撮影用）：リポジトリ内で
+   ```
+   npm init -y        # package.json が無い場合のみ。コミットはしない
+   npm install -D playwright
+   npx playwright install chromium
+   ```
+   `tools/shots.js` は `require('playwright')` を使う。（クラウド版では `/opt/node-tools` を探していたが、Windows では上の install でよい。）
+
+## 2. リポジトリを用意する
+```
+cd D:\Repos
+git clone https://github.com/CAIN218/ts-kitchen.git     # 既にあれば: cd ts-kitchen; git pull
+cd ts-kitchen
+git log --oneline -3                                      # 最新の main か確認
+```
+この引き継ぎの PR がマージされていれば、`CLAUDE.md` と `docs/HANDOFF.md` が入っています。
+
+## 3. 動作確認（5分）
+```
+python tools/build_preview.py
+python tools/build_products_demo.py
+python tools/build_products_demo.py
+node tools/shots.js --pages index --widths 390 --langs ja --out .shots/check
+```
+`.shots/check/index-ja-390.png` ができ、コンソールに横スクロール・エラーが出なければOK。ローカルで見るなら `npx serve .` などで `warm-c/` を開く。`.shots/` は Git に入れない（`.gitignore` を確認）。
+
+## 4. Claude Code に最初に貼る文
+`claude` をリポジトリの一番上で起動し、次を貼ります。
+
+```
+このリポジトリ（Gluten Free T's Kitchen のサイト）の作業を、クラウドのプロジェクトからこのPCに移した。
+まず CLAUDE.md と docs/HANDOFF.md を最後まで読んで、次を日本語で短く答えて：
+1) 今の状態（本番は何で、warm-c はどこまで進んでいるか）
+2) 未解決・要確認の事項の上位5つ
+3) 守るルール（文章・紺#1c2b45・カード/角丸禁止・pill・WPは確認してから）の復唱
+そのあと、ビルド（tools/build_preview.py → build_products_demo.py を2回）が通るか確認して、結果を報告して。
+WordPress には何もしないこと。以後の作業は CLAUDE.md の流れ（総括→必要な担当→Playwright→Codexレビュー→報告）で進めて。
+```
+
+## 5. WordPress を触るとき
+- Claude Code から本番のWPに入る操作は、**ブラウザで yuga 本人がログイン**したうえで行う（パスワードは共有しない）。Claude in Chrome 拡張を入れておくと、ログイン済みのChromeを操作できる。
+- 反映の前に必ず：UpdraftPlus バックアップ → yuga に対象と変更内容を伝えて OK を取る → 1ページずつ反映 → PC・スマホで確認。
+
+## 6. クラウド側に残るもの
+- クラウドのプロジェクトのチャット・メモリ（この資料はそこから書き起こした）。参照だけで、以後の更新はこのリポジトリの資料に書く。
+- クラウド上の `/mnt/project-files/`（Canva 写真の素材 `canva-photos/`、`warm-editorial/` 配下の作業メモ・撮影、請求書など）はリポジトリに入っていない。必要なものはプロジェクトの Library から手動でダウンロードして `D:\Repos\ts-kitchen-assets\` などに置く。（写真の台帳 `canva-photos/catalog.md`、FV検討 `warm-editorial/fv-r1/`、整理変更 `c-r15/r15-changes.md`、コスト監査 `cost-audit/report.md`、商品ページの `products/brief.md`。）
+
+---
+
+# 第2部　現状
+
+## 2-1. サイト・ホスティング
+- 公開サイト：https://glutenfree.co.jp/ （WordPress 7.1.3、テーマ Hestia、Polylang、Elementor、Contact Form 7）
+- ホスティング：ロリポップ！（GMOペパボ）。PHP 8.3.37（CGI）に 2026-11-23 から切替済み（以前は 7.4.33）。戻すときはロリポップの PHP 設定。
+- アクセスログ：ロリポップのログ（Analog / raw logs、90日）。10/23〜11/22 は1日 約1,631ページ、実人間は約200人/日と推定。ChatGPT からの流入が約1万、findmeglutenfree 約3千。
+- お店は Google Search Console を使っていない。
+- GA4：2026-11-23 から稼働。測定ID `G-L74K3W5D19`（公開ID）、プロパティ glutenfree.co.jp、Google アカウントは yuga の3つ目の Chrome アカウント。WPCode の PHP スニペット 4260（wp_head、ログイン中の編集者は除外）。同意バナーなし（yuga OK）。お店のスタッフを GA の管理者に追加するのは後日。
+- お店：Gluten Free T's Kitchen（株式会社飯野）。原宿店（NEW）・六本木店・上野広小路店。予約は TableCheck の共通ページ（店舗別URLは無い）。
+
+## 2-2. 本番の WordPress ページ（ID）
+| ページ | ID | URL |
+|---|---|---|
+| トップ（英語・Polylang EN） | **4207** | `/` |
+| トップ（日本語コピー） | **4258** | `/ja/home-ja/`（`/ja/` と `/?lang=ja` はここへ転送） |
+| メニュー | 4208 | `/menu/` |
+| 会社概要 | 4209 | `/about/` |
+| コンサルティング | 4223 | `/consulting/` |
+| メディア・取材 | 4224 | `/media/` |
+| 問合せフォーム（CF7） | 394 | → 61@glutenfree.co.jp、自動返信ON、ボット対策なし |
+- **トップを更新するときは 4207 と 4258 の両方**。
+- 英語のスラッグは 2026-11-22 から有効。旧日本語URLは 301 転送（Redirection プラグイン）。旧ページ（about-us、about-en、contact-us など）は 11/22 にごみ箱へ。下書きの コンサルティング(旧) / メディア・取材(旧) は残している。`apple-touch-icon.png` と `/company/` の301も追加済み。
+- 中身は `post_content` を `<!-- wp:html -->` で包んだもの。テンプレートは elementor_canvas。更新は REST（`/wp-json/wp/v2/pages/{id}`、`X-WP-Nonce`）で、画像は `{{IMG:file}}` を `tsk-` のメディアURLに置換。バックアップは UpdraftPlus（直近 2026-11-23 20:23 ほか）。
+
+## 2-3. プラグイン・設定の状況
+- 2026-10-19 のセキュリティ対応（yuga OK、**WPユーザーは追加しない**）：WP 6.9.10→7.1.3、Elementor 4.0.3→4.3.5、不要テーマ13個・Duplicate Page・Site Kit 削除。WPCode スニペット 4222（匿名の `/wp/v2/users` 遮断、X-Content-Type-Options、X-Frame-Options、Referrer-Policy）。
+- WP Mail SMTP：停止中（旧設定は info@glutenfree.ciao.jp）。yuga は 61@glutenfree.co.jp（smtp.lolipop.jp、465 SSL）で有効にしたい。**アドレスの確認と、パスワードの入力は yuga 本人が行う**。今のフォームメールはサーバー既定で届く（11/23 yuga のテスト OK）。
+- Instagram フィード：90日以上更新されていない。お店の Instagram アカウントでログインして、WPのプラグイン設定で再接続が必要。
+- WPの「アクセシビリティ声明」の通知は無視してよい。
+- 未実施：HSTS/CSP、readme.html/license.txt の非公開、Flamingo / WP Mail SMTP のログ記録（yuga の OK 待ち）。
+
+## 2-4. 本番のデザイン（今、公開されているもの）
+- Fraunces / Zen Old Mincho（見出し）、Figtree / Zen Kaku Gothic New（本文）、紺 #1c2b45 ＋ オレンジ。ふわっとしたアニメーション「A+」。10/21 に5ページへ反映済み。
+- **不具合**：`src/` と `wp/` の Google Fonts URL の `Fraunces:opsz,wght@9..144,500;600;700` が HTTP 400 になり、4つの Web フォントが読み込まれていない可能性が高い（公開ページで要確認）。正しくは `9..144,500;9..144,600;9..144,700`。warm-c 側は直してある。本番の修正は yuga の OK が必要。
+
+## 2-5. リポジトリ（CAIN218/ts-kitchen）
+- `src/`：本番（WordPress）用の元データ（`index/menu/about/consulting/media.html`、`style.css`、`script.js`、`anim/`、`images/`）。
+- `tools/build_wp.py`：`src/` から `wp/`（WPに貼る断片）を作る。
+- `warm-c/`：**運用前の新デザイン**（日本語 `warm-c/`、英語 `warm-c/en/`、`warm-c/products/` は商品ページ）。`tools/build_preview.py` と `tools/build_products_demo.py` で `src/` ＋ `assets/` から生成。**手で直さない**。
+- `assets/`：`warm-c.css`、`warm-c.js`、`warm.js`、`stores.css`、`form.js`、画像（`assets/img/` にFV用の `food-sp.jpg`、`stores/`、`catering.jpg` など）。
+- `tools/shots.js`：Playwright の撮影（既定 `--site warm-c`、5幅、ja/en）。`--query`、`--top`、`--drawer` あり。
+- `tools/langsplit.py`：JA/EN分割用。`tools/build_products_images.py`：商品画像。
+- プレビュー：https://cain218.github.io/ts-kitchen/ （main → GitHub Pages、`warm-c/` へ転送、noindex）。
+- `split/`、`warm-a/`、`warm-b/` は 2026-11-29 に削除（git の履歴から戻せる）。リモートのブランチは yuga が整理し、今は main のみ（`delete_branch_on_merge` 有効）。クラウド環境ではブランチ削除ができなかった。
+- ビルドの順番（逆にすると商品ページ・ナビの「商品」が消える）：`build_preview.py` → `build_products_demo.py`（2回）。
+
+## 2-6. warm-c（新デザイン）の到達点
+採用の経緯：2026-11-24 に社長が「紺」を選び、warm-c（紺の誌面）が今後のデザインに。アクセントは金茶。
+- **FV（トップのファーストビュー）**：fv8「全画面ふわっと」で確定。1枚の大きな料理写真が全画面、2秒かけてヘッダーが降り、見出し帯が写真下から上がる。スクロールは止めず、アニメは毎回2秒フルで再生（スキップなし）。SPは料理写真を90°回転した `food-sp.jpg`。
+- **UI**：ボタンは pill。角は四角（ロゴ・認証の丸だけ円）。大文字のeyebrowは廃止。余計な横罫線は廃止（残すのは表の行・店舗の区切り・メニューの店舗タブ・年表）。
+- **トップ**：店舗写真は全幅の 4:3 ストリップ（PC 3 枚 / タブレット 2 枚 / SP 1枚＋のぞき、無限ループ）。受賞の帯はトップと会社概要だけ。
+- **メニュー**：店舗タブ → メニュー画像 → 注意書きの順。画像はピンチ・ダブルタップ・ホイール・ドラッグで拡大（.wc-zoom）。
+- **お問い合わせ**：1つのフォームに統合。最初の項目が種類（取材／コンサル／ケータリング・お弁当／その他、必須）。3ステップ（入力→確認→送信・完了）。デモでは送信しない（**本番のCF7の変更は別の作業**）。コンサル系のリンクは `media/?type=consulting#contact` に統一。
+- **会社概要**：会社情報を冒頭近くに。順番は 理念→経歴→数字（5万人／700+）→事業（リンク）→沿革（事業のみ）→プロフィール→受賞歴→Japan Times→ポリシー。
+- **コンサル**：hero→選ばれる理由（8項目、yuga OK）→サービス→実績（数字＋実績）→なぜ→創業者→流れ→問い合わせ。
+- **商品ページ**（ホットソース・天ぷら粉・たこ焼き・唐揚げのミックス、卸先募集）：別作業として `warm-c/products/` にデモあり。内容は `/mnt/project-files/products/brief.md` 参照。ナビに「商品」と、トップの `pd-entry`（商品｜SNS の2列）。
+- **名称の確定（yuga OK）**：認証＝「GIG認証（Gluten Free Safe Spot・飲食店向け）」（GFFS→GIG。GIGは Gluten Intolerance Group）。カナダの賞＝「グルテンフリーオブザイヤー カナダ2020」／"Gluten-Free Canada Product of the Year 2020"。本の題名＝『グルテンフリーシェフが考えた 米粉レシピのヘルシープレート』。英語のコピーライト＝"© Iino Co., Ltd. / Tainoikako Co., Ltd."（ローマ字は未確認）。取引先の英語名＝Nippon Shurui Hanbai Co., Ltd. / Kokubu Group Corp. / Itsuji Shokusan / Niigata Seifun（Claude 判断）。上野の英語メニュー画像は日本語と同じ `2026/08/1.png`。「ご来店の店舗をお選びください。」は削除（yuga OK）。
+- **JA/EN分割**（2026-11-23 yuga が案Aを選択）：`/` が日本語、`/en/...` が英語、言語ボタンのみ（英語ブラウザ向けのお知らせバーは無し）。warm-c でも同様。**お店がOKと言うまで WP には反映しない**。反映するときは Polylang の既定を日本語にし、EN ページを作り、`?lang=en`・`/ja/`・`/ja/home-ja/`（4258の扱い）・menu-en・home-en を 301 にする。英語の `<title>`/description 案は yuga の確認待ち。
+- 写真：クラウド環境から glutenfree.co.jp の画像はダウンロードできなかった。WPの `tsk-*` は `src/images` と同一で、より大きい元画像は無い。きれいな元画像はお店のカメラのデータが必要。Canva の写真素材は `/mnt/project-files/canva-photos/`（台帳 `catalog.md`）。
+
+## 2-7. 次にやること（順番の目安）
+1. warm-c の最終確認（yuga が PC・スマホで見る）。
+2. 本番化の前の整理：`warm-c.css` の約530個の `!important` を整理（WPの Hestia と共存させるため）。
+3. 本番化：`src/` に warm-c を取り込む → `build_wp.py` を warm-c 対応にする → UpdraftPlus → ページごとに反映（トップは 4207 と 4258 の両方）→ PC・スマホで確認 → フォントURL（Fraunces）の修正も同時に。
+4. お問い合わせフォームの統合を本番の CF7 に反映（種類の選択・3ステップ・転送先）。
+5. 日英分割の本番反映（お店の承認後）。
+6. 商品ページの公開。
+
+---
+
+# 第3部　未解決・要確認
+
+yuga かお店に確認が要るもの。勝手に直さない。
+
+## yuga の判断待ち
+- 英語の本の題名（暫定 "Healthy Rice-Flour Plates from a Gluten-Free Chef"、公式の英題なし）。
+- GDPR / プライバシーポリシーの本文（デモは仮の文）。プライバシーポリシーのURLも無い。
+- お問い合わせの本番の導線（CF7 の転送先、フォーム統合のやり方、企業名を任意にするか）。
+- 英語の「メニューを見る」の言い方、種類ラベルの英語。
+- JA の会社名が英語ページに混ざっている点（英語のグループ名・コピーライト）。
+- 英語の日英アレルギー注意書きの表現。
+- 日英分割の公開時期、英語の `<title>` 案。
+- 店舗写真・原宿店の写真の元データ（お店から）。
+- 情報を減らす候補（`/mnt/project-files/warm-editorial/c-r7/reduce-candidates.md`、未回答）。
+- WP Mail SMTP を 61@glutenfree.co.jp で有効化（アドレスの確認とパスワード入力は yuga）。
+- Flamingo / メールログの導入、GA に店のスタッフを管理者追加、GAのデータを yuga と見る（11/30目安だった）。
+
+## お店に確認
+- メニューの MSG（英語メニューだけにある）。
+- 「5万人」の数字。
+- L.O.：原宿 21:00、他は 20:30 の違い。
+- 賞の年。GIG / GFFS / GFCO の呼び方。
+- 61@ と glutenfree@ のどちらをメールの宛先にするか。
+- Instagram の再接続（お店のログインが必要）。
+- コンサル英語ページの h3 `certificationsupport`。SNSリンクの文言。SP のドロワーに IG / YT のアイコンを置くか。
+- メニュー画像・営業時間・定休日が最新か（定期的に）。
+
+## 技術的な宿題
+- Fraunces の Google Fonts URL（上記）。
+- warm-c の `!important` の整理。
+- クラウドにしかない素材（`/mnt/project-files/`）の持ち出し。
+- Windows 用に `tools/shots.js` のPlaywright読み込み（`/opt/node-tools` のフォールバック）を整えるなら npm で入れる。
+
+---
+
+# 第4部　これまでの決定（日付つき）
+
+- 2026-10-19：セキュリティ対応。ユーザーを増やさない。
+- 2026-10-20/21：アニメーション A+（小麦なし）と新フォント・紺×オレンジを本番に反映（yuga OK、1ページずつ）。
+- 2026-10-28：作業の流れ（yuga が課題を1つ書く → 係に分ける）。**2026-12-20 に廃止**（Windows の Claude Code が総括）。
+- 2026-11-03：文章・数字・情報は公開中サイトが正（書き換えない）。
+- 2026-11-22：旧ページの整理、英語スラッグ公開、デモ整理。
+- 2026-11-23：PHP 8.3 へ、GA4 開始、日英分割は案A、GitHub マージは確認なしで可。
+- 2026-11-24：社長が紺を選択 → warm-c。専門家9人の運用を承認。
+- 2026-11-25：クレジット削減（係ごとに企画〜修正まで一貫、小さい修正は1人）。FV は fv8、ボタンは pill、角は四角、横罫線を減らす、名称の確定。
+- 2026-11-26：FV はスクロールを止めず、アニメを毎回2秒フルで再生。
+- 2026-11-29：warm-a/b と split/ を削除、warm-c が運用前のプレビュー。
+- 2026-12-20：Windows の Claude Code ＋ Playwright ＋ Codex レビュー（読み取り専用）へ移行。この引き継ぎ資料を作成。
+
+## 専門家9人（`.claude/agents/`）
+researcher・brand-strategist・art-director・ux-designer・ui-designer・content・frontend-engineer・design-critic・qa。必要なときだけ呼ぶ。小さな修正は総括1人で。critic と QA は Critical / High / Medium / Low で指摘し、Critical・High が残るうちはデモに出さない。モデルは art-director・frontend-engineer・design-critic が Opus、それ以外は Sonnet。
