@@ -6,15 +6,14 @@
 - FV は2案：?fv=a（既定・紺の舞台）／?fv=b（2商品分割）。選んだものは localStorage（wc-pdfv）に残し、html[data-pdfv] で切り替える
 - 店舗の住所・電話はフッター（既存）から読み取って使う（書き写さない）"""
 import re, json, pathlib
+import html as _html
 import phrase
 R = pathlib.Path(__file__).resolve().parent.parent
 C = R / "warm-c"
-V = "20261125v3"
+V = "20261221c"
 
-# 商品ごとの特徴・用途は tools/products_content.json に書くと表示される（無い間は何も出さない）。
-# 形：{"tempura": {"ja": "…", "en": "…"}, "hotsauce": {...}, ...}。文面は店からの正式なものだけを入れる
-_CF = R / "tools" / "products_content.json"
-CONTENT = json.loads(_CF.read_text(encoding="utf-8")) if _CF.exists() else {}
+# 商品の文章（日本語はお店から届いたもの。書き換えない）
+CONTENT = json.loads((R / "tools" / "products_content.json").read_text(encoding="utf-8"))
 
 NAV = {"ja": ("商品", "会社概要", "卸売・お取り扱い"), "en": ("Products", "About us", "Wholesale")}
 
@@ -26,25 +25,41 @@ def slot_style(k, up):
 
 def main_html(lang, up):
     t = (lambda a, b: a if lang == "ja" else b)
-    items = [
-        ("tempura", t("てんぷら粉", "Tempura batter mix"), t("28品目アレルゲン不使用", "Free from the 28 Japanese-listed allergens")),
-        ("hotsauce", t("ホットソース", "Hot sauce"), t("無添加・グルテンフリー・ヴィーガン", "Additive-free, gluten-free, vegan")),
-        ("takoyaki", t("たこ焼き粉", "Takoyaki mix"), t("28品目アレルゲン不使用", "Free from the 28 Japanese-listed allergens")),
-        ("karaage", t("唐揚げ粉", "Karaage mix"), t("28品目アレルゲンフリー", "Free from the 28 Japanese-listed allergens")),
-    ]
-    lis = "".join(
-        f'<li class="pd-item"><div class="pd-slot" data-slot="{k}" role="img" aria-label="{n}"{slot_style(k, up)}></div>'
-        f'<h2 class="pd-name">{n}</h2><p class="pd-note">{d}</p>'
-        + (f'<p class="pd-use">{CONTENT[k][lang]}</p>' if CONTENT.get(k, {}).get(lang) else "") + '</li>' for k, n, d in items)
+    esc = lambda s: _html.escape(s, quote=True)
+    ps = lambda c: "".join(f'<p class="pd-tx">{esc(p)}</p>' for p in c["p"])
+    ul = lambda cls, xs: f'<ul class="{cls}">' + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>"
+    slot = lambda k, n: f'<div class="pd-slot" data-slot="{k}" role="img" aria-label="{n}"{slot_style(k, up)}></div>'
+    mix, hot = CONTENT["mix"][lang], CONTENT["hotsauce"][lang]
+    lis = "".join(f'<li class="pd-item">{slot(k, n)}<h3 class="pd-name">{n}</h3></li>' for k, n in (
+        ("tempura", t("天ぷら粉", "Tempura batter mix")), ("karaage", t("唐揚げ粉", "Karaage mix")), ("takoyaki", t("たこ焼き粉", "Takoyaki mix"))))
     return f'''<main id="top" class="pd">
 <section class="pd-fv" aria-labelledby="pd-h1">
   <div class="pd-wrap pd-fv-tx">
-    <h1 id="pd-h1" class="pd-h1">{t("お店で買える商品", "T&#39;s Products")}</h1>
+    <h1 id="pd-h1" class="pd-h1">{t("お店で買える商品", "Available at Our Restaurants")}</h1>
     <p class="pd-lead">{t("T&#39;sオリジナルの商品です。販売は店頭のみです。", "Original T&#39;s products. Sold at our restaurants only.")}</p>
     <p class="pd-jump"><a class="pd-go" href="#wholesale">{t("卸売をご希望の事業者様へ", "For wholesale inquiries")}</a></p>
   </div>
 </section>
-<section class="pd-list" aria-label="{t("商品", "Products")}"><div class="pd-wrap"><ul class="pd-grid">{lis}</ul></div></section>
+<section class="pd-mix" aria-labelledby="pd-mix-h"><div class="pd-wrap">
+  <div class="pd-mix-in">
+    <h2 class="pd-h2" id="pd-mix-h">{esc(mix["h"])}</h2>
+    <div>{ps(mix)}</div>
+    {ul("pd-spec", mix["spec"])}
+  </div>
+  <ul class="pd-grid">{lis}</ul>
+  <p class="pd-end">{esc(mix["end"])}</p>
+</div></section>
+<section class="pd-hot" aria-labelledby="pd-hot-h"><div class="pd-wrap pd-hot-in">
+  {slot("hotsauce", esc(hot["h"]))}
+  <div class="pd-hot-tx">
+    <h2 class="pd-h2" id="pd-hot-h">{esc(hot["h"])}</h2>
+    <p class="pd-sub">{esc(hot["sub"])}</p>
+    {ul("pd-award", hot["award"])}
+    {ps(hot)}
+    {ul("pd-spec", hot["spec"])}
+    <p class="pd-end">{esc(hot["end"])}</p>
+  </div>
+</div></section>
 <section class="pd-ws" id="wholesale" aria-labelledby="pd-ws-h"><div class="pd-wrap">
   <h2 class="pd-ws-h" id="pd-ws-h">{t("お取り扱いをご希望の事業者様へ", "For businesses interested in stocking T&#39;s products")}</h2>
   <p class="pd-ws-p">{t("T&#39;sの商品を取り扱いたい事業者様を募集しています。", "We are looking for businesses who would like to carry T&#39;s products.")}</p>
@@ -61,7 +76,7 @@ def make_page(lang):
     t = (lambda a, b: a if lang == "ja" else b)
     html = re.sub(r"<title>.*?</title>", t("<title>商品｜Gluten Free T's Kitchen</title>", "<title>Products | Gluten Free T's Kitchen</title>"), html)
     html = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % t(
-        "Gluten Free T's Kitchen のオリジナル商品（てんぷら粉、ホットソースほか）のご紹介。販売は店頭のみ。卸売・お取り扱いのご相談も受け付けています。",
+        "Gluten Free T's Kitchen のオリジナル商品（天ぷら粉、ホットソースほか）のご紹介。販売は店頭のみ。卸売・お取り扱いのご相談も受け付けています。",
         "Original products from Gluten Free T's Kitchen: tempura batter mix, hot sauce and more. Sold in store only. Wholesale inquiries welcome."), html)
     html = html.replace('data-page="media"', 'data-page="products"')
     # 背景・FV の小さなスクリプト（トップの wc-fv は読まない）
@@ -93,7 +108,7 @@ def entry(lang, up):
     """TOP の入口：オンラインショップとは別の、静かな1項目（写真なし・帯なし）"""
     t = (lambda a, b: a if lang == "ja" else b)
     return (f'<section class="pd-entry" id="shop" aria-labelledby="pd-entry-h"><div class="pd-entry-in">'
-            f'<h2 id="pd-entry-h"><span lang="{lang}">{t("お店で買える商品", "T&#39;s Products")}</span></h2>'
+            f'<h2 id="pd-entry-h"><span lang="{lang}">{t("お店で買える商品", "Available at Our Restaurants")}</span></h2>'
             f'<p><span lang="{lang}">{t("お店で販売している、T&#39;sオリジナルの商品です。", "Original T&#39;s products, sold at our restaurants.")}</span></p>'
             f'<a class="pd-go" href="products/"><span lang="{lang}">{t("商品を見る", "See the products")}</span></a></div>'
             # 15回目（HP全体 作る係）：代表的な商品の写真（既存の画像）

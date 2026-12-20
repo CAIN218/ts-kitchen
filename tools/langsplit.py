@@ -14,7 +14,7 @@ def site_path(page, lang):
 # 英語ページの <title> と description（元のページには英語版が無いため、ページ内の既存の英語の文だけで作った案。要確認）
 EN_META = {
     'index': ("Gluten Free T's Kitchen | Gluten-Free Restaurant (Harajuku, Roppongi, Ueno-Hirokoji)",
-              "We were the first restaurant in Asia to receive gluten-free certification."),
+              "Asia's first certified gluten-free restaurant. Dishes made without wheat, barley or rye, at our three locations in Harajuku, Roppongi and Ueno-Hirokoji."),
     'menu': ("Menu | Gluten Free T's Kitchen", None),
     'about': ("About us | Gluten Free T's Kitchen (Iino Co., Ltd.)", None),
     'consulting': ("Consulting | Gluten Free T's Kitchen (Iino Co., Ltd.)", None),
