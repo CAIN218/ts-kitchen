@@ -1,5 +1,60 @@
 # Gluten Free T's Kitchen サイト（CAIN218/ts-kitchen）
 
+> 2026-12-20 から作業の場は「Windows の Claude Code（`D:\Repos\ts-kitchen`）」。クラウドのプロジェクトチャット経由は廃止。現状の全体像は `docs/HANDOFF.md` を先に読むこと。
+
+## 作業の流れ（総括 = Claude Code 本体）
+```
+yuga（相談・デザインの選択・最終確認）
+  ↕
+Claude Code（総括）  ← このリポジトリで起動
+  │ 必要な担当だけ .claude/agents/ のサブエージェントで呼ぶ（デザイン / 実装 / リサーチ …）
+  ↓
+動作テスト（Playwright。375 / 390 / 430 / 768 / 1440）
+  ↓
+Codex 独立レビュー（読み取り専用・編集権限なし）
+  └ 問題あり → Claude が修正 → Codex がもう一度確認
+  ↓
+yuga に報告 → GitHub にマージ → yuga の OK → WordPress の本番に反映
+```
+- ブランチを切って作業し、PR を作る。このリポジトリは yuga の個人用なので、**GitHub へのマージは確認なしでよい**（2026-11-23 yuga）。
+- **WordPress（公開中のサイト）を変える操作は、実行前に必ず yuga の確認を取る。** 過去の「OK」は次の作業に引き継がない。
+- 質問・確認・デモ・完了報告は yuga に直接、日本語で、短く。
+
+## Codex レビューの手順（実装・テストのあと、報告の前に必ず行う）
+1. 変更をコミットしておく（`git diff main...HEAD` がレビュー対象）。
+2. 読み取り専用で Codex を起動する（編集させない）:
+```
+codex exec --sandbox read-only "このリポジトリの現在のブランチを main と比較してレビューして。見るもの: (1) 表示崩れ・横スクロール・リンク切れ (2) CLAUDE.md の守ること（文章・数字・アレルギー表記を変えていないか、紺 #1c2b45 固定、カード・角丸の四角UI禁止、ボタンはpill）(3) WordPress に貼ったとき壊れる書き方（インラインscriptなど）(4) アクセシビリティ。指摘は Critical / High / Medium / Low に分け、ファイルと行を付けて。ファイルは編集しないこと。"
+```
+   - Windows ネイティブでサンドボックスが動かないときは WSL 内で同じコマンドを実行する（`wsl` → `cd /mnt/d/Repos/ts-kitchen`）。`--sandbox read-only` を外して実行しない。
+   - オプションは Codex のバージョンで変わるので、動かないときは `codex exec --help` で確認する。
+3. 指摘は Claude が直す（Codex には編集させない）。Critical / High が出たら直して、もう一度 2 を実行して確認する。
+4. Critical / High が残っている間は yuga に出さない。報告には「Codex の指摘と、直した内容・直さなかった理由」を入れる。
+
+## yuga のルール（変えない）
+- **文章**：公開中サイトの日本語・英語の文章、数字、名前、受賞歴、アレルギー表記、画像は書き換えない・短くしない・足さない・訳し直さない。食い違いは「要確認事項」として報告するだけ（yuga が直してよいと言った分は例外）。
+- **デザイン**：ブランドの紺 `#1c2b45` は固定。濃紺を基本に、温かさは写真・文字・余白で出す。**カードに頼らない／角丸の四角いUIは使わない／ボタンは pill**。ロゴと認証マークの丸は可。装飾の縦線や余計な横罫線、英語の機械的なラベル（大文字のeyebrow）、意味のない丸・線・アイコン、過剰なアニメーションは使わない。アクセントは金茶。📞📍の絵文字は使わない。
+- **デザインの作業は必ず `/frontend-design:frontend-design` スキルを使う**（使ったことも報告に書く）。「カードをやめて」のような依頼は、既存のデザインを保ったまま箱だけを置き換える。
+- **スマホを最優先**：375・390・430・768・1440 で確かめる。
+- **店舗**：3店舗（原宿・六本木・上野広小路）は常にすべて表示。予約は TableCheck の共通ページ。オンラインショップは実体ができるまで出さない。
+- **WordPress**：トップは **4207（英語・/）と 4258（日本語コピー・/ja/home-ja/）の両方** を同じ内容に更新する。反映前に UpdraftPlus でバックアップ。ユーザー追加はしない。
+
+## ビルドの順番
+```
+python3 tools/build_preview.py          # src/ → warm-c/ （日本語 warm-c/、英語 warm-c/en/）
+python3 tools/build_products_demo.py    # 商品ページ。2回実行する（ナビに「商品」を入れるため）
+python3 tools/build_wp.py               # src/ → wp/ （WordPress に貼る断片）
+node tools/shots.js --pages index,menu --widths 375,390 --langs ja,en --out .shots/qa   # 撮影（Playwright）
+```
+- 順番を逆にすると商品ページ・ナビの「商品」が消える。生成物（`warm-c/`、`wp/`）は手で直さず、元（`src/`、`assets/`、`tools/`）を直して作り直す。
+- Windows では `python3` が `python` / `py` の場合がある。
+
+## WordPress に反映するときの落とし穴
+- WordPress はインラインの script に余計なタグを差し込んで壊す → 内容は `<!-- wp:html -->` と `<!-- /wp:html -->` で包む。テンプレートは Elementor Canvas。
+- Hestia テーマのCSSが文字・余白・ボタンを上書きする。WP 向けの出力では `btn` / `fab` / `lead` などのクラスに `tk-` が付く。必ず公開ページ（PC・スマホ）で確かめる。
+- 写真は WordPress のメディアに `tsk-` で始まる名前でアップロード。
+- Google Fonts の Fraunces の URL が HTTP 400 になる不具合あり（正しくは `Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700`）。`src/` と `wp/` はまだ直っていない（本番の修正は yuga の OK が要る）。
+
 ## リポジトリ
 - `src/`：本番（WordPress）用の元データ。`tools/build_wp.py` で `wp/` を作る。
 - `warm-c/`：採用デザイン（紺の誌面）のデモ（日本語 `warm-c/`、英語 `warm-c/en/`）。`python3 tools/build_preview.py` のあと `python3 tools/build_products_demo.py` を2回で `src/` から作り直す。共通のCSS・JSは `assets/`。（`split/` は 2026-11-29 に廃止）
@@ -8,9 +63,9 @@
 ## 守ること
 - 公開中サイトの文章・数字・名前・アレルギー表記・画像は変えない。食い違いは「要確認事項」として報告する。
 - ブランドの紺 #1c2b45 は変えない。デザインの方針は「濃紺を基本に、信頼感・温かみ・上質さ」。Warm Editorial の配色は前提にしない。カードに頼らず、ページごとの目的に合った組み方にする。
-- 公開中のWordPressを変える前は、必ず yuga さんの承認を取る（係の流れ：作る係 → yugaさんがデモを確認 → 公開する係 → HPを直す係）。
+- 公開中のWordPressを変える前は、必ず yuga さんの承認を取る（デモ確認 → 承認 → 反映の順。係スレッドの流れは廃止）。
 
-## 専門家チーム（`.claude/agents/`）
+## 専門家チーム（`.claude/agents/`）※「係のスレッド」は「総括の Claude Code」と読み替える
 係のスレッドの中で、必要な専門家だけをサブエージェントとして呼ぶ。9人全員を毎回動かさない。
 
 | 名前 | 役割 | モデル |
