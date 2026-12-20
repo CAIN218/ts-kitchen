@@ -2068,3 +2068,10 @@ html[data-warm="c"] .nb{white-space:nowrap}
 @media(max-width:389px){html[data-warm="c"][lang="ja"] .awards-band .badges li>span:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:clamp(9.5px,3vw,11.5px)!important;letter-spacing:0!important}}
 /* 4) メニュー：料理写真の帯をなくしたので、見出しと店舗タブの間の空きを詰める */
 html[data-warm="c"] body[data-page="menu"] .menu-sec:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:clamp(8px,1.6vw,24px)!important}
+@media(max-width:430px){html[data-warm="c"][lang="en"] .awards-band .badges li>span:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:11.5px!important;letter-spacing:0!important}}
+/* 5) とても狭い画面（320px 前後）：SNS の名前とリンクを縦に並べる（「Instagr／am」と割れないように） */
+@media(max-width:359px){
+  html[data-warm="c"] .shop-sns .sns-tx:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important}
+  html[data-warm="c"] .shop-sns .sns-handle:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-area:2/1!important}
+  html[data-warm="c"] .shop-sns .sns-go:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-area:3/1!important;justify-self:start}
+}
