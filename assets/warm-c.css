@@ -2154,3 +2154,70 @@ html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){disp
   html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.dw-logo,.dw-list a,.dw-sns a){scroll-margin:8px 0 100px!important}
 }
 @media(prefers-reduced-motion:reduce){html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"] .drawer.open:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"] .menu-btn:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) span{transition:none!important}}
+
+
+/* ═════════ 2026-12-21（yuga）見直し ═════════ */
+/* 濃いクリームは少し明るく。色を変えるのは「話す相手が変わる所」だけ（トップは事業者向けのコンサルの帯だけ） */
+html[data-warm="c"][data-bg="b"]{--kinari:#EADFC8}
+html[data-warm="c"] body[data-page=index] #catering:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--paper)!important}
+/* 会社概要：理念とビジョンを1つの帯にまとめ、数字から下は同じ地に */
+html[data-warm="c"] body[data-page=about] .philosophy+.blk:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--kinari)!important;padding-top:0!important}
+html[data-warm="c"] body[data-page=about] :is(.numbers,.biz-sec):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--paper)!important}
+html[data-warm="c"] body[data-page=about] main .policy:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:none!important;padding:0!important}
+@media(min-width:768px){html[data-warm="c"] body[data-page=about] .numbers .nums:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:1296px!important;margin:0 auto!important;grid-template-columns:repeat(2,max-content)!important;gap:0 96px!important;justify-content:start!important}html[data-warm="c"] body[data-page=about] .numbers .nums>div:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){text-align:left!important;padding-left:0!important}html[data-warm="c"] body[data-page=about] .motto:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:16em!important}}
+
+/* トップ写真：切り取らずに料理を全部見せる。PC は左に文章・右に写真、スマホは写真の下に文章 */
+html[data-warm="c"][data-fv="8"] .hero:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){height:auto!important;margin-top:0!important;background:var(--paper)!important}
+html[data-warm="c"][data-fv="8"]:has(body[data-page="index"]) .hero:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){box-shadow:0 calc(-1*var(--hd-h,64px)) 0 var(--navy)}
+html[data-warm="c"][data-fv="8"] .hero .hero-in:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){height:auto!important}
+html[data-warm="c"][data-fv="8"] .hero .fvx-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:1649/2560;max-height:calc(100svh - var(--hd-h,64px) - 110px);overflow:hidden}
+html[data-warm="c"][data-fv="8"] .hero .fvx-band picture:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;height:100%}
+html[data-warm="c"][data-fv="8"] .hero .fv8-panel:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:relative!important;margin-top:0!important}
+@media(min-width:768px){
+  html[data-warm="c"][data-fv="8"] .hero .fvx-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){aspect-ratio:2560/1649;max-height:calc(100svh - var(--hd-h,76px) - 120px)}
+}
+@media(min-width:1200px){
+  html[data-warm="c"][data-fv="8"] .hero .hero-in:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){--ph:min(calc(100vw - var(--edge) - 312px),calc((100svh - var(--hd-h,76px))*1.5524));display:grid!important;grid-template-columns:minmax(0,1fr) var(--ph);align-items:stretch}
+  html[data-warm="c"][data-fv="8"] .hero .fvx-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-area:1/2;max-height:none}
+  html[data-warm="c"][data-fv="8"] .hero .fv8-panel:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-area:1/1;align-self:center;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"h1" "sub" "row" "note"!important;padding:0 32px 0 var(--edge)!important}
+  html[data-warm="c"][data-fv="8"] .hero .fv8-panel h1:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){align-self:start;font-size:clamp(28px,2.2vw,40px)!important;line-height:1.6!important}
+  html[data-warm="c"][data-fv="8"][lang="ja"] .hero .fv8-panel h1 br:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline!important}
+  html[data-warm="c"][data-fv="8"] .hero .fv8-panel .hero-sub:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:16px!important}
+  html[data-warm="c"][data-fv="8"] .hero .fv8-panel .row .btn.line:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){align-self:flex-start!important;margin:0!important;padding-left:0!important;padding-right:0!important}
+  html[data-warm="c"][data-fv="8"] .hero .fv8-panel .row:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){flex-direction:column!important;align-items:flex-start!important;gap:8px!important;margin-top:28px!important}
+}
+
+/* トップの余白：同じ地の大きな章の間は PC 112px・スマホ 72px、受賞の帯は「私たちのレストランについて」に近づける */
+html[data-warm="c"] body[data-page=index]{--gap:72px;--in:56px}
+@media(min-width:768px){html[data-warm="c"] body[data-page=index]{--gap:112px;--in:88px}}
+html[data-warm="c"] body[data-page=index] main>:is(.news,.stores,.shop-sns):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"] body[data-page=index] main>.blk:not(.cons-band):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:var(--gap)!important;padding-bottom:0!important}
+html[data-warm="c"] body[data-page=index] main>.news:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:var(--in)!important}
+html[data-warm="c"] body[data-page=index] main>.awards-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:48px 0 0!important}
+html[data-warm="c"] body[data-page=index] main>.shop-sns:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-bottom:var(--in)!important}
+html[data-warm="c"] body[data-page=index] main>.cons-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:var(--in)!important;padding-bottom:var(--in)!important}
+html[data-warm="c"] body[data-page=index] .wrap.about:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:0!important}
+html[data-warm="c"] body[data-page=index] .wrap.cater h2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:var(--h2)!important}
+
+/* ほかのページの余白 */
+html[data-warm="c"] body:is([data-page=about],[data-page=media]) .page-hero:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-bottom:0!important}
+html[data-warm="c"] body:is([data-page=about],[data-page=media]) .page-hero h1:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:clamp(32px,3.4vw,48px)!important}
+html[data-warm="c"] body:is([data-page=about],[data-page=media]) .page-hero+.blk:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:clamp(40px,4.4vw,64px)!important}
+html[data-warm="c"] body[data-page=media] .contact:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-bottom:clamp(72px,7vw,104px)!important}
+html[data-warm="c"] body[data-page=consulting] .sec.tint+.contact:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:0!important;padding-bottom:clamp(64px,6vw,88px)!important}
+html[data-warm="c"] body[data-page=consulting] main:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-bottom:0!important}
+/* 企業理念（PC）：中央寄せと左寄せが混ざっていたのを、ほかの章と同じ左寄せに */
+@media(min-width:768px){html[data-warm="c"] body[data-page=about] :is(.philosophy,.philosophy+.blk) .wrap:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"] body[data-page=about] :is(.philosophy,.philosophy+.blk) .wrap *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){text-align:left!important;margin-left:0!important;justify-content:flex-start!important}html[data-warm="c"] body[data-page=about] :is(.philosophy,.philosophy+.blk) .wrap:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:1296px!important;margin:0 auto!important;padding-left:var(--gutter)!important;padding-right:var(--gutter)!important}}
+/* 段落の最後に1〜2文字だけ残るのを防ぐ */
+html[data-warm="c"][lang="ja"] main :is(.points p,.points p span,.policy,.policy>span,.philosophy p,.philosophy p span,.wrap.about .lead,.wrap.about .lead span):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){word-break:keep-all!important;overflow-wrap:anywhere!important}
+html[data-warm="c"][lang="ja"] main :is(.points p,.policy,.philosophy p,.wrap.about .lead):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) wbr{display:inline!important}
+/* 入力欄：灰色だと「入力できない欄」に見えるので、地より明るく */
+html[data-warm="c"] body .cf7 :is(input:not([type=checkbox]),select,textarea):not(.not-valid):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background-color:#FDFAF4!important}
+/* スマホのメニュー画像：枠を画像の形に合わせ、上下の空きをなくす */
+@media(max-width:767px){html[data-warm="c"] body[data-page=menu] .menu-view a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;padding:0!important}html[data-warm="c"] body[data-page=menu] .menu-view img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;width:100%!important;height:auto!important;max-height:none!important;margin:0!important}}
+html[data-warm="c"] .menu-stores:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){scroll-margin-top:0}
+
+/* スマホのメニューの SNS：白い丸にそれぞれの色 */
+@media(max-width:1100px){
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-sns{gap:12px;padding:12px 28px 24px}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-s{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%!important;background:#fff}
+}
