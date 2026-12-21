@@ -9,6 +9,13 @@
   var d=document,r=d.documentElement;
   r.setAttribute('data-acc','3');
 
+  /* 日付で替わる表示：data-from はその日から出し、data-until はその日になったら消す（日本時間の0時。原宿店の通し営業 2027-01-01） */
+  var now=Date.now();
+  [].forEach.call(d.querySelectorAll('#stores tr[data-from],#stores tr[data-until]'),function(e){
+    var f=e.getAttribute('data-from'),started=now>=Date.parse((f||e.getAttribute('data-until'))+'T00:00:00+09:00');
+    if(f){if(started)e.hidden=false;else e.remove()}else if(started)e.remove();
+  });
+
   /* ヘッダーの高さ（スクロールで低くなるので ResizeObserver で追う） */
   var hd=d.querySelector('.hd-in')||d.querySelector('.hd');
   function setH(){if(hd)r.style.setProperty('--hd-h',Math.round(hd.getBoundingClientRect().height)+'px')}

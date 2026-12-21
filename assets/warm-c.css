@@ -2276,3 +2276,5 @@ html[data-warm="c"] .cf7 .chk .pv-link:not(#_):not(#_):not(#_):not(#_):not(#_):n
 html[data-warm="c"] .cf7 .chk span[lang]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){line-height:1.8;padding-top:8px}
 /* スマホ：ほかのページから #contact に来た時、題名がヘッダーに隠れないように（2026-12-21） */
 @media(max-width:767px){html[data-warm="c"] body[data-page="media"] #contact{scroll-margin-top:92px}}@media(max-width:359px){html[data-warm="c"] body[data-page="media"] #contact{scroll-margin-top:124px}}
+/* 英語のスマホ：原宿店の「Weekday dinner」を1行に（2026-12-21） */
+@media(min-width:360px) and (max-width:767px){html[data-warm="c"][lang="en"] #stores .cards .card tr td:first-child:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:112px!important;padding-right:8px!important;white-space:nowrap!important}}

@@ -31,7 +31,7 @@ def sub1(pat, rep, s, **kw):
     assert c == 1, pat
     return n
 
-WARM_V = '20261222c'
+WARM_V = '20261222d'
 WARM_NAME = {'a': ('白い食卓', 'Light'), 'b': ('黒板と赤い扉', 'Chalkboard'), 'c': ('紺の誌面', 'Navy')}
 def warm(x, look, name, lang, up, rel):
     """Warm Editorial のデモ用。文言は変えず、上乗せCSS・data属性・デモの切り替え（フッター最下部）だけを足す。
@@ -165,9 +165,13 @@ def warm_c_html(x, name, lang, up, rel):
         x = x.replace(m_bl.group(0), '', 1).replace(m_fl.group(0), '', 1)
         # 2026-12-21（yuga）：チラシはサイトから外す（印刷のメールが古い glutenfree@ のため）。同じチラシが写っている Instagram の1枚も外す
         x = sub1(r'\s*<a href="https://www\.instagram\.com/p/DbQieC3T6Cr/"[^>]*></a>', '', x)
-        # 2026-12-21（yuga）：原宿店は 2027-01-01 から通し営業。src/ は公開中のサイトの元なので、変わる日まではここで差し替える
+        # 2026-12-21（yuga）：原宿店は 2027-01-01 から通し営業。1月より前に公開しそうなので、それまでは今までの時間を出し、
+        # 日本時間の 1月1日 0時から通し営業の行に替える（入れ替えは assets/warm-c.js の data-until / data-from）
+        def _hours(m):
+            old = m.group(0).replace('<tr>', '<tr data-until="2027-01-01">')
+            return old + f'<tr data-from="2027-01-01" hidden><td><span lang="{lang}">{"通し営業" if ja else "All day"}</span></td><td>{m.group(1)}</td></tr>'
         x = sub1(r'<tr><td><span lang="(?:ja|en)">(?:平日ランチ|Weekday lunch)</span>.*?(?:土・日|Sat &(?:amp;)? Sun)</span></td><td>([^<]*)</td></tr>',
-                 lambda m: f'<tr><td><span lang="{lang}">{"通し営業" if ja else "All day"}</span></td><td>{m.group(1)}</td></tr>', x, flags=re.S)
+                 _hours, x, flags=re.S)
         # 4回目：FV の3案（?fv=1|2|3）用の写真。今の FV（fv なし）では表示しない（display:none と loading=lazy で読み込まない）
         pics = ''.join(f'<img class="fv-{k}" src="{up}src/images/{f}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">'
                        for k, f, w, h in (('food', 'food.jpg', 1464, 943), ('ent', 'entrance.jpg', 1200, 800),
