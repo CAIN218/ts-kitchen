@@ -123,7 +123,7 @@ html[data-warm="c"] .pd-sp:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[
   html[data-warm="c"] .pd .pd-mix .pd-grid:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:grid;grid-template-columns:minmax(0,1fr);gap:32px;margin:32px 0 48px!important}
   html[data-warm="c"] .pd .pd-item:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:grid;grid-template-columns:clamp(136px,43vw,184px) minmax(0,1fr);gap:0 24px;align-items:center}
   html[data-warm="c"] .pd .pd-mix .pd-slot img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:auto!important;max-width:100%;height:clamp(170px,53.75vw,230px)!important}
-  html[data-warm="c"] .pd .pd-name:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:clamp(18px,5.6vw,23px)!important;margin:0!important}
+  html[data-warm="c"] .pd .pd-name:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:clamp(18px,5.6vw,23px)!important;margin:0!important;overflow-wrap:anywhere}
   /* ホットソース：写真は画面の端まで */
   html[data-warm="c"] .pd .pd-hot:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:0 0 64px}
   html[data-warm="c"] .pd .pd-hot .pd-slot:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0 calc(var(--gutter)*-1) 28px;aspect-ratio:auto;height:300px;padding:0}
