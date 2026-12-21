@@ -438,7 +438,7 @@ for name in PAGES:
                 if look == 'c' and lang == 'en':
                     # 15回目（yuga 2026-11-25「違ってたら日本語が正しいので直して」）：英語を日本語の意味に合わせる。一覧は /mnt/project-files/warm-editorial/c-r15/ja-en-audit.md
                     EN_FIX = [
-                        ('menu', '<p lang="en">We are a gluten-free restaurant. Our dishes and drinks are made without wheat, barley, rye or MSG. We try to accommodate all food allergies — including nuts, egg, dairy, soy and shellfish — as much as possible, but due to our limited kitchen space we cannot guarantee every meal. Please use your own judgment.</p>',
+                        ('menu', '<p lang="en">We are a gluten-free restaurant. Our dishes and drinks are made without wheat, barley or rye. We try to accommodate all food allergies — including nuts, egg, dairy, soy and shellfish — as much as possible, but due to our limited kitchen space we cannot guarantee every meal. Please use your own judgment.</p>',
                          '<p lang="en">We serve dishes and drinks made without wheat, barley or rye. We select ingredients based on gluten-free and allergen labeling, but some ingredients are processed in facilities that also handle wheat. Thank you for your understanding.</p>\n    <p lang="en">We accommodate allergies other than gluten wherever possible, but because we cook in a limited space, we cannot guarantee every dish with respect to allergens. Please use your own judgment.</p>'),
                         ('index', '100% gluten-free', 'Gluten-free'),
                         ('about', 'Iino Corporation — Gluten Free T&#x27;s Kitchen', 'Iino Co., Ltd. — Gluten Free T&#x27;s Kitchen'),
