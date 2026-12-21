@@ -587,8 +587,12 @@ html[data-lang] .hd a.lang[lang]{display:inline-flex!important}
   lb.addEventListener('click',function(e){if(e.target!==lbImg)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   document.addEventListener('langchange',render);
-  var h=location.hash.replace('#','');if(M[h]){store=h;document.querySelectorAll('.menu-stores button').forEach(function(x){x.setAttribute('aria-selected',x.dataset.store===h)})}
-  render();
+  function fromHash(){var h=location.hash.replace('#','');if(!M[h])return false;store=h;cat=0;document.querySelectorAll('.menu-stores button').forEach(function(x){x.setAttribute('aria-selected',x.dataset.store===h)});return true}
+  fromHash();render();
+  /* このページを見ている時に「メニュー → 店舗」を選んだら、その店舗に切り替えて店舗のタブまで動く（同じ店舗をもう一度選んだ時も） */
+  function pick(){if(fromHash()){render();document.querySelector('.menu-stores').scrollIntoView({block:'start'})}}
+  window.addEventListener('hashchange',pick);
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="#"]');if(a&&a.pathname===location.pathname&&a.hash===location.hash&&M[a.hash.slice(1)])setTimeout(pick,0)});
 })();
 </script>
 
