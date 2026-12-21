@@ -1,10 +1,14 @@
 /* お知らせ：トップの最新3件（.news）と一覧ページ（.nw）。warm-c.css の後に読み込む。元は tools/news.py・tools/news.json */
 
-/* 日付とカテゴリ（両方で共通）。「重要」だけ弁柄色で塗り、ほかは細い線 */
+/* 日付とカテゴリ（両方で共通）。バッジは色の面に白い文字 */
 html[data-warm="c"] .nw-meta{display:flex;align-items:center;gap:12px}
 html[data-warm="c"] .nw-meta time{font-family:var(--f-body);font-size:14px;line-height:1.6;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.8em}
 html[data-warm="c"] .nw-cat:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-block;box-sizing:border-box;padding:1px 10px;border:1px solid rgba(28,43,69,.38);border-radius:999px!important;font-family:var(--f-body);font-size:12px;font-weight:500;line-height:1.6;letter-spacing:0;color:var(--ink);white-space:nowrap}
-html[data-warm="c"] .nw-cat.is-important:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:#8e3b2c;border-color:#8e3b2c;color:#fffaf2;font-weight:700}
+/* カテゴリごとの色（2026-12-21 yuga）：重要＝弁柄、営業時間＝紺、メニュー＝青菜、お知らせ＝金茶 */
+html[data-warm="c"] .nw-cat:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){border:0!important;min-width:72px;padding:2px 10px!important;text-align:center;color:#fffaf2!important;background:#80571a}
+html[data-warm="c"] .nw-cat.is-important:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:#8e3b2c}
+html[data-warm="c"] .nw-cat.is-hours:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--navy)}
+html[data-warm="c"] .nw-cat.is-menu:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:#55632f}
 html[data-warm="c"] .nw-t{display:block;min-width:0;font-family:var(--f-body);font-size:15px;font-weight:500;line-height:1.75;letter-spacing:.01em;color:var(--ink);text-align:left}
 
 /* 題名は文節の切れ目でだけ折り返す（PCでも） */
@@ -97,3 +101,38 @@ html[data-warm="c"] .nw-back:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){mar
 html[data-warm="c"] .nw-back a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:600;color:var(--ink)!important;text-decoration:none}
 html[data-warm="c"] .nw-back a>span:last-child{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 html[data-warm="c"] .nw-img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;width:100%!important;max-width:520px!important;height:auto!important;margin:8px 0 28px}
+
+/* ───────── 個別ページ（2026-12-21 作り直し）：PC は左にチラシ・右に文章、スマホは 題名 → チラシ → 文章。下に「ほかのお知らせ」 ───────── */
+html[data-warm="c"] .nw-art:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:calc(1152px + 2*var(--gutter));padding-top:32px;padding-bottom:0}
+html[data-warm="c"] .nw-art .nw-h1:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:14px 0 0!important}
+html[data-warm="c"] .nw-fig:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;margin:28px 0 0;color:var(--ink-2)!important;font-size:13px;text-decoration:none!important}
+html[data-warm="c"] .nw-fig>span:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-block;margin-top:8px;text-decoration:underline;text-underline-offset:4px}
+html[data-warm="c"] .nw-fig .nw-img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:none!important;margin:0}
+html[data-warm="c"] .nw-art .nw-body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:32px}
+html[data-warm="c"] .nw-art .nw-body p:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-bottom:16px!important}
+html[data-warm="c"][lang="ja"] :is(.nw-body p,.nw-facts dd):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){word-break:keep-all!important;overflow-wrap:anywhere;line-break:strict}
+html[data-warm="c"][lang="ja"] :is(.nw-body p,.nw-facts dd):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) wbr{display:inline!important}
+html[data-warm="c"] .nw-facts:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:24px 0 28px!important;padding:0}
+html[data-warm="c"] .nw-facts>div:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:0 16px;padding:7px 0;margin:0}
+html[data-warm="c"] .nw-facts dt:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0;font-size:14px;font-weight:500;line-height:1.8;color:var(--ink-2)}
+html[data-warm="c"] .nw-facts dd:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0;font-size:15px;font-weight:600;line-height:1.7;color:var(--ink)}
+html[data-warm="c"] .nw-item .nw-facts:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:4px 0 16px!important}
+html[data-warm="c"] .nw-art .nw-btn:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){min-height:52px;padding:8px 28px;font-size:15px}
+html[data-warm="c"] .nw-art .nw-btn:first-child:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--acc);border-color:var(--acc);color:var(--acc-ink)!important;font-weight:700}
+html[data-warm="c"] .nw-other:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:calc(1152px + 2*var(--gutter));padding-top:64px;padding-bottom:56px}
+html[data-warm="c"] .nw-other h2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0 0 16px!important;font-family:var(--f-head);font-weight:500;font-size:clamp(20px,1.8vw,26px)!important;line-height:1.5;color:var(--ink)!important}
+html[data-warm="c"] .nw-other .nw-back:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:16px 0 0!important}
+@media(max-width:767px){html[data-warm="c"] .nw-art .nw-btn:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:100%}}
+@media(min-width:900px){
+  html[data-warm="c"] .nw-art:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:48px}
+  html[data-warm="c"] .nw-art.has-fig:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr;gap:0 72px;grid-template-areas:"fig head" "fig body"}
+  html[data-warm="c"] .nw-art.has-fig .nw-head:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-area:head}
+  html[data-warm="c"] .nw-art.has-fig .nw-fig:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-area:fig;margin:0}
+  html[data-warm="c"] .nw-art.has-fig .nw-body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-area:body}
+  html[data-warm="c"] .nw-other:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:104px;padding-bottom:80px}
+}
+/* 余白（2026-12-21 見直し）：一覧の題名まわりを詰め、受賞の帯までを近づける */
+html[data-warm="c"] .nw-wrap:not(.nw-art):not(.nw-other):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:32px;padding-bottom:56px}
+html[data-warm="c"] .nw~.awards-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:32px 0 48px!important}
+@media(min-width:768px){html[data-warm="c"] .nw-wrap:not(.nw-art):not(.nw-other):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:calc(1152px + 2*var(--gutter));padding-top:56px;padding-bottom:88px}html[data-warm="c"] .nw~.awards-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:40px 0 64px!important}}
+html[data-warm="c"] .news:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-bottom:0!important}

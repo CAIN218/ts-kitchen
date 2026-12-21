@@ -10,7 +10,7 @@ import html as _html
 import phrase, news
 R = pathlib.Path(__file__).resolve().parent.parent
 C = R / "warm-c"
-V = "20261221p"
+V = "20261221r"
 
 # 商品の文章（日本語はお店から届いたもの。書き換えない）
 CONTENT = json.loads((R / "tools" / "products_content.json").read_text(encoding="utf-8"))
@@ -143,6 +143,11 @@ MENU = (("", "ホーム", "Home", ()), ("news/", "お知らせ", "News", ()), ("
         ("products/", "商品", "Products", ()), ("#catering", "ケータリング・お弁当", "Catering & Bento", ()), ("about/", "会社概要", "About us", ()),
         ("consulting/", "コンサルティング", "Consulting", ()), ("media/", "お問い合わせ", "Contact", ()))
 
+# スマホのメニューの SNS：白い丸に、それぞれの色の印（2026-12-21 yuga。subway.co.jp と同じ見せ方）
+SNS_ICON = {
+    "Instagram": '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="url(#dwig)" stroke-width="2" aria-hidden="true"><defs><linearGradient id="dwig" gradientUnits="userSpaceOnUse" x1="4" y1="22" x2="20" y2="2"><stop offset="0" stop-color="#fdc04b"/><stop offset=".3" stop-color="#f5522f"/><stop offset=".6" stop-color="#d42b86"/><stop offset="1" stop-color="#6a4bd6"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5.4"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.2" fill="#b531a0" stroke="none"/></svg>',
+    "YouTube": '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.4" fill="#f00"/><path d="M9.8 8.6v6.8l6-3.4z" fill="#fff"/></svg>'}
+
 def header(path, lang, base):
     """ヘッダーの言語切り替え（JP / EN）と、スマホのメニューを全ページ同じ形にする。"""
     i = int(lang == "en"); s = path.read_text(encoding="utf-8")
@@ -154,7 +159,9 @@ def header(path, lang, base):
     li = "".join(f'<li>{a(m[0], m[1 + i])}' + ("<ul>" + "".join(f"<li>{a(x[0], x[1 + i])}</li>" for x in m[3]) + "</ul>" if m[3] else "") + "</li>" for m in MENU)
     hd = re.search(r'<header class="hd">.*?</header>', s, flags=re.S).group(0)
     logo = re.search(r'<a class="logo"[^>]*>.*?</a>', hd, flags=re.S).group(0).replace('class="logo"', f'class="dw-logo" aria-label="Gluten Free T&#39;s Kitchen {("ホーム", "Home")[i]}"')
-    sns = "".join(re.findall(r'<a class="sns[^"]*".*?</a>', hd[:hd.index('id="menuBtn"')], flags=re.S))
+    sns = "".join(f'<a class="dw-s" href="{u}" aria-label="{n}" target="_blank" rel="noopener">{SNS_ICON[n]}</a>' for u, n in
+                  re.findall(r'<a class="sns[^"]*" href="([^"]+)" aria-label="([^"]+)"', hd[:hd.index('id="menuBtn"')]))
+    assert sns.count("<a ") == 2, path
     btn = re.search(r'<a class="btn sm [^"]*hd-rsv[^"]*" href="([^"]*)">(.*?)</a>', hd, flags=re.S)
     dw = (f'<div class="drawer" id="drawer">{logo}<nav aria-label="{("メニュー", "Menu")[i]}"><ul class="dw-list">{li}</ul></nav>'
           f'<div class="dw-sns">{sns}</div><p class="dw-foot"><a class="dw-btn" href="{btn.group(1)}">{btn.group(2)}</a></p></div>\n</header>')

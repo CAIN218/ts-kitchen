@@ -33,25 +33,34 @@ def top(lang):
             f'<div><ul class="nw-top">{li}</ul><p class="nw-more"><a href="news/"><span lang="{lang}">{("一覧を見る", "View All")[i]}</span><span class="nw-gt" aria-hidden="true">&gt;</span></a></p></div></div></section>\n')
 
 def _href(page, reserve):
-    return {"reserve": reserve, "contact": "../media/", "catering": "../media/?type=catering#contact"}.get(page) or f"../{page}/"
+    return {"reserve": reserve, "menu-harajuku": "../menu/#harajuku", "contact": "../media/", "catering": "../media/?type=catering#contact"}.get(page) or f"../{page}/"
 
-def _body(n, lang, reserve, up=None):
+def _body(n, lang, reserve):
     body = "".join(f'<p lang="{lang}">{escape(p, quote=False)}</p>' for p in n.get("body", {}).get(lang, [])).replace("\n", "<br>")
-    im = n.get("image")
-    if im and up: body += f'<img class="nw-img" src="{up}{im["src"]}" alt="{escape(im[lang])}" width="{im["w"]}" height="{im["h"]}" decoding="async">'
+    facts = "".join(f"<div><dt>{escape(f[lang][0])}</dt><dd>{escape(f[lang][1])}</dd></div>" for f in n.get("facts", []))
+    if facts: body += f'<dl class="nw-facts" lang="{lang}">{facts}</dl>'
     links = "".join(f'<a class="nw-btn" href="{escape(_href(l["page"], reserve))}"><span lang="{lang}">{escape(l[lang])}</span></a>' for l in n.get("links", []))
     return body + (f'<div class="nw-links">{links}</div>' if links else "")
 
 def detail(n, lang, up, reserve):
     """個別ページ。リンクは一覧ページ（news/）から見た形で書く（build_products_demo.py が1段深くする）。"""
     i = int(lang == "en")
+    im = n.get("image")
+    fig = (f'<a class="nw-fig" href="{up}{im["src"]}" target="_blank" rel="noopener"><img class="nw-img" src="{up}{im["src"]}" alt="{escape(im[lang])}" width="{im["w"]}" height="{im["h"]}" decoding="async">'
+           f'<span lang="{lang}">{("画像を大きく見る", "View larger image")[i]}</span></a>') if im else ""
+    others = "".join(f'<li><a class="nw-line" href="{"./" + o["id"] + "/" if o["type"] == "page" else "./#" + o["id"]}">{_meta(o, i)}<span class="nw-t" lang="{lang}">{escape(o[lang], quote=False)}</span></a></li>'
+                     for o in ordered() if o["id"] != n["id"])
+    others = "".join(re.findall(r"<li>.*?</li>", others)[:3])
     return f'''<main id="top" class="nw">
-<article class="nw-wrap nw-art">
-  {_meta(n, i)}
-  <h1 class="nw-h1" lang="{lang}">{escape(n[lang], quote=False)}</h1>
-  <div class="nw-body">{_body(n, lang, reserve, up)}</div>
-  <p class="nw-back"><a href="./"><span class="nw-gt" aria-hidden="true">&lt;</span><span lang="{lang}">{("お知らせ一覧へ戻る", "Back to What's New")[i]}</span></a></p>
+<article class="nw-wrap nw-art{" has-fig" if fig else ""}">
+  <div class="nw-head">{_meta(n, i)}<h1 class="nw-h1" lang="{lang}">{escape(n[lang], quote=False)}</h1></div>
+  {fig}
+  <div class="nw-body">{_body(n, lang, reserve)}</div>
 </article>
+<section class="nw-wrap nw-other" aria-labelledby="nw-o"><h2 id="nw-o"><span lang="{lang}">{("ほかのお知らせ", "More news")[i]}</span></h2>
+  <ul class="nw-top">{others}</ul>
+  <p class="nw-back"><a href="./"><span class="nw-gt" aria-hidden="true">&lt;</span><span lang="{lang}">{("お知らせ一覧へ戻る", "Back to What's New")[i]}</span></a></p>
+</section>
 </main>'''
 
 def main(lang, up, reserve, v):
