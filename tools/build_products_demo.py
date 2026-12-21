@@ -10,7 +10,7 @@ import html as _html
 import phrase, news
 R = pathlib.Path(__file__).resolve().parent.parent
 C = R / "warm-c"
-V = "20261221n"
+V = "20261221o"
 
 # 商品の文章（日本語はお店から届いたもの。書き換えない）
 CONTENT = json.loads((R / "tools" / "products_content.json").read_text(encoding="utf-8"))
@@ -153,7 +153,7 @@ def header(path, lang, base):
         return f'<a{cls} href="{href}"{cur}>{_html.escape(name)}</a>'
     li = "".join(f'<li>{a(m[0], m[1 + i])}' + ("<ul>" + "".join(f"<li>{a(x[0], x[1 + i])}</li>" for x in m[3]) + "</ul>" if m[3] else "") + "</li>" for m in MENU)
     hd = re.search(r'<header class="hd">.*?</header>', s, flags=re.S).group(0)
-    logo = re.search(r'<a class="logo"[^>]*>.*?</a>', hd, flags=re.S).group(0).replace('class="logo"', 'class="dw-logo"')
+    logo = re.search(r'<a class="logo"[^>]*>.*?</a>', hd, flags=re.S).group(0).replace('class="logo"', f'class="dw-logo" aria-label="Gluten Free T&#39;s Kitchen {("ホーム", "Home")[i]}"')
     sns = "".join(re.findall(r'<a class="sns[^"]*".*?</a>', hd[:hd.index('id="menuBtn"')], flags=re.S))
     btn = re.search(r'<a class="btn sm [^"]*hd-rsv[^"]*" href="([^"]*)">(.*?)</a>', hd, flags=re.S)
     dw = (f'<div class="drawer" id="drawer">{logo}<nav aria-label="{("メニュー", "Menu")[i]}"><ul class="dw-list">{li}</ul></nav>'
@@ -162,7 +162,7 @@ def header(path, lang, base):
     def sw(m):
         here = f'<span aria-current="true">{("JP", "EN")[i]}</span>'
         other = (f'<a href="{m.group(1)}" lang="{("en", "ja")[i]}" hreflang="{("en", "ja")[i]}" '
-                 f'aria-label="{("Switch to English", "日本語に切り替える")[i]}">{("EN", "JP")[i]}</a>')
+                 f'aria-label="{("EN – Switch to English", "JP – 日本語に切り替える")[i]}">{("EN", "JP")[i]}</a>')
         return f'<div class="lg-sw">{here + other if lang == "ja" else other + here}</div>'
     new = re.sub(r'<a class="lang" href="([^"]*)"[^>]*>.*?</a>', sw, new, flags=re.S)
     assert new.count('class="lg-sw"') == 1 and new.count('id="drawer"') == 1, path
