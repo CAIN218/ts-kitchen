@@ -10,7 +10,7 @@ import html as _html
 import phrase, news
 R = pathlib.Path(__file__).resolve().parent.parent
 C = R / "warm-c"
-V = "20261221l"
+V = "20261221p"
 
 # 商品の文章（日本語はお店から届いたもの。書き換えない）
 CONTENT = json.loads((R / "tools" / "products_content.json").read_text(encoding="utf-8"))
@@ -39,7 +39,7 @@ def main_html(lang, up):
   <div class="pd-wrap pd-fv-tx">
     <h1 id="pd-h1" class="pd-h1">{t("お店で買える商品", "Available at Our Restaurants")}</h1>
     <p class="pd-lead">{t("T&#39;sオリジナルの商品です。販売は店頭のみです。", "Original T&#39;s products. Sold at our restaurants only.")}</p>
-    <p class="pd-jump"><a class="pd-go" href="#wholesale">{t("卸売をご希望の事業者様へ", "For wholesale inquiries")}</a></p>
+    <p class="pd-jump"><a class="pd-b2b" href="#wholesale">{t("卸売をご希望の事業者様へ", "For wholesale inquiries")}</a></p>
   </div>
 </section>
 <section class="pd-mix" aria-labelledby="pd-mix-h"><div class="pd-wrap">
@@ -63,9 +63,10 @@ def main_html(lang, up):
   </div>
 </div></section>
 <section class="pd-ws" id="wholesale" aria-labelledby="pd-ws-h"><div class="pd-wrap">
-  <h2 class="pd-ws-h" id="pd-ws-h">{t("お取り扱いをご希望の事業者様へ", "For businesses interested in stocking T&#39;s products")}</h2>
+  <div class="pd-ws-tx"><h2 class="pd-ws-h" id="pd-ws-h">{t("お取り扱いをご希望の事業者様へ", "For businesses interested in stocking T&#39;s products")}</h2>
   <p class="pd-ws-p">{t("T&#39;sの商品を取り扱いたい事業者様を募集しています。", "We are looking for businesses who would like to carry T&#39;s products.")}</p>
-  <a class="pd-go" href="../media/?type=wholesale">{t("卸売のお問い合わせ", "Wholesale inquiries")}</a>
+  <a class="pd-ws-btn" href="../media/?type=wholesale#contact">{t("卸売のお問い合わせ", "Wholesale inquiries")}</a></div>
+  <div class="pd-ws-ph" aria-hidden="true">{"".join(f'<img src="{up}{PHOTO[k][0]}" alt="" loading="lazy" decoding="async">' for k in ("tempura", "karaage", "takoyaki", "hotsauce"))}</div>
 </div></section>
 </main>'''
 
@@ -112,7 +113,7 @@ def make_news(lang):
 def make_news_detail(lang, n):
     """お知らせの個別ページ（news/<id>/）。一覧ページと同じ形で作ってから、相対リンクを1段深くする。"""
     def body(up, src):
-        return news.detail(n, lang, re.search(r'href="(https://www\.tablecheck\.com/[^"]+)"', src).group(1))
+        return news.detail(n, lang, up, re.search(r'href="(https://www\.tablecheck\.com/[^"]+)"', src).group(1))
     title = _html.escape(n[lang], quote=True)
     html = shell(lang, "news", body, f"{title}｜Gluten Free T's Kitchen" if lang == "ja" else f"{title} | Gluten Free T's Kitchen",
                  _html.escape(" ".join(n["body"][lang]), quote=True), "news.css")
@@ -135,6 +136,37 @@ def crumb(path, lang, base):
     s, k = re.subn(r'(<main\b[^>]*>\n?)', lambda m: m.group(1) + f'<nav class="crumb" aria-label="{("今いる場所", "Breadcrumb")[i]}"><ol>{li}</ol></nav>\n', s, count=1)
     assert k == 1 and len(names) == len(parts), path
     path.write_text(s, encoding="utf-8")
+
+# スマホ・タブレットのメニュー（右から出るパネル）。(行き先, 日本語, 英語, 中の項目)。フォルダ名が今のページと同じなら aria-current を付ける
+MENU = (("", "ホーム", "Home", ()), ("news/", "お知らせ", "News", ()), ("#stores", "店舗・営業時間", "Locations & Hours", ()),
+        ("menu/", "メニュー", "Menu", (("menu/#harajuku", "原宿店", "Harajuku"), ("menu/#roppongi", "六本木店", "Roppongi"), ("menu/#ueno", "上野広小路店", "Ueno-Hirokoji"))),
+        ("products/", "商品", "Products", ()), ("#catering", "ケータリング・お弁当", "Catering & Bento", ()), ("about/", "会社概要", "About us", ()),
+        ("consulting/", "コンサルティング", "Consulting", ()), ("media/", "お問い合わせ", "Contact", ()))
+
+def header(path, lang, base):
+    """ヘッダーの言語切り替え（JP / EN）と、スマホのメニューを全ページ同じ形にする。"""
+    i = int(lang == "en"); s = path.read_text(encoding="utf-8")
+    parts = path.parent.relative_to(base).parts; pre = "../" * len(parts)
+    def a(to, name, cls=""):
+        href = (pre + to) or "./"
+        cur = ' aria-current="page"' if to == ("/".join(parts) + "/" if parts else "") else ""
+        return f'<a{cls} href="{href}"{cur}>{_html.escape(name)}</a>'
+    li = "".join(f'<li>{a(m[0], m[1 + i])}' + ("<ul>" + "".join(f"<li>{a(x[0], x[1 + i])}</li>" for x in m[3]) + "</ul>" if m[3] else "") + "</li>" for m in MENU)
+    hd = re.search(r'<header class="hd">.*?</header>', s, flags=re.S).group(0)
+    logo = re.search(r'<a class="logo"[^>]*>.*?</a>', hd, flags=re.S).group(0).replace('class="logo"', f'class="dw-logo" aria-label="Gluten Free T&#39;s Kitchen {("ホーム", "Home")[i]}"')
+    sns = "".join(re.findall(r'<a class="sns[^"]*".*?</a>', hd[:hd.index('id="menuBtn"')], flags=re.S))
+    btn = re.search(r'<a class="btn sm [^"]*hd-rsv[^"]*" href="([^"]*)">(.*?)</a>', hd, flags=re.S)
+    dw = (f'<div class="drawer" id="drawer">{logo}<nav aria-label="{("メニュー", "Menu")[i]}"><ul class="dw-list">{li}</ul></nav>'
+          f'<div class="dw-sns">{sns}</div><p class="dw-foot"><a class="dw-btn" href="{btn.group(1)}">{btn.group(2)}</a></p></div>\n</header>')
+    new = re.sub(r'<div class="drawer" id="drawer">.*?</header>', lambda m: dw, hd, flags=re.S)
+    def sw(m):
+        here = f'<span aria-current="true">{("JP", "EN")[i]}</span>'
+        other = (f'<a href="{m.group(1)}" lang="{("en", "ja")[i]}" hreflang="{("en", "ja")[i]}" '
+                 f'aria-label="{("EN – Switch to English", "JP – 日本語に切り替える")[i]}">{("EN", "JP")[i]}</a>')
+        return f'<div class="lg-sw">{here + other if lang == "ja" else other + here}</div>'
+    new = re.sub(r'<a class="lang" href="([^"]*)"[^>]*>.*?</a>', sw, new, flags=re.S)
+    assert new.count('class="lg-sw"') == 1 and new.count('id="drawer"') == 1, path
+    path.write_text(s.replace(hd, new), encoding="utf-8")
 
 def add_nav(path, lang, prefix):
     s = path.read_text(encoding="utf-8"); nav, about, _ = NAV[lang]
@@ -180,7 +212,8 @@ def main():
             add_nav(p, lang, "" if p.parent == base else "../")
         for p in sorted(base.glob("news/*/index.html")): add_nav(p, lang, "../../")
         for p in sorted(base.glob("*/index.html")) + sorted(base.glob("news/*/index.html")):
-            if p.parent != C / "en": crumb(p, lang, base)
+            if p.parent != C / "en": crumb(p, lang, base); header(p, lang, base)
+        header(base / "index.html", lang, base)
     # お問い合わせの種類に「卸売・お取り扱い」を足す
     for lang, p in (("ja", C / "media/index.html"), ("en", C / "en/media/index.html")):
         s = p.read_text(encoding="utf-8")
@@ -194,10 +227,13 @@ def main():
         s, n = re.subn(r'<section class="(?:blk )?(?:shop|pd-entry)" id="shop".*?</section>\n?', "", s, count=1, flags=re.S)
         # 9回目（HP全体 作る係）：SNS の帯（div.shop-sns）の中の先頭に置き、「商品｜公式SNS」の2列にする（帯の外だと SNS が左の細い列に寄って小さくなっていた）
         s = s.replace('<div class="shop-sns">', '<div class="shop-sns">\n' + entry(lang, up), 1)
-        # お知らせは FV のすぐ下、「店舗・営業時間」の前
+        # 並び（2026-12-21 yuga）：お知らせ → 私たちのレストランについて（＋受賞・認証） → 店舗・営業時間 → ケータリング…
         s = re.sub(r'<section class="news" id="news".*?</section>\n?', "", s, count=1, flags=re.S)
-        s, k = re.subn(r'(?=<section class="blk stores" id="stores">)', lambda m: news.top(lang), s, count=1)
-        assert k == 1, "index: news"
+        m = re.search(r'<section class="blk stores" id="stores">.*?</section>\n?', s, flags=re.S); stores = m.group(0)
+        s = s.replace(stores, "", 1)
+        s, a = re.subn(r'(?=<section class="blk"><div class="wrap about">)', lambda m: news.top(lang), s, count=1)
+        s, b = re.subn(r'(<section class="awards-band".*?</section>\n?)', lambda m: m.group(1) + stores, s, count=1, flags=re.S)
+        assert a == b == 1, "index: news / stores"
         s = re.sub(r'<link rel="stylesheet" href="[./]*assets/(?:products|news)\.css[^"]*">', "", s)
         s = re.sub(r'(<link rel="stylesheet" href="[./]*assets/warm-c\.css[^"]*">)', r'\1<link rel="stylesheet" href="%sassets/products.css?v=%s"><link rel="stylesheet" href="%sassets/news.css?v=%s">' % (up, V, up, V), s, count=1)
         p.write_text(s, encoding="utf-8"); print(p, "entry", n)

@@ -2112,3 +2112,45 @@ html[data-warm="c"] .crumb+.page-hero:not(#_):not(#_):not(#_):not(#_):not(#_):no
 html[data-warm="c"] body[data-page="menu"] .crumb+.page-hero:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:clamp(12px,2vw,28px)!important}
 html[data-warm="c"] .crumb+.pd-fv .pd-fv-tx:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:clamp(20px,3.4vw,48px)!important}
 html[data-warm="c"] .crumb+.nw-wrap:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:clamp(20px,3.4vw,48px)}
+
+/* ───────── 言語の切り替え（2026-12-21 yuga「なんか合ってない」）：箱をやめ、ナビの現在地と同じ「文字＋金茶の下線」にそろえる ───────── */
+html[data-warm="c"] .lg-sw:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;flex:none;font-family:var(--f-body);font-size:14px;font-weight:500;line-height:1;letter-spacing:.02em}
+html[data-warm="c"] .lg-sw:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)>*{display:inline-flex!important;align-items:center;justify-content:center;min-width:36px;height:44px;box-sizing:border-box;color:var(--olive-ink)!important;text-decoration:none!important;text-underline-offset:7px}
+html[data-warm="c"] .lg-sw:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)>span{font-weight:700;text-decoration:underline 2px var(--acc)!important}
+html[data-warm="c"] .lg-sw:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)>a{opacity:.78}
+html[data-warm="c"] .lg-sw:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)>a:is(:hover,:focus-visible){opacity:1}
+
+/* ───────── スマホ・タブレットのメニュー（2026-12-21 yuga。subway.co.jp を参考：右から出るパネル、左は暗く残す、大きな文字の縦並び、下に予約ボタン） ───────── */
+html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important}
+@media(max-width:1100px){
+  /* 印は2本線 → 開くと × */
+  html[data-warm="c"] .menu-btn:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:relative!important;z-index:3;gap:7px!important}
+  html[data-warm="c"] .menu-btn:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) span{width:26px!important;height:2px!important;transition:transform .3s cubic-bezier(.2,.7,.2,1)!important}
+  html[data-warm="c"] .menu-btn:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) span:nth-child(2){display:none!important}
+  html[data-warm="c"] .menu-btn[aria-expanded=true]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) span:nth-child(1){transform:translateY(4.5px) rotate(45deg)!important}
+  html[data-warm="c"] .menu-btn[aria-expanded=true]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) span:nth-child(3){transform:translateY(-4.5px) rotate(-45deg)!important}
+  html[data-warm="c"].warm-c-lock .hd:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){z-index:100!important}
+  html[data-warm="c"] .wc-scrim:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:100vw!important;height:100vh!important;height:100dvh!important;z-index:1!important;background:rgba(9,14,24,.72)!important}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex!important;flex-direction:column;position:fixed!important;top:0!important;right:0!important;left:auto!important;bottom:auto!important;z-index:2!important;width:min(80vw,380px)!important;height:100vh!important;height:100dvh!important;max-height:none!important;box-sizing:border-box;padding:0!important;border:0!important;background:var(--navy)!important;overflow-x:hidden!important;overflow-y:auto!important;opacity:1!important;visibility:hidden;transform:translate3d(100%,0,0)!important;transition:transform .5s cubic-bezier(.19,1,.22,1),visibility 0s .5s!important}
+  html[data-warm="c"] .drawer.open:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){visibility:visible;transform:none!important;transition:transform .5s cubic-bezier(.19,1,.22,1),visibility 0s!important}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-logo{display:flex;align-items:center;box-sizing:border-box;min-height:64px;padding:0 64px 0 28px;border:0!important;background:none!important;color:var(--olive-ink)!important;text-decoration:none}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-logo img{width:44px;height:44px;border-radius:50%}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-logo span{display:none}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) ul{list-style:none;margin:0;padding:0}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-list{padding:12px 28px 8px}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) li{margin:0;padding:0}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-list>li>a{display:flex;align-items:center;min-height:52px;padding:0;border:0!important;background:none!important;font-family:var(--f-head);font-size:21px;font-weight:500;line-height:1.4;letter-spacing:.04em;color:#fffaf2!important;text-decoration:none}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-list ul{padding:0 0 8px 2px}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-list ul a{display:flex;align-items:center;gap:10px;min-height:44px;font-family:var(--f-body);font-size:15px;font-weight:500;color:var(--olive-ink)!important;text-decoration:none}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-list ul a::before{content:"";width:8px;height:2px;background:var(--acc-text-on-navy)}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-list a[aria-current]{color:var(--acc-text-on-navy)!important}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-sns{display:flex;gap:4px;padding:4px 18px 20px}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-sns .sns{display:inline-flex!important;align-items:center;justify-content:center;width:44px;height:44px;color:var(--olive-ink)!important}
+  /* 予約ボタンはいつも下に見えている */
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-foot{position:sticky;bottom:0;margin:auto 0 0;padding:12px 28px calc(16px + env(safe-area-inset-bottom));background:var(--navy)}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px!important;background:var(--acc)!important;color:var(--acc-ink)!important;font-size:16px;font-weight:700;text-decoration:none}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-btn *{color:var(--acc-ink)!important}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) a:focus-visible{outline:2px solid var(--acc-text-on-navy)!important;outline-offset:2px}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.dw-logo,.dw-list a,.dw-sns a){scroll-margin:8px 0 100px!important}
+}
+@media(prefers-reduced-motion:reduce){html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"] .drawer.open:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"] .menu-btn:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) span{transition:none!important}}

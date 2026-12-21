@@ -40,8 +40,8 @@
   /* ドロワーが開いている間、裏のページを止める（overflow:hidden だけでは iPhone で動くため、body を今の位置で固定し、閉じたら同じ位置に戻す） */
   /* 開いている間は、下に半透明の紺の幕（タップで閉じる）を出し、main・footer・固定ボタンを inert にして Tab が裏へ抜けないようにする */
   var dr=d.getElementById('drawer'),mb=d.getElementById('menuBtn'),y=0,sc=null;
-  function behind(on){[].forEach.call(d.querySelectorAll('body>main,body>footer,body>.fab,body>.cta-float,body>.awards-band,body>section'),function(el){on?el.setAttribute('inert',''):el.removeAttribute('inert')})}
-  if(dr&&mb){sc=d.createElement('div');sc.className='wc-scrim';sc.setAttribute('aria-hidden','true');d.body.appendChild(sc);
+  function behind(on){[].forEach.call(d.querySelectorAll('body>main,body>footer,body>.fab,body>.cta-float,body>.awards-band,body>section,.hd .logo,.hd .nav,.hd .tools>*:not(.menu-btn)'),function(el){on?el.setAttribute('inert',''):el.removeAttribute('inert')})}
+  if(dr&&mb){sc=d.createElement('div');sc.className='wc-scrim';sc.setAttribute('aria-hidden','true');(d.querySelector('.hd')||d.body).appendChild(sc); /* ヘッダーごと暗くするので、ヘッダーの中に置く */
     sc.addEventListener('click',function(){if(dr.classList.contains('open')){dr.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.focus({preventScroll:true})}})}
   if(dr&&'MutationObserver' in window){
     new MutationObserver(function(){
@@ -50,6 +50,9 @@
       else if(!open&&locked){behind(false);r.classList.remove('warm-c-lock');d.body.style.top='';var sb=r.style.scrollBehavior;r.style.scrollBehavior='auto';window.scrollTo(0,y);r.style.scrollBehavior=sb}
     }).observe(dr,{attributes:true,attributeFilter:['class']});
   }
+
+  /* 開いたまま PC の幅になったら閉じる（タブレットの回転など。閉じないと裏が操作できないまま残る） */
+  if(dr&&mb&&window.matchMedia){var wide=matchMedia('(max-width:1100px)'),shut=function(e){if(!e.matches&&dr.classList.contains('open')){dr.classList.remove('open');mb.setAttribute('aria-expanded','false')}};wide.addEventListener?wide.addEventListener('change',shut):wide.addListener(shut)}
 
   /* ドロワーにも SNS（リンク先・ラベルは同じ） */
   var f=d.querySelector('.drawer-foot');

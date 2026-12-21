@@ -4,7 +4,7 @@ import datetime, json, pathlib, re
 from html import escape
 
 ITEMS = json.loads((pathlib.Path(__file__).with_name("news.json")).read_text(encoding="utf-8"))["items"]
-CATS = {"important": ("重要", "Important"), "hours": ("営業時間", "Hours"), "menu": ("メニュー", "Menu")}
+CATS = {"important": ("重要", "Important"), "hours": ("営業時間", "Hours"), "menu": ("メニュー", "Menu"), "": ("お知らせ", "News")}
 # 絞り込み（値, 日本語, 英語）。「重要・営業時間」は2つのカテゴリをまとめて出す（assets/news.js）
 TABS = (("all", "すべて", "All"), ("important", "重要・営業時間", "Important & Hours"), ("menu", "メニュー", "Menu"))
 assert len({n["id"] for n in ITEMS}) == len(ITEMS), "news.json: id が重複"
@@ -20,7 +20,7 @@ def ordered():
 def _meta(n, i):
     # コメントは、文節の改行の印（tools/phrase.py）がバッジと題名の間に入らないようにする区切り
     return (f'<span class="nw-meta"><time datetime="{n["date"]}">{n["date"].replace("-", ".")}</time>'
-            + (f'<span class="nw-cat is-{n["cat"]}">{CATS[n["cat"]][i]}</span>' if "cat" in n else "") + '</span><!--/-->')
+            f'<span class="nw-cat is-{n.get("cat") or "news"}">{CATS[n.get("cat", "")][i]}</span></span><!--/-->')
 
 def top(lang):
     i = int(lang == "en")
@@ -35,19 +35,21 @@ def top(lang):
 def _href(page, reserve):
     return {"reserve": reserve, "contact": "../media/", "catering": "../media/?type=catering#contact"}.get(page) or f"../{page}/"
 
-def _body(n, lang, reserve):
-    body = "".join(f'<p lang="{lang}">{escape(p, quote=False)}</p>' for p in n.get("body", {}).get(lang, []))
+def _body(n, lang, reserve, up=None):
+    body = "".join(f'<p lang="{lang}">{escape(p, quote=False)}</p>' for p in n.get("body", {}).get(lang, [])).replace("\n", "<br>")
+    im = n.get("image")
+    if im and up: body += f'<img class="nw-img" src="{up}{im["src"]}" alt="{escape(im[lang])}" width="{im["w"]}" height="{im["h"]}" decoding="async">'
     links = "".join(f'<a class="nw-btn" href="{escape(_href(l["page"], reserve))}"><span lang="{lang}">{escape(l[lang])}</span></a>' for l in n.get("links", []))
     return body + (f'<div class="nw-links">{links}</div>' if links else "")
 
-def detail(n, lang, reserve):
+def detail(n, lang, up, reserve):
     """個別ページ。リンクは一覧ページ（news/）から見た形で書く（build_products_demo.py が1段深くする）。"""
     i = int(lang == "en")
     return f'''<main id="top" class="nw">
 <article class="nw-wrap nw-art">
   {_meta(n, i)}
   <h1 class="nw-h1" lang="{lang}">{escape(n[lang], quote=False)}</h1>
-  <div class="nw-body">{_body(n, lang, reserve)}</div>
+  <div class="nw-body">{_body(n, lang, reserve, up)}</div>
   <p class="nw-back"><a href="./"><span class="nw-gt" aria-hidden="true">&lt;</span><span lang="{lang}">{("お知らせ一覧へ戻る", "Back to What's New")[i]}</span></a></p>
 </article>
 </main>'''
