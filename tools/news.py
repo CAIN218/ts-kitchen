@@ -35,10 +35,18 @@ def top(lang):
 def _href(page, reserve):
     return {"reserve": reserve, "menu-harajuku": "../menu/#harajuku", "contact": "../media/", "catering": "../media/?type=catering#contact"}.get(page) or f"../{page}/"
 
+def _compare(c, lang):
+    """前と後の比較表。セルは行の配列で、| の後ろは次の行に小さく出す。"""
+    cell = lambda ls: "".join("<span>" + escape(a) + (f"<small>{escape(b)}</small>" if b else "") + "</span>" for a, _, b in (l.partition("|") for l in ls))
+    head = "<td></td>" + "".join(f'<th scope="col">{escape(h)}</th>' for h in c["head"][1:])
+    rows = "".join(f'<tr><th scope="row">{escape(d)}</th><td>{cell(x)}</td><td>{cell(y)}</td></tr>' for d, x, y in c["rows"])
+    return f'<table class="nw-cmp" lang="{lang}"><caption>{escape(c["title"])}</caption><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>'
+
 def _body(n, lang, reserve):
     body = "".join(f'<p lang="{lang}">{escape(p, quote=False)}</p>' for p in n.get("body", {}).get(lang, [])).replace("\n", "<br>")
     facts = "".join(f"<div><dt>{escape(f[lang][0])}</dt><dd>{escape(f[lang][1])}</dd></div>" for f in n.get("facts", []))
     if facts: body += f'<dl class="nw-facts" lang="{lang}">{facts}</dl>'
+    if n.get("compare"): body += _compare(n["compare"][lang], lang)
     links = "".join(f'<a class="nw-btn" href="{escape(_href(l["page"], reserve))}"><span lang="{lang}">{escape(l[lang])}</span></a>' for l in n.get("links", []))
     return body + (f'<div class="nw-links">{links}</div>' if links else "")
 

@@ -135,3 +135,14 @@ html[data-warm="c"] .nw-wrap:not(.nw-art):not(.nw-other):not(#_):not(#_):not(#_)
 html[data-warm="c"] .nw~.awards-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:32px 0 48px!important}
 @media(min-width:768px){html[data-warm="c"] .nw-wrap:not(.nw-art):not(.nw-other):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:calc(1152px + 2*var(--gutter));padding-top:56px;padding-bottom:88px}html[data-warm="c"] .nw~.awards-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:40px 0 64px!important}}
 html[data-warm="c"] .news:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-bottom:0!important}
+/* 営業時間の前と後の比較表 */
+html[data-warm="c"] .nw-cmp:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:100%;margin:0 0 32px!important;border:0;border-collapse:collapse;table-layout:fixed;background:none}
+html[data-warm="c"] .nw-cmp caption:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){caption-side:top;padding:0 0 10px;text-align:left;font-size:16px;font-weight:700;line-height:1.7;color:var(--ink)}
+html[data-warm="c"] .nw-cmp :is(th,td):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:9px 12px 9px 0;border:0;text-align:left;vertical-align:top;background:none;font-size:15px;font-weight:500;line-height:1.6;color:var(--ink)}
+html[data-warm="c"] .nw-cmp tr>:first-child:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:24%}
+html[data-warm="c"] .nw-cmp thead :is(th,td):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-bottom:4px;font-size:14px;color:var(--ink-2)}
+html[data-warm="c"] .nw-cmp tr>:last-child:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-right:0;font-weight:700}
+html[data-warm="c"] .nw-cmp tbody th:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:14px;color:var(--ink-2)}
+html[data-warm="c"] .nw-cmp td span:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;white-space:nowrap}
+html[data-warm="c"] .nw-cmp td span+span:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:8px}
+html[data-warm="c"] .nw-cmp small:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;font-size:13px;font-weight:400;color:var(--ink-2)}
