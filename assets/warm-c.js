@@ -139,7 +139,7 @@
     ev.forEach(function(n){removeEventListener(n,hurry)});done=true;r.classList.remove('fv-wait');
     if(!document.getAnimations)return;
     document.getAnimations().forEach(function(a){if(!/^wc-fv9-(up|down|zoom)$/.test(a.animationName||'')||a.playState==='finished')return;
-      var t=a.effect.getTiming();if((a.currentTime||0)<t.delay)a.currentTime=t.delay;a.updatePlaybackRate(3)})};
+      var t=a.effect.getTiming();if((a.currentTime||0)<t.delay)a.currentTime=t.delay;if(a.updatePlaybackRate)a.updatePlaybackRate(3)})};
   ev.forEach(function(n){addEventListener(n,hurry,{passive:true})})})();
 
 /* 16回目（yuga 2026-11-25「受賞歴のアニメーションの線がない」）：renew14.js は最初の年表（沿革）だけに線を引く。2つ目以降（会社概要の受賞歴）にも同じ線と表示の流れを付ける */

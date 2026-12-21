@@ -10,7 +10,7 @@ import html as _html
 import phrase, news
 R = pathlib.Path(__file__).resolve().parent.parent
 C = R / "warm-c"
-V = "20261221s"
+V = "20261221t"
 
 # 商品の文章（日本語はお店から届いたもの。書き換えない）
 CONTENT = json.loads((R / "tools" / "products_content.json").read_text(encoding="utf-8"))
@@ -178,7 +178,7 @@ def header(path, lang, base):
 def founder_first(path):
     """コンサルティング：飯野さんの写真（と名前）を、下の「founder」から冒頭の紺の帯へ移す。文章は変えない（2026-12-21 yuga 承認）。"""
     s = path.read_text(encoding="utf-8")
-    head, rest = s.split("</div></div>", 1) if s.index('class="page-hero cons-hero"') < s.index("</div></div>") else (None, None)
+    cut = s.index("</div></div>", s.index('class="page-hero cons-hero"')); head, rest = s[:cut], s[cut + len("</div></div>"):]
     if '<figure class="owner">' in head: return
     fig = re.search(r'\s*<figure class="owner">.*?</figure>', rest, flags=re.S).group(0)
     path.write_text(head.rstrip() + fig + "\n</div></div>" + rest.replace(fig, "", 1), encoding="utf-8")
