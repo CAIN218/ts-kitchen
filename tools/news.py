@@ -4,9 +4,9 @@ import datetime, json, pathlib, re
 from html import escape
 
 ITEMS = json.loads((pathlib.Path(__file__).with_name("news.json")).read_text(encoding="utf-8"))["items"]
-CATS = {"important": ("重要", "Important"), "hours": ("営業時間", "Hours"), "menu": ("メニュー", "Menu"), "": ("お知らせ", "News")}
-# 絞り込み（値, 日本語, 英語）。「重要・営業時間」は2つのカテゴリをまとめて出す（assets/news.js）
-TABS = (("all", "すべて", "All"), ("important", "重要・営業時間", "Important & Hours"), ("menu", "メニュー", "Menu"))
+CATS = {"important": ("重要", "Important"), "menu": ("メニュー", "Menu"), "": ("お知らせ", "News")}
+# 絞り込み（値, 日本語, 英語）。営業時間のことは「重要」に入れる。cat の無いものは「お知らせ」（2026-12-21 yuga）
+TABS = (("all", "すべて", "All"), ("important", "重要", "Important"), ("menu", "メニュー", "Menu"), ("news", "お知らせ", "News"))
 assert len({n["id"] for n in ITEMS}) == len(ITEMS), "news.json: id が重複"
 for _n in ITEMS:
     assert re.fullmatch(r"\d{4}(-\d{2}(-\d{2})?)?", _n["date"]) and _n.get("cat", "menu") in CATS and re.fullmatch(r"[a-z0-9-]+", _n["id"]), _n["id"]
@@ -74,7 +74,7 @@ def main(lang, up, reserve, v):
                    f'<div class="nw-panel" id="p-{n["id"]}"><div class="nw-in"><div class="nw-body">{_body(n, lang, reserve)}</div></div></div>')
         else:
             row = f'<h2 class="nw-h"><span class="nw-row is-plain">{row}</span></h2>'
-        out += f'<li class="nw-item" id="{n["id"]}" data-cat="{n.get("cat", "")}">{row}</li>'
+        out += f'<li class="nw-item" id="{n["id"]}" data-cat="{n.get("cat") or "news"}">{row}</li>'
     tabs = "".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{(a, escape(b))[i]}</button>' for k, a, b in TABS)
     h1 = "お知らせ一覧" if lang == "ja" else "What's New"
     return f'''<main id="top" class="nw">
