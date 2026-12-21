@@ -138,11 +138,12 @@ html[data-warm="c"] .news:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){paddin
 /* 営業時間の前と後の比較表 */
 html[data-warm="c"] .nw-cmp:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:100%;margin:0 0 32px!important;border:0;border-collapse:collapse;table-layout:fixed;background:none}
 html[data-warm="c"] .nw-cmp caption:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){caption-side:top;padding:0 0 10px;text-align:left;font-size:16px;font-weight:700;line-height:1.7;color:var(--ink)}
-html[data-warm="c"] .nw-cmp :is(th,td):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:9px 12px 9px 0;border:0;text-align:left;vertical-align:top;background:none;font-size:15px;font-weight:500;line-height:1.6;color:var(--ink)}
-html[data-warm="c"] .nw-cmp tr>:first-child:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:24%}
+html[data-warm="c"] .nw-cmp :is(th,td):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:9px 6px 9px 0;border:0;text-align:left;vertical-align:top;background:none;font-size:15px;font-weight:500;line-height:1.6;color:var(--ink)}
+html[data-warm="c"] .nw-cmp tr>:first-child:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:26%}
 html[data-warm="c"] .nw-cmp thead :is(th,td):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-bottom:4px;font-size:14px;color:var(--ink-2)}
 html[data-warm="c"] .nw-cmp tr>:last-child:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-right:0;font-weight:700}
 html[data-warm="c"] .nw-cmp tbody th:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:14px;color:var(--ink-2)}
-html[data-warm="c"] .nw-cmp td span:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;white-space:nowrap}
+html[data-warm="c"] .nw-cmp td span:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;white-space:nowrap!important}
 html[data-warm="c"] .nw-cmp td span+span:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:8px}
 html[data-warm="c"] .nw-cmp small:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;font-size:13px;font-weight:400;color:var(--ink-2)}
+@media (max-width:359px){html[data-warm="c"] .nw-cmp td:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:14px}html[data-warm="c"] .nw-cmp :is(tbody th,thead th,small):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:12.5px}}
