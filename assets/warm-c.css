@@ -2170,11 +2170,11 @@ html[data-warm="c"] body[data-page=about] main .policy:not(#_):not(#_):not(#_):n
 html[data-warm="c"][data-fv="8"] .hero:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){height:auto!important;margin-top:0!important;background:var(--paper)!important}
 html[data-warm="c"][data-fv="8"]:has(body[data-page="index"]) .hero:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){box-shadow:0 calc(-1*var(--hd-h,64px)) 0 var(--navy)}
 html[data-warm="c"][data-fv="8"] .hero .hero-in:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){height:auto!important}
-html[data-warm="c"][data-fv="8"] .hero .fvx-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:1649/2560;max-height:calc(100svh - var(--hd-h,64px) - 110px);overflow:hidden}
+html[data-warm="c"][data-fv="8"] .hero .fvx-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:1649/2560;max-height:none;overflow:hidden}
 html[data-warm="c"][data-fv="8"] .hero .fvx-band picture:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;height:100%}
 html[data-warm="c"][data-fv="8"] .hero .fv8-panel:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:relative!important;margin-top:0!important}
 @media(min-width:768px){
-  html[data-warm="c"][data-fv="8"] .hero .fvx-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){aspect-ratio:2560/1649;max-height:calc(100svh - var(--hd-h,76px) - 120px)}
+  html[data-warm="c"][data-fv="8"] .hero .fvx-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){aspect-ratio:2560/1649}
 }
 @media(min-width:1200px){
   html[data-warm="c"][data-fv="8"] .hero .hero-in:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){--ph:min(calc(100vw - var(--edge) - 312px),calc((100svh - var(--hd-h,76px))*1.5524));display:grid!important;grid-template-columns:minmax(0,1fr) var(--ph);align-items:stretch}
@@ -2211,7 +2211,7 @@ html[data-warm="c"] body[data-page=consulting] main:not(#_):not(#_):not(#_):not(
 html[data-warm="c"][lang="ja"] main :is(.points p,.points p span,.policy,.policy>span,.philosophy p,.philosophy p span,.wrap.about .lead,.wrap.about .lead span):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){word-break:keep-all!important;overflow-wrap:anywhere!important}
 html[data-warm="c"][lang="ja"] main :is(.points p,.policy,.philosophy p,.wrap.about .lead):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) wbr{display:inline!important}
 /* 入力欄：灰色だと「入力できない欄」に見えるので、地より明るく */
-html[data-warm="c"] body .cf7 :is(input:not([type=checkbox]),select,textarea):not(.not-valid):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background-color:#FDFAF4!important}
+html[data-warm="c"] body .cf7 :is(input:not([type=checkbox]):not([type=submit]):not([type=button]),select,textarea):not(.not-valid):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background-color:#FDFAF4!important}
 /* スマホのメニュー画像：枠を画像の形に合わせ、上下の空きをなくす */
 @media(max-width:767px){html[data-warm="c"] body[data-page=menu] .menu-view a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;padding:0!important}html[data-warm="c"] body[data-page=menu] .menu-view img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;width:100%!important;height:auto!important;max-height:none!important;margin:0!important}}
 html[data-warm="c"] .menu-stores:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){scroll-margin-top:0}
