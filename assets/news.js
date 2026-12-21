@@ -2,13 +2,13 @@
    状態は URL（?cat=menu&page=2、#お知らせのid）に残すので、再読み込みや共有でも同じ表示になる */
 (function(){
   var d=document,list=d.getElementById('nw-list');if(!list)return;
-  var PER=10,GROUP={important:['important','hours']},en=(d.documentElement.lang||'').indexOf('en')===0,L=function(j,e){return en?e:j};
+  var PER=10,en=(d.documentElement.lang||'').indexOf('en')===0,L=function(j,e){return en?e:j};
   var items=[].slice.call(list.children),tabsBox=d.querySelector('.nw-tabs'),tabs=[].slice.call(tabsBox.querySelectorAll('button')),
       pager=d.querySelector('.nw-pager'),none=d.querySelector('.nw-none'),status=d.querySelector('.nw-status'),cat='all',page=1;
 
   function set(li,open){var b=li.querySelector('button.nw-row'),p=li.querySelector('.nw-panel');if(!b)return;
     b.setAttribute('aria-expanded',open?'true':'false');p.inert=!open;li.classList.toggle('is-open',open)}
-  function match(li){var c=li.getAttribute('data-cat');return cat==='all'||(GROUP[cat]||[cat]).indexOf(c)>-1}
+  function match(li){var c=li.getAttribute('data-cat');return cat==='all'||c===cat}
   function save(hash){var q=new URLSearchParams(location.search);
     if(cat==='all')q.delete('cat');else q.set('cat',cat);if(page<2)q.delete('page');else q.set('page',page);
     var s=q.toString();try{history.replaceState(null,'',location.pathname+(s?'?'+s:'')+(hash||''))}catch(e){}}

@@ -10,7 +10,7 @@ import html as _html
 import phrase, news
 R = pathlib.Path(__file__).resolve().parent.parent
 C = R / "warm-c"
-V = "20261221r"
+V = "20261221t"
 
 # 商品の文章（日本語はお店から届いたもの。書き換えない）
 CONTENT = json.loads((R / "tools" / "products_content.json").read_text(encoding="utf-8"))
@@ -175,6 +175,14 @@ def header(path, lang, base):
     assert new.count('class="lg-sw"') == 1 and new.count('id="drawer"') == 1, path
     path.write_text(s.replace(hd, new), encoding="utf-8")
 
+def founder_first(path):
+    """コンサルティング：飯野さんの写真（と名前）を、下の「founder」から冒頭の紺の帯へ移す。文章は変えない（2026-12-21 yuga 承認）。"""
+    s = path.read_text(encoding="utf-8")
+    cut = s.index("</div></div>", s.index('class="page-hero cons-hero"')); head, rest = s[:cut], s[cut + len("</div></div>"):]
+    if '<figure class="owner">' in head: return
+    fig = re.search(r'\s*<figure class="owner">.*?</figure>', rest, flags=re.S).group(0)
+    path.write_text(head.rstrip() + fig + "\n</div></div>" + rest.replace(fig, "", 1), encoding="utf-8")
+
 def add_nav(path, lang, prefix):
     s = path.read_text(encoding="utf-8"); nav, about, _ = NAV[lang]
     if f'aria-current="page"><span lang="{lang}">{nav}</span>' in s: return
@@ -220,6 +228,7 @@ def main():
         for p in sorted(base.glob("news/*/index.html")): add_nav(p, lang, "../../")
         for p in sorted(base.glob("*/index.html")) + sorted(base.glob("news/*/index.html")):
             if p.parent != C / "en": crumb(p, lang, base); header(p, lang, base)
+            if p.parent.name == "consulting": founder_first(p)
         header(base / "index.html", lang, base)
     # お問い合わせの種類に「卸売・お取り扱い」を足す
     for lang, p in (("ja", C / "media/index.html"), ("en", C / "en/media/index.html")):

@@ -92,3 +92,14 @@ html[data-warm="c"] .pd :is(.pd-b2b,.pd-ws-btn):not(#_):not(#_):not(#_):not(#_):
   html[data-warm="c"] .pd .pd-ws-ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) img{height:clamp(110px,13vw,190px)}
   html[data-warm="c"] .pd .pd-ws-ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) img:last-child{height:clamp(90px,10.6vw,156px)}
 }
+
+/* スマホ：見出しのすぐ下に商品の写真、その次に説明と特長（2026-12-21、Codex の提案。yuga 承認） */
+@media(max-width:767px){
+  html[data-warm="c"] .pd .pd-mix>.pd-wrap:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex;flex-direction:column}
+  html[data-warm="c"] .pd .pd-mix-in:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:contents}
+  html[data-warm="c"] .pd .pd-mix-in>h2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:1}
+  html[data-warm="c"] .pd .pd-mix .pd-grid:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:2;margin:24px 0 32px!important}
+  html[data-warm="c"] .pd .pd-mix-in>div:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:3}
+  html[data-warm="c"] .pd .pd-mix-in>.pd-spec:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:4}
+  html[data-warm="c"] .pd .pd-mix .pd-end:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:5}
+}
