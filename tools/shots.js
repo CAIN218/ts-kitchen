@@ -66,7 +66,7 @@ const server = http.createServer((req, res) => {
         if (r.width && (r.right > W + 1 || r.left < -1) && getComputedStyle(el).position !== 'fixed') list.push((el.className && typeof el.className === 'string' ? el.tagName.toLowerCase() + '.' + el.className.split(' ')[0] : el.tagName.toLowerCase()) + ' ' + Math.round(r.left) + '–' + Math.round(r.right)); });
       return { scrollWidth: document.documentElement.scrollWidth, clientWidth: W, height: document.documentElement.scrollHeight, overflowing: list.slice(0, 8) };
     });
-    const name = `${page}-${lang}-${w}${query ? '-' + query.replace(/[^a-z0-9]+/gi, '') : ''}.png`;
+    const name = `${page.replace(/\//g, "-")}-${lang}-${w}${query ? '-' + query.replace(/[^a-z0-9]+/gi, '') : ''}.png`;
     await pg.screenshot({ path: path.join(out, name), fullPage: !flag('top') });
     let drawer = null;
     if (flag('drawer') && mobile) {

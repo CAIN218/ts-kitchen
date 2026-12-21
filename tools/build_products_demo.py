@@ -5,12 +5,12 @@
 - 仮の文・数字には <span class="draft" data-draft>仮</span>（英語は Draft）。公開前に data-draft で一括検索して消す
 - FV は2案：?fv=a（既定・紺の舞台）／?fv=b（2商品分割）。選んだものは localStorage（wc-pdfv）に残し、html[data-pdfv] で切り替える
 - 店舗の住所・電話はフッター（既存）から読み取って使う（書き写さない）"""
-import re, json, pathlib
+import re, json, pathlib, shutil
 import html as _html
 import phrase, news
 R = pathlib.Path(__file__).resolve().parent.parent
 C = R / "warm-c"
-V = "20261221h"
+V = "20261221j"
 
 # 商品の文章（日本語はお店から届いたもの。書き換えない）
 CONTENT = json.loads((R / "tools" / "products_content.json").read_text(encoding="utf-8"))
@@ -109,6 +109,33 @@ def make_news(lang):
     return shell(lang, "news", body, t("お知らせ一覧｜Gluten Free T's Kitchen", "What's New | Gluten Free T's Kitchen"),
                  t("Gluten Free T's Kitchen からのお知らせ一覧。", "News from Gluten Free T's Kitchen."), "news.css")
 
+def make_news_detail(lang, n):
+    """お知らせの個別ページ（news/<id>/）。一覧ページと同じ形で作ってから、相対リンクを1段深くする。"""
+    def body(up, src):
+        return news.detail(n, lang, re.search(r'href="(https://www\.tablecheck\.com/[^"]+)"', src).group(1))
+    title = _html.escape(n[lang], quote=True)
+    html = shell(lang, "news", body, f"{title}｜Gluten Free T's Kitchen" if lang == "ja" else f"{title} | Gluten Free T's Kitchen",
+                 _html.escape(" ".join(n["body"][lang]), quote=True), "news.css")
+    html = re.sub(r'(<link rel="alternate" hreflang="[^"]*" href=")\./"', r'\1@self"', html)
+    html = re.sub(r'((?:href|src)=")(?:\./|(?=\.\./))', r'\1../', html).replace('href="@self"', 'href="./"')
+    other = "../../en/news/" if lang == "ja" else "../../../news/"
+    return html.replace(f'href="{other}"', f'href="{other}{n["id"]}/"')
+
+# 今いる場所（ホーム / …）。フォルダ名 → 名前（ナビと同じ言葉）
+CRUMB = {"menu": ("メニュー", "Menu"), "products": ("商品", "Products"), "about": ("会社概要", "About us"),
+         "consulting": ("コンサルティング", "Consulting"), "media": ("お問い合わせ", "Contact"), "news": ("お知らせ一覧", "What's New")}
+
+def crumb(path, lang, base):
+    i = int(lang == "en"); parts = path.parent.relative_to(base).parts
+    names = [CRUMB[parts[0]][i]] + [_html.escape(n[lang], quote=False) for n in news.ITEMS if n["id"] in parts[1:]]
+    li = f'<li><a href="{"../" * len(parts)}">{("ホーム", "Home")[i]}</a></li>'
+    for k, name in enumerate(names):
+        li += f'<li><span aria-current="page">{name}</span></li>' if k == len(names) - 1 else f'<li><a href="{"../" * (len(parts) - 1 - k)}">{name}</a></li>'
+    s = re.sub(r'<nav class="crumb".*?</nav>\n?', "", path.read_text(encoding="utf-8"), flags=re.S)
+    s, k = re.subn(r'(<main\b[^>]*>\n?)', lambda m: m.group(1) + f'<nav class="crumb" aria-label="{("今いる場所", "Breadcrumb")[i]}"><ol>{li}</ol></nav>\n', s, count=1)
+    assert k == 1 and len(names) == len(parts), path
+    path.write_text(s, encoding="utf-8")
+
 def add_nav(path, lang, prefix):
     s = path.read_text(encoding="utf-8"); nav, about, _ = NAV[lang]
     if f'aria-current="page"><span lang="{lang}">{nav}</span>' in s: return
@@ -130,7 +157,7 @@ def entry(lang, up):
             f'<a class="pd-entry-ph" href="products/" tabindex="-1" aria-hidden="true"><img src="{up}src/images/hotsauce.png" alt="" loading="lazy"><img src="{up}src/images/tempura-mix.png" alt="" loading="lazy"></a></section>\n')
 
 def ja_pages():
-    return [p for p in [C / "index.html"] + sorted(C.glob("*/index.html")) if p.parent.name != "en"]
+    return [p for p in [C / "index.html"] + sorted(C.glob("*/index.html")) + sorted(C.glob("news/*/index.html")) if p.parent.name != "en"]
 
 def main():
     # 文節の改行位置（tools/phrase.py）は、外してから組み立て、最後に日本語の全ページへ入れ直す（何度実行しても同じ結果）
@@ -141,11 +168,19 @@ def main():
         (out / "index.html").write_text(make_page(lang), encoding="utf-8")
         out = C / ("news" if lang == "ja" else "en/news"); out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(make_news(lang), encoding="utf-8")
+        for old in out.iterdir():  # 消したお知らせのページを残さない
+            if old.is_dir(): shutil.rmtree(old)
+        for n in news.ITEMS:
+            if n["type"] == "page":
+                (out / n["id"]).mkdir(); (out / n["id"] / "index.html").write_text(make_news_detail(lang, n), encoding="utf-8")
     for lang, base in (("ja", C), ("en", C / "en")):
         for p in [base / "index.html"] + sorted(base.glob("*/index.html")):
             if lang == "ja" and p.parent.name == "en": continue
             if p.parent.name == "products": continue
             add_nav(p, lang, "" if p.parent == base else "../")
+        for p in sorted(base.glob("news/*/index.html")): add_nav(p, lang, "../../")
+        for p in sorted(base.glob("*/index.html")) + sorted(base.glob("news/*/index.html")):
+            if p.parent != C / "en": crumb(p, lang, base)
     # お問い合わせの種類に「卸売・お取り扱い」を足す
     for lang, p in (("ja", C / "media/index.html"), ("en", C / "en/media/index.html")):
         s = p.read_text(encoding="utf-8")

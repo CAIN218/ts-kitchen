@@ -15,6 +15,10 @@
   function btn(label,to,o){var b=d.createElement('button');b.type='button';b.textContent=label;o=o||{};
     if(o.name)b.setAttribute('aria-label',o.name);if(o.now)b.setAttribute('aria-current','page');if(o.off)b.disabled=true;else b.setAttribute('data-p',to);return b}
 
+  /* ページ番号：5ページまでは全部。それより多い時は 1 2 3 … 最大 / 1 … 今 … 最大 / 1 … 最後の3つ（スマホの1行に収まる数） */
+  function nums(n){var a=[],i;if(n<6){for(i=1;i<=n;i++)a.push(i);return a}
+    return page<4?[1,2,3,0,n]:page>n-3?[1,0,n-2,n-1,n]:[1,0,page,0,n]}
+
   function render(say){
     var hit=items.filter(match),pages=Math.max(1,Math.ceil(hit.length/PER));page=Math.min(Math.max(1,page),pages);
     var show=hit.slice((page-1)*PER,page*PER);
@@ -23,7 +27,8 @@
     none.hidden=hit.length>0;list.hidden=!hit.length;
     pager.hidden=pages<2;pager.textContent='';
     if(pages>1){pager.appendChild(btn('<',page-1,{name:L('前のページ','Previous page'),off:page===1}));
-      for(var i=1;i<=pages;i++)pager.appendChild(btn(String(i),i,{name:L(i+'ページ目','Page '+i),now:i===page}));
+      nums(pages).forEach(function(i){if(i)return pager.appendChild(btn(String(i),i,{name:L(i+'ページ目','Page '+i),now:i===page}));
+        var s=d.createElement('span');s.textContent='…';s.setAttribute('aria-hidden','true');pager.appendChild(s)});
       pager.appendChild(btn('>',page+1,{name:L('次のページ','Next page'),off:page===pages}))}
     if(say)status.textContent=L(hit.length+'件中 '+show.length+'件を表示',show.length+' of '+hit.length+' shown')}
 
