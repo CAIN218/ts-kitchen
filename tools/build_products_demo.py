@@ -10,7 +10,7 @@ import html as _html
 import phrase, news
 R = pathlib.Path(__file__).resolve().parent.parent
 C = R / "warm-c"
-V = "20261221u"
+V = "20261221v"
 
 # 商品の文章（日本語はお店から届いたもの。書き換えない）
 CONTENT = json.loads((R / "tools" / "products_content.json").read_text(encoding="utf-8"))
@@ -265,6 +265,9 @@ def main():
         s = re.sub(r'<link rel="stylesheet" href="[./]*assets/(?:products|news)\.css[^"]*">', "", s)
         s = re.sub(r'(<link rel="stylesheet" href="[./]*assets/warm-c\.css[^"]*">)', r'\1<link rel="stylesheet" href="%sassets/products.css?v=%s"><link rel="stylesheet" href="%sassets/news.css?v=%s">' % (up, V, up, V), s, count=1)
         p.write_text(s, encoding="utf-8"); print(p, "entry", n)
+    # 英語の会社名はお店の返事で Iino Corporation に（2026-12-21）。src/ は公開中サイトの元なので、公開の時にそろえる
+    for p in C.rglob("index.html"):
+        p.write_text(p.read_text(encoding="utf-8").replace("Iino Co., Ltd.", "Iino Corporation"), encoding="utf-8")
     for p in ja_pages():
         p.write_text(phrase.add(p.read_text(encoding="utf-8")), encoding="utf-8")
 
