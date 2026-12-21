@@ -10,7 +10,7 @@ import html as _html
 import phrase, news
 R = pathlib.Path(__file__).resolve().parent.parent
 C = R / "warm-c"
-V = "20261221t"
+V = "20261221u"
 
 # 商品の文章（日本語はお店から届いたもの。書き換えない）
 CONTENT = json.loads((R / "tools" / "products_content.json").read_text(encoding="utf-8"))
@@ -22,6 +22,10 @@ PHOTO = {"hotsauce": ("src/images/hotsauce.png", 0, 0), "tempura": ("src/images/
          "karaage": ("assets/img/products/karaage-pack.jpg", 800, 1000), "takoyaki": ("assets/img/products/takoyaki-pack-front.jpg", 800, 1000)}
 
 
+def mix_names(lang):
+    i = int(lang == "en")
+    return [(k, n[i]) for k, n in (("tempura", ("天ぷら粉", "Tempura batter mix")), ("karaage", ("唐揚げ粉", "Karaage mix")), ("takoyaki", ("たこ焼き粉", "Takoyaki mix")))]
+
 def main_html(lang, up):
     t = (lambda a, b: a if lang == "ja" else b)
     esc = lambda s: _html.escape(s, quote=True)
@@ -32,8 +36,7 @@ def main_html(lang, up):
         size = f' width="{w}" height="{h}"' if w else ""
         return f'<div class="pd-slot" data-slot="{k}"><img src="{up}{f}" alt="{n}{t("のパッケージ", " package")}"{size} loading="lazy" decoding="async"></div>'
     mix, hot = CONTENT["mix"][lang], CONTENT["hotsauce"][lang]
-    lis = "".join(f'<li class="pd-item">{slot(k, n)}<h3 class="pd-name">{n}</h3></li>' for k, n in (
-        ("tempura", t("天ぷら粉", "Tempura batter mix")), ("karaage", t("唐揚げ粉", "Karaage mix")), ("takoyaki", t("たこ焼き粉", "Takoyaki mix"))))
+    lis = "".join(f'<li class="pd-item">{slot(k, n)}<h3 class="pd-name">{n}</h3></li>' for k, n in mix_names(lang))
     return f'''<main id="top" class="pd">
 <section class="pd-fv" aria-labelledby="pd-h1">
   <div class="pd-wrap pd-fv-tx">
@@ -42,7 +45,7 @@ def main_html(lang, up):
     <p class="pd-jump"><a class="pd-b2b" href="#wholesale">{t("卸売をご希望の事業者様へ", "For wholesale inquiries")}</a></p>
   </div>
 </section>
-<section class="pd-mix" aria-labelledby="pd-mix-h"><div class="pd-wrap">
+<section class="pd-mix" id="mix" aria-labelledby="pd-mix-h"><div class="pd-wrap">
   <div class="pd-mix-in">
     <h2 class="pd-h2" id="pd-mix-h">{esc(mix["h"])}</h2>
     <div>{ps(mix)}</div>
@@ -51,7 +54,7 @@ def main_html(lang, up):
   <ul class="pd-grid">{lis}</ul>
   <p class="pd-end">{esc(mix["end"])}</p>
 </div></section>
-<section class="pd-hot" aria-labelledby="pd-hot-h"><div class="pd-wrap pd-hot-in">
+<section class="pd-hot" id="hotsauce" aria-labelledby="pd-hot-h"><div class="pd-wrap pd-hot-in">
   {slot("hotsauce", esc(hot["h"]))}
   <div class="pd-hot-tx">
     <h2 class="pd-h2" id="pd-hot-h">{esc(hot["h"])}</h2>
@@ -140,7 +143,7 @@ def crumb(path, lang, base):
 # スマホ・タブレットのメニュー（右から出るパネル）。(行き先, 日本語, 英語, 中の項目)。フォルダ名が今のページと同じなら aria-current を付ける
 MENU = (("", "ホーム", "Home", ()), ("news/", "お知らせ", "News", ()), ("#stores", "店舗・営業時間", "Locations & Hours", ()),
         ("menu/", "メニュー", "Menu", (("menu/#harajuku", "原宿店", "Harajuku"), ("menu/#roppongi", "六本木店", "Roppongi"), ("menu/#ueno", "上野広小路店", "Ueno-Hirokoji"))),
-        ("products/", "商品", "Products", ()), ("#catering", "ケータリング・お弁当", "Catering & Bento", ()), ("about/", "会社概要", "About us", ()),
+        ("products/", "商品", "Products", (("products/#wholesale", NAV["ja"][2], NAV["en"][2]),)), ("#catering", "ケータリング・お弁当", "Catering & Bento", ()), ("about/", "会社概要", "About us", ()),
         ("consulting/", "コンサルティング", "Consulting", ()), ("media/", "お問い合わせ", "Contact", ()))
 
 # スマホのメニューの SNS：白い丸に、それぞれの色の印（2026-12-21 yuga。subway.co.jp と同じ見せ方）
@@ -173,7 +176,12 @@ def header(path, lang, base):
         return f'<div class="lg-sw">{here + other if lang == "ja" else other + here}</div>'
     new = re.sub(r'<a class="lang" href="([^"]*)"[^>]*>.*?</a>', sw, new, flags=re.S)
     assert new.count('class="lg-sw"') == 1 and new.count('id="drawer"') == 1, path
-    path.write_text(s.replace(hd, new), encoding="utf-8")
+    # フッターにも卸売への入口を置く（会社概要の前）
+    s = FT_WS.sub("", s.replace(hd, new))
+    s, k = re.subn(r'(<nav class="ft-nav".*?)(<a[^>]*><span lang="%s">%s</span></a>)' % (lang, NAV[lang][1]),
+                   lambda m: f'{m.group(1)}<a class="ft-ws" href="{pre}products/#wholesale"><span lang="{lang}">{NAV[lang][2]}</span></a>{m.group(2)}', s, count=1, flags=re.S)
+    assert k == 1, path
+    path.write_text(s, encoding="utf-8")
 
 def founder_first(path):
     """コンサルティング：飯野さんの写真（と名前）を、下の「founder」から冒頭の紺の帯へ移す。文章は変えない（2026-12-21 yuga 承認）。"""
@@ -183,8 +191,10 @@ def founder_first(path):
     fig = re.search(r'\s*<figure class="owner">.*?</figure>', rest, flags=re.S).group(0)
     path.write_text(head.rstrip() + fig + "\n</div></div>" + rest.replace(fig, "", 1), encoding="utf-8")
 
+FT_WS = re.compile(r'<a class="ft-ws".*?</a>', re.S)
+
 def add_nav(path, lang, prefix):
-    s = path.read_text(encoding="utf-8"); nav, about, _ = NAV[lang]
+    s = FT_WS.sub("", path.read_text(encoding="utf-8")); nav, about, _ = NAV[lang]
     if f'aria-current="page"><span lang="{lang}">{nav}</span>' in s: return
     # 会社概要のリンクの直前に「商品」を足す。会社概要のページでは class="on" が href の後ろに付くので、その形も拾う。
     # すでに「商品」が直前にあるリンクには足さない（ヘッダー・ドロワー・フッターのどれか1つだけ足りない場合もあるため、1か所ずつ見る）
@@ -194,14 +204,17 @@ def add_nav(path, lang, prefix):
     path.write_text(s, encoding="utf-8"); print(path, "nav", n)
 
 def entry(lang, up):
-    """TOP の入口：オンラインショップとは別の、静かな1項目（写真なし・帯なし）"""
-    t = (lambda a, b: a if lang == "ja" else b)
-    return (f'<section class="pd-entry" id="shop" aria-labelledby="pd-entry-h"><div class="pd-entry-in">'
-            f'<h2 id="pd-entry-h"><span lang="{lang}">{t("お店で買える商品", "Available at Our Restaurants")}</span></h2>'
-            f'<p><span lang="{lang}">{t("お店で販売している、T&#39;sオリジナルの商品です。", "Original T&#39;s products, sold at our restaurants.")}</span></p>'
-            f'<a class="pd-go" href="products/"><span lang="{lang}">{t("商品を見る", "See the products")}</span></a></div>'
-            # 15回目（HP全体 作る係）：代表的な商品の写真（既存の画像）
-            f'<a class="pd-entry-ph" href="products/" tabindex="-1" aria-hidden="true"><img src="{up}src/images/hotsauce.png" alt="" loading="lazy"><img src="{up}src/images/tempura-mix.png" alt="" loading="lazy"></a></section>\n')
+    """TOP の商品の章：4つの商品（それぞれ商品ページのその商品へ）→「商品を見る」→ 事業者向けの入口。言葉は商品ページと同じもの"""
+    t = (lambda a, b: a if lang == "ja" else b); sp = lambda x: f'<span lang="{lang}">{x}</span>'
+    li = "".join(f'<li><a href="products/#{to}"><img src="{up}{PHOTO[k][0]}" alt="" loading="lazy" decoding="async">{sp(n)}</a></li>' for k, to, n in
+                 [(k, "mix", n) for k, n in mix_names(lang)] + [("hotsauce", "hotsauce", _html.escape(CONTENT["hotsauce"][lang]["h"]))])
+    return (f'<section class="shop-top" id="shop" aria-labelledby="shop-h"><div class="shop-in">'
+            f'<h2 id="shop-h">{sp(t("お店で買える商品", "Available at Our Restaurants"))}</h2>'
+            f'<p>{sp(t("お店で販売している、T&#39;sオリジナルの商品です。", "Original T&#39;s products, sold at our restaurants."))}</p>'
+            f'<ul class="shop-list">{li}</ul>'
+            f'<div class="shop-act"><a class="shop-go" href="products/">{sp(t("商品を見る", "See the products"))}</a>'
+            f'<div class="shop-ws"><p>{sp(t("T&#39;sの商品を取り扱いたい事業者様を募集しています。", "We are looking for businesses who would like to carry T&#39;s products."))}</p>'
+            f'<a class="shop-ws-go" href="products/#wholesale">{sp(t("卸売をご希望の事業者様へ", "For wholesale inquiries"))}</a></div></div></div></section>\n')
 
 def ja_pages():
     return [p for p in [C / "index.html"] + sorted(C.glob("*/index.html")) + sorted(C.glob("news/*/index.html")) if p.parent.name != "en"]
@@ -240,9 +253,8 @@ def main():
     for lang, p, up in (("ja", C / "index.html", "../"), ("en", C / "en/index.html", "../../")):
         s = p.read_text(encoding="utf-8")
         # 前の版の入口（SNS の帯の中）を消し、SNS の帯（div.shop-sns）の直前に独立の帯として置く
-        s, n = re.subn(r'<section class="(?:blk )?(?:shop|pd-entry)" id="shop".*?</section>\n?', "", s, count=1, flags=re.S)
-        # 9回目（HP全体 作る係）：SNS の帯（div.shop-sns）の中の先頭に置き、「商品｜公式SNS」の2列にする（帯の外だと SNS が左の細い列に寄って小さくなっていた）
-        s = s.replace('<div class="shop-sns">', '<div class="shop-sns">\n' + entry(lang, up), 1)
+        s, n = re.subn(r'<section class="(?:blk )?(?:shop|pd-entry|shop-top)" id="shop".*?</section>\n?', "", s, count=1, flags=re.S)
+        s = s.replace('<div class="shop-sns">', entry(lang, up) + '<div class="shop-sns">', 1)
         # 並び（2026-12-21 yuga）：お知らせ → 私たちのレストランについて（＋受賞・認証） → 店舗・営業時間 → ケータリング…
         s = re.sub(r'<section class="news" id="news".*?</section>\n?', "", s, count=1, flags=re.S)
         m = re.search(r'<section class="blk stores" id="stores">.*?</section>\n?', s, flags=re.S); stores = m.group(0)
