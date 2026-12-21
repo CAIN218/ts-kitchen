@@ -10,7 +10,7 @@ import html as _html
 import phrase, news
 R = pathlib.Path(__file__).resolve().parent.parent
 C = R / "warm-c"
-V = "20261221w"
+V = "20261221x"
 
 # 商品の文章（日本語はお店から届いたもの。書き換えない）
 CONTENT = json.loads((R / "tools" / "products_content.json").read_text(encoding="utf-8"))
@@ -111,11 +111,14 @@ def make_privacy(lang):
     c = json.loads((R / "tools" / "privacy_content.json").read_text(encoding="utf-8"))[lang]
     def tx(x):
         x = _html.escape(x, quote=False).replace("\n", "<br>")
-        return x.replace("61@glutenfree.co.jp", '<a href="mailto:61@glutenfree.co.jp">61@glutenfree.co.jp</a>')
+        x = x.replace("61@glutenfree.co.jp", '<a href="mailto:61@glutenfree.co.jp">61@glutenfree.co.jp</a>')
+        x = re.sub(r"\{\{(.+?)\}\}", r'<span class="pv-chk">\1</span>', x)   # {{…}} ＝ お店に確認中のところ
+        vh = "（新しいタブで開きます）" if lang == "ja" else " (opens in a new tab)"
+        return re.sub(r"\[([^\]]+)\]\((https://[^)]+)\)", lambda m: f'<a href="{m.group(2)}" target="_blank" rel="noopener">{m.group(1)}<span class="vh">{vh}</span></a>', x)
     sp = lambda x: f'<span lang="{lang}">{x}</span>'
     out = ""
     for i, (h, ps) in enumerate(c["s"], 1):
-        body = "".join(f"<li>{sp(tx(p[2:]))}</li>" if p.startswith("- ") else f"<p>{sp(tx(p))}</p>" for p in ps)
+        body = "".join(f"<li>{sp(tx(p[2:]))}</li>" if p.startswith("- ") else f"<h3>{sp(tx(p[4:]))}</h3>" if p.startswith("### ") else f"<p>{sp(tx(p))}</p>" for p in ps)
         out += f'<h2>{sp(f"{i}. " + tx(h))}</h2>' + re.sub(r"(?:<li>.*?</li>)+", lambda m: f"<ul>{m.group(0)}</ul>", body)
     def body(up, src):
         return (f'<main id="top">\n<div class="page-hero"><div class="wrap"><h1>{sp(c["h1"])}</h1></div></div>\n<section class="blk pv"><div class="wrap"><div class="pv-in">'

@@ -1,0 +1,20 @@
+<!-- GA4（WPCode 4260 に入れる予定の形。まだ本番には入れていない。入れる前に yuga の確認が要る）
+     EU・EEA・英国・スイスからの訪問では GA4 を読み込まない（2026-12-21 yuga「まず止める」）。
+     端末の時間帯で見分け、分からない時と UTC の時も読み込まない。前に保存した GA4 の Cookie も消す。
+     判定を変えたら node tools/ga4_test.js で確かめ、プライバシーポリシーの文とも合わせる。 -->
+<script>(function(){
+var ID='G-L74K3W5D19',z='';
+try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+var off=!z||/^(Europe|Arctic|Etc)\//.test(z)
+ ||/^(UTC|UCT|GMT|GMT0|GMT[+-]0|Greenwich|Universal|Zulu|WET|CET|MET|EET|GB|GB-Eire|Eire|Iceland|Poland|Portugal|Turkey|W-SU)$/.test(z)
+ ||/^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe|Faeroe|Jan_Mayen)$/.test(z)
+ ||/^(Africa\/Ceuta|Asia\/(Nicosia|Famagusta)|Indian\/(Reunion|Mayotte)|America\/(Guadeloupe|Martinique|Cayenne|Marigot))$/.test(z);
+if(off){
+ document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(!/^_ga(_|$)/.test(n))return;
+  ['',';domain='+location.hostname,';domain=.'+location.hostname.replace(/^www\./,'')].forEach(function(d){document.cookie=n+'=;path=/;max-age=0'+d})});
+ return}
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());
+gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);
+})();</script>
