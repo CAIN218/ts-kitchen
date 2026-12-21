@@ -20,8 +20,7 @@ html[data-warm="c"] .pd-hot{padding:16px 0 64px}
 html[data-warm="c"] .pd .pd-h2:not(#_){font-family:var(--f-head);font-weight:500;font-size:clamp(23px,2.6vw,34px)!important;line-height:1.5;letter-spacing:.02em;color:var(--ink)!important;margin:0 0 20px!important}
 html[data-warm="c"] .pd .pd-tx:not(#_){font-size:16px;line-height:1.95;max-width:36em;margin:0 0 14px!important;color:var(--ink)!important}
 html[data-warm="c"] .pd .pd-spec:not(#_){margin:24px 0 0!important;display:grid;gap:6px}
-html[data-warm="c"] .pd .pd-spec li:not(#_){position:relative;padding:0 0 0 18px;font-size:15px;line-height:1.8;font-weight:500;color:var(--ink)}
-html[data-warm="c"] .pd .pd-spec li:not(#_)::before{content:"";position:absolute;left:0;top:calc(.9em - 3px);width:6px;height:6px;background:#c8963c}
+html[data-warm="c"] .pd .pd-spec li:not(#_){padding:0;font-size:15px;line-height:1.8;font-weight:500;color:var(--ink)}
 html[data-warm="c"] .pd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px;margin-top:40px!important}
 html[data-warm="c"] .pd-slot{aspect-ratio:4/5;background-color:var(--kinari);background-size:cover;background-position:center;background-repeat:no-repeat}
 html[data-warm="c"] .pd-hot .pd-slot{aspect-ratio:1/1;margin-bottom:32px}
@@ -93,51 +92,46 @@ html[data-warm="c"] .pd :is(.pd-b2b,.pd-ws-btn):not(#_):not(#_):not(#_):not(#_):
   html[data-warm="c"] .pd .pd-ws-ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) img:last-child{height:clamp(90px,10.6vw,156px)}
 }
 
-/* ───────── スマホの組み直し（2026-12-21 yuga「見づらい・企業が問い合わせしづらい」。Codex と相談）
-   冒頭：題名 → 卸売のボタン（直接フォームへ）→ 4商品を画面の端まで2×2で。そのあとミックス粉の文章、ホットソース、卸売の章。
-   画面の下には「卸売のお問い合わせ」を出しておく（.fab。卸売のボタンが見えている間は消える）。PC は変えない ───────── */
+/* ───────── スマホの組み直し（2026-12-21 yuga。Codex と相談）
+   題名 → 卸売のボタン（直接フォームへ）→ ミックス粉（写真 → 説明 → 特徴）→ ホットソース → 卸売の章。
+   2×2 の並びと、特徴の前の金の四角はやめた（yuga）。文字の強さは「見出し」と「本文」の2つだけにする。
+   画面の下には「卸売のお問い合わせ」を出しておく（.fab。卸売のボタンが見えている間は消える）。PC の組み方は変えない ───────── */
 html[data-warm="c"] .pd-sp:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"] .pd-fab:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important}
 @media(max-width:767px){
   html[data-warm="c"] .pd .pd-ws-btn.pd-sp:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex!important}
-  html[data-warm="c"] .pd .pd-line.pd-sp:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:grid!important}
   html[data-warm="c"] .pd-fab:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex!important}
   html[data-warm="c"] .pd .pd-b2b:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:none}
   html[data-warm="c"] .pd .pd-fv-tx:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:32px;padding-bottom:0}
   html[data-warm="c"] .pd .pd-h1:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:clamp(28px,8.2vw,34px)!important;margin-bottom:8px!important}
   html[data-warm="c"] .pd .pd-lead:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:15px;line-height:1.8}
-  html[data-warm="c"] .pd .pd-jump:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:18px 0 28px!important}
-  /* 4商品 */
-  html[data-warm="c"] .pd .pd-line:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;padding:0}
-  html[data-warm="c"] .pd .pd-line a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;color:var(--ink);text-decoration:none}
-  html[data-warm="c"] .pd .pd-ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;background:var(--kinari);overflow:hidden}
-  html[data-warm="c"] .pd .pd-ph img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:100%;height:100%;max-width:none;object-fit:contain}
-  html[data-warm="c"] .pd .pd-ph.is-tempura img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){height:84%}
-  html[data-warm="c"] .pd .pd-ph.is-hotsauce img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){height:68%}
-  html[data-warm="c"] .pd .pd-cap:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;padding:10px 12px 20px;font-family:var(--f-head);font-size:17px;font-weight:500;line-height:1.5;text-align:center;color:var(--ink)}
-  html[data-warm="c"] .pd .pd-line a:focus-visible:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){outline:3px solid var(--ink)!important;outline-offset:-3px}
-  /* ミックス粉：写真は上で見せたので文章と特徴だけ */
-  html[data-warm="c"] .pd .pd-mix:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:36px 0 56px}
-  html[data-warm="c"] .pd .pd-mix .pd-grid:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:none}
-  html[data-warm="c"] .pd .pd-h2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:clamp(18.5px,6vw,25px)!important;margin-bottom:16px!important}
-  /* 企業の方が先に見たい特徴を、説明文より上に */
-  html[data-warm="c"] .pd .pd-mix-in:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"] .pd .pd-hot-tx:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex;flex-direction:column}
-  html[data-warm="c"] .pd .pd-mix-in>.pd-spec:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:1}
+  html[data-warm="c"] .pd .pd-jump:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:18px 0 0!important}
+  /* 文字：見出しと本文だけ */
+  html[data-warm="c"] .pd .pd-h2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:clamp(18.5px,6vw,25px)!important;margin-bottom:0!important}
+  html[data-warm="c"] .pd .pd-tx:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:15px;line-height:1.9;margin:0 0 12px!important}
+  html[data-warm="c"] .pd .pd-spec:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;margin:28px 0 0!important}
+  html[data-warm="c"] .pd .pd-spec li:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:15px;font-weight:600;line-height:1.95}
+  html[data-warm="c"] .pd .pd-end:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:28px!important;font-size:17px!important}
+  /* ミックス粉 */
+  html[data-warm="c"] .pd .pd-mix:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:64px 0 72px}
+  html[data-warm="c"] .pd .pd-mix>.pd-wrap:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex;flex-direction:column}
+  html[data-warm="c"] .pd .pd-mix-in:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:contents}
+  html[data-warm="c"] .pd .pd-mix .pd-grid:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:1}
   html[data-warm="c"] .pd .pd-mix-in>div:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:2}
-  html[data-warm="c"] .pd .pd-hot-tx>:is(.pd-tx,.pd-end):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:2}
-  html[data-warm="c"] .pd .pd-hot-tx>.pd-spec:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:1}
-  html[data-warm="c"] .pd .pd-tx:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:16px;line-height:1.9;margin-bottom:12px!important}
-  html[data-warm="c"] .pd .pd-spec:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:4px 0 24px!important}
-  html[data-warm="c"] .pd .pd-spec li:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:15px;font-weight:600;line-height:1.6;padding-left:16px}
-  html[data-warm="c"] .pd .pd-spec li:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)::before{top:calc(.8em - 3px)}
-  html[data-warm="c"] .pd .pd-spec li.pd-w:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-column:1/-1}
-  html[data-warm="c"] .pd .pd-end:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:28px!important;font-size:18px!important}
+  html[data-warm="c"] .pd .pd-mix-in>.pd-spec:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:3}
+  html[data-warm="c"] .pd .pd-mix .pd-end:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:4}
+  html[data-warm="c"] .pd .pd-mix .pd-slot:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){aspect-ratio:auto;padding:0;background:none;overflow:visible}
+  html[data-warm="c"] .pd .pd-mix .pd-grid:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:grid;grid-template-columns:minmax(0,1fr);gap:32px;margin:32px 0 48px!important}
+  html[data-warm="c"] .pd .pd-item:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:grid;grid-template-columns:clamp(136px,43vw,184px) minmax(0,1fr);gap:0 24px;align-items:center}
+  html[data-warm="c"] .pd .pd-mix .pd-slot img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:auto!important;max-width:100%;height:clamp(170px,53.75vw,230px)!important}
+  html[data-warm="c"] .pd .pd-name:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:clamp(18px,5.6vw,23px)!important;margin:0!important;overflow-wrap:anywhere}
   /* ホットソース：写真は画面の端まで */
-  html[data-warm="c"] .pd .pd-hot:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:0 0 56px}
+  html[data-warm="c"] .pd .pd-hot:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:0 0 64px}
   html[data-warm="c"] .pd .pd-hot .pd-slot:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0 calc(var(--gutter)*-1) 28px;aspect-ratio:auto;height:300px;padding:0}
   html[data-warm="c"] .pd .pd-hot .pd-slot img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:auto!important;height:248px!important}
-  html[data-warm="c"] .pd .pd-hot .pd-h2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:30px!important;margin-bottom:4px!important}
-  html[data-warm="c"] .pd .pd-award:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0 0 20px!important}
-  html[data-warm="c"] .pd .pd-award li:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:15px;font-weight:600;line-height:1.7;margin-bottom:6px}
+  html[data-warm="c"] .pd .pd-hot .pd-h2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:28px!important}
+  html[data-warm="c"] .pd .pd-sub:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:16px!important;line-height:1.75;margin:4px 0 24px!important}
+  html[data-warm="c"] .pd .pd-award:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0 0 24px!important}
+  html[data-warm="c"] .pd .pd-award li:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:15px;font-weight:400;line-height:1.75;margin-bottom:8px}
   /* 卸売 */
   html[data-warm="c"] .pd .pd-ws:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:0!important;padding:52px 0 56px!important}
   html[data-warm="c"] .pd .pd-ws>.pd-wrap:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex;flex-direction:column}

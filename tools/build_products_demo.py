@@ -10,7 +10,7 @@ import html as _html
 import phrase, news
 R = pathlib.Path(__file__).resolve().parent.parent
 C = R / "warm-c"
-V = "20261222b"
+V = "20261222c"
 
 # 商品の文章（日本語はお店から届いたもの。書き換えない）
 CONTENT = json.loads((R / "tools" / "products_content.json").read_text(encoding="utf-8"))
@@ -30,19 +30,14 @@ def main_html(lang, up):
     t = (lambda a, b: a if lang == "ja" else b)
     esc = lambda s: _html.escape(s, quote=True)
     ps = lambda c: "".join(f'<p class="pd-tx">{esc(p)}</p>' for p in c["p"])
-    # スマホの特徴は2列。半分に入らない長さのものは pd-w で1行使う
-    wide = lambda x: ' class="pd-w"' if len(x) > t(10, 16) else ""
-    ul = lambda cls, xs: f'<ul class="{cls}">' + "".join(f"<li{wide(x)}>{esc(x)}</li>" for x in xs) + "</ul>"
+    ul = lambda cls, xs: f'<ul class="{cls}">' + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>"
     def slot(k, n):
         f, w, h = PHOTO[k]
         size = f' width="{w}" height="{h}"' if w else ""
         return f'<div class="pd-slot" data-slot="{k}"><img src="{up}{f}" alt="{n}{t("のパッケージ", " package")}"{size} loading="lazy" decoding="async"></div>'
     mix, hot = CONTENT["mix"][lang], CONTENT["hotsauce"][lang]
     lis = "".join(f'<li class="pd-item">{slot(k, n)}<h3 class="pd-name">{n}</h3></li>' for k, n in mix_names(lang))
-    # スマホだけ：冒頭の4商品（画面の端まで。押すとその商品へ）と、画面の下に出しておく卸売のボタン（出し入れは warm-c.js の .fab）
-    form = "../media/?type=wholesale#contact"
-    line = "".join(f'<li><a href="#{"hotsauce" if k == "hotsauce" else "mix"}"><span class="pd-ph is-{k}"><img src="{up}{PHOTO[k][0]}" alt="" width="{PHOTO[k][1]}" height="{PHOTO[k][2]}" decoding="async"></span><span class="pd-cap">{n}</span></a></li>'
-                   for k, n in [*mix_names(lang), ("hotsauce", esc(hot["h"]))])
+    form = "../media/?type=wholesale#contact"   # 卸売のボタン（スマホは冒頭・画面の下・卸売の章の3か所。画面の下の出し入れは warm-c.js の .fab）
     return f'''<main id="top" class="pd">
 <section class="pd-fv" aria-labelledby="pd-h1">
   <div class="pd-wrap pd-fv-tx">
@@ -50,7 +45,6 @@ def main_html(lang, up):
     <p class="pd-lead">{t("T&#39;sオリジナルの商品です。販売は店頭のみです。", "Original T&#39;s products. Sold at our restaurants only.")}</p>
     <p class="pd-jump"><a class="pd-b2b" href="#wholesale">{t("卸売をご希望の事業者様へ", "For wholesale inquiries")}</a><a class="pd-ws-btn pd-sp" href="{form}">{t("卸売のお問い合わせ", "Wholesale inquiries")}</a></p>
   </div>
-  <ul class="pd-line pd-sp">{line}</ul>
 </section>
 <section class="pd-mix" id="mix" aria-labelledby="pd-mix-h"><div class="pd-wrap">
   <div class="pd-mix-in">
