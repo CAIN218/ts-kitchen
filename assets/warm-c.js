@@ -52,7 +52,7 @@
   }
 
   /* 開いたまま PC の幅になったら閉じる（タブレットの回転など。閉じないと裏が操作できないまま残る） */
-  if(dr&&mb&&window.matchMedia){var wide=matchMedia('(min-width:1101px)'),shut=function(e){if(e.matches&&dr.classList.contains('open')){dr.classList.remove('open');mb.setAttribute('aria-expanded','false')}};wide.addEventListener?wide.addEventListener('change',shut):wide.addListener(shut)}
+  if(dr&&mb&&window.matchMedia){var wide=matchMedia('(max-width:1100px)'),shut=function(e){if(!e.matches&&dr.classList.contains('open')){dr.classList.remove('open');mb.setAttribute('aria-expanded','false')}};wide.addEventListener?wide.addEventListener('change',shut):wide.addListener(shut)}
 
   /* ドロワーにも SNS（リンク先・ラベルは同じ） */
   var f=d.querySelector('.drawer-foot');
