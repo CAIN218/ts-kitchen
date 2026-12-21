@@ -122,7 +122,8 @@ def make_privacy(lang):
         out += f'<h2>{sp(f"{i}. " + tx(h))}</h2>' + re.sub(r"(?:<li>.*?</li>)+", lambda m: f"<ul>{m.group(0)}</ul>", body)
     def body(up, src):
         return (f'<main id="top">\n<div class="page-hero"><div class="wrap"><h1>{sp(c["h1"])}</h1></div></div>\n<section class="blk pv"><div class="wrap"><div class="pv-in">'
-                f'<p class="pv-draft" data-draft>{sp(c["draft"])}</p><p>{sp(tx(c["intro"]))}</p>{out}<p class="pv-date">{sp(c["date"])}</p></div></div></section>\n</main>')
+                + (f'<p class="pv-draft" data-draft>{sp(c["draft"])}</p>' if c["draft"] else "")
+                + f'<p>{sp(tx(c["intro"]))}</p>{out}<p class="pv-date">{sp(c["date"])}</p></div></div></section>\n</main>')
     name = c["h1"]
     html = shell(lang, "privacy", body, f"{name}｜Gluten Free T's Kitchen" if lang == "ja" else f"{name} | Gluten Free T's Kitchen",
                  "Gluten Free T's Kitchen のプライバシーポリシー。" if lang == "ja" else "Privacy policy of Gluten Free T's Kitchen.", "products.css")
