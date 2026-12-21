@@ -260,3 +260,4 @@ researcher・brand-strategist・art-director・ux-designer・ui-designer・conte
   - うま味調味料は**上野広小路店だけ不使用**。原宿・六本木は使っている。サイトに上野だけの案内を載せるかは未決。
   - ピスタチオは不使用（29品目への変更 OK がその意味。yuga 確認）。上の「公開前に必ず確認」は済み。
   - 本番の管理画面に Flamingo（問い合わせの控え）のメニューがある＝すでに入っている。上の「未実施」「公開後に導入」は古い。中の設定は未確認。
+- 2026-12-21（yuga）：プライバシーポリシーのページをデモに追加（`warm-c/privacy/`・`warm-c/en/privacy/`、本文は `tools/privacy_content.json`）。お問い合わせのチェックは「プライバシーポリシーに同意する」にして、そこから新しいタブで開く。フッターにもリンク。yuga が高ちゃん（たかちゃん）に送って確認する。残りは `docs/privacy-policy-draft.md`。

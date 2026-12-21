@@ -31,7 +31,7 @@ def sub1(pat, rep, s, **kw):
     assert c == 1, pat
     return n
 
-WARM_V = '20261221v'
+WARM_V = '20261221w'
 WARM_NAME = {'a': ('白い食卓', 'Light'), 'b': ('黒板と赤い扉', 'Chalkboard'), 'c': ('紺の誌面', 'Navy')}
 def warm(x, look, name, lang, up, rel):
     """Warm Editorial のデモ用。文言は変えず、上乗せCSS・data属性・デモの切り替え（フッター最下部）だけを足す。
@@ -553,17 +553,13 @@ for name in PAGES:
                                        (('題名', 'Subject'), 'enterkeyhint="next"')):
                         x, n = re.subn(r'(<span lang="(?:ja|en)">(?:' + '|'.join(lab) + r')</span>(?: <em>\*</em>)?<input type="(?:text|email)")', r'\1 ' + attrs, x, count=1)
                         assert n == 1, ('media: input', lab)
-                    # GDPR：中身を開いて読めるように（本文は本番に無いので仮置き。要確認）
+                    # 同意のチェック：「GDPR」では伝わりにくいので「プライバシーポリシーに同意する」に。入力が消えないよう新しいタブで開く（2026-12-21 yuga）
                     if lang == 'ja':
-                        g_old, g_new = '<span lang="ja">GDPRに同意する</span>', '<span lang="ja"><button type="button" class="gdpr-open" aria-expanded="false" aria-controls="gdpr-txt">GDPR</button>に同意する</span>'
-                        g_txt = '（仮）ここに個人情報の取り扱い（プライバシーポリシー・GDPR）の本文が入ります。本文はお店に確認してから載せます。'
+                        g_old, g_new = '<span lang="ja">GDPRに同意する</span>', '<span lang="ja"><a class="pv-link" href="../privacy/" target="_blank" rel="noopener">プライバシーポリシー<span class="vh">（新しいタブで開きます）</span></a>に同意する</span>'
                     else:
-                        g_old, g_new = '<span lang="en">I agree to the GDPR terms</span>', '<span lang="en">I agree to the <button type="button" class="gdpr-open" aria-expanded="false" aria-controls="gdpr-txt">GDPR terms</button></span>'
-                        g_txt = '(Placeholder) The privacy policy / GDPR text will go here once confirmed with the restaurant.'
+                        g_old, g_new = '<span lang="en">I agree to the GDPR terms</span>', '<span lang="en">I agree to the <a class="pv-link" href="../privacy/" target="_blank" rel="noopener">Privacy Policy<span class="vh"> (opens in a new tab)</span></a></span>'
                     assert g_old in x, 'media: gdpr'
                     x = x.replace(g_old, g_new, 1)
-                    x, n = re.subn(r'(<p class="chk">.*?</p>)', lambda m: m.group(1) + f'\n    <div class="gdpr-txt" id="gdpr-txt" hidden><p><span lang="{lang}">{g_txt}</span></p></div>', x, count=1, flags=re.S)
-                    assert n == 1
                 if look == 'c' and name == 'index':
                     # 9回目：FV の文字（H1〜注記）を .fv8-panel で包む。試し案 ?fv=8 で「下からふわっと出る板」にするため。写真1枚の案（fv=7）では display:contents で今まで通り
                     x = re.sub(r'(<div class="hero-in">.*?</p>\n)(\s*<p lang="(?:ja|en)" class="hero-sub">.*?<div class="sub">.*?</div>)', lambda m: m.group(1) + '<div class="fv8-panel">' + m.group(2) + '</div>', x, count=1, flags=re.S)

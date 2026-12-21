@@ -10,7 +10,7 @@ import html as _html
 import phrase, news
 R = pathlib.Path(__file__).resolve().parent.parent
 C = R / "warm-c"
-V = "20261221v"
+V = "20261221w"
 
 # 商品の文章（日本語はお店から届いたもの。書き換えない）
 CONTENT = json.loads((R / "tools" / "products_content.json").read_text(encoding="utf-8"))
@@ -106,6 +106,26 @@ def make_page(lang):
         "Gluten Free T's Kitchen のオリジナル商品（天ぷら粉、ホットソースほか）のご紹介。販売は店頭のみ。卸売・お取り扱いのご相談も受け付けています。",
         "Original products from Gluten Free T's Kitchen: tempura batter mix, hot sauce and more. Sold in store only. Wholesale inquiries welcome."), "products.css")
 
+def make_privacy(lang):
+    """プライバシーポリシー（tools/privacy_content.json）。お問い合わせの同意のチェックと、フッターから開く。"""
+    c = json.loads((R / "tools" / "privacy_content.json").read_text(encoding="utf-8"))[lang]
+    def tx(x):
+        x = _html.escape(x, quote=False).replace("\n", "<br>")
+        return x.replace("61@glutenfree.co.jp", '<a href="mailto:61@glutenfree.co.jp">61@glutenfree.co.jp</a>')
+    sp = lambda x: f'<span lang="{lang}">{x}</span>'
+    out = ""
+    for i, (h, ps) in enumerate(c["s"], 1):
+        body = "".join(f"<li>{sp(tx(p[2:]))}</li>" if p.startswith("- ") else f"<p>{sp(tx(p))}</p>" for p in ps)
+        out += f'<h2>{sp(f"{i}. " + tx(h))}</h2>' + re.sub(r"(?:<li>.*?</li>)+", lambda m: f"<ul>{m.group(0)}</ul>", body)
+    def body(up, src):
+        return (f'<main id="top">\n<div class="page-hero"><div class="wrap"><h1>{sp(c["h1"])}</h1></div></div>\n<section class="blk pv"><div class="wrap"><div class="pv-in">'
+                f'<p class="pv-draft" data-draft>{sp(c["draft"])}</p><p>{sp(tx(c["intro"]))}</p>{out}<p class="pv-date">{sp(c["date"])}</p></div></div></section>\n</main>')
+    name = c["h1"]
+    html = shell(lang, "privacy", body, f"{name}｜Gluten Free T's Kitchen" if lang == "ja" else f"{name} | Gluten Free T's Kitchen",
+                 "Gluten Free T's Kitchen のプライバシーポリシー。" if lang == "ja" else "Privacy policy of Gluten Free T's Kitchen.", "products.css")
+    html, k = re.subn(r'<section class="awards-band".*?</section>\n?', "", html, count=1, flags=re.S)
+    return html
+
 def make_news(lang):
     t = (lambda a, b: a if lang == "ja" else b)
     def body(up, src):
@@ -127,7 +147,8 @@ def make_news_detail(lang, n):
 
 # 今いる場所（ホーム / …）。フォルダ名 → 名前（ナビと同じ言葉）
 CRUMB = {"menu": ("メニュー", "Menu"), "products": ("商品", "Products"), "about": ("会社概要", "About us"),
-         "consulting": ("コンサルティング", "Consulting"), "media": ("お問い合わせ", "Contact"), "news": ("お知らせ一覧", "What's New")}
+         "consulting": ("コンサルティング", "Consulting"), "media": ("お問い合わせ", "Contact"), "news": ("お知らせ一覧", "What's New"),
+         "privacy": ("プライバシーポリシー", "Privacy Policy")}
 
 def crumb(path, lang, base):
     i = int(lang == "en"); parts = path.parent.relative_to(base).parts
@@ -181,6 +202,8 @@ def header(path, lang, base):
     s, k = re.subn(r'(<nav class="ft-nav".*?)(<a[^>]*><span lang="%s">%s</span></a>)' % (lang, NAV[lang][1]),
                    lambda m: f'{m.group(1)}<a class="ft-ws" href="{pre}products/#wholesale"><span lang="{lang}">{NAV[lang][2]}</span></a>{m.group(2)}', s, count=1, flags=re.S)
     assert k == 1, path
+    s, k = re.subn(r'(<nav class="ft-nav".*?)(</nav>)', lambda m: f'{m.group(1)}<a class="ft-pv" href="{pre}privacy/"><span lang="{lang}">{CRUMB["privacy"][i]}</span></a>{m.group(2)}', s, count=1, flags=re.S)
+    assert k == 1, path
     path.write_text(s, encoding="utf-8")
 
 def founder_first(path):
@@ -191,7 +214,7 @@ def founder_first(path):
     fig = re.search(r'\s*<figure class="owner">.*?</figure>', rest, flags=re.S).group(0)
     path.write_text(head.rstrip() + fig + "\n</div></div>" + rest.replace(fig, "", 1), encoding="utf-8")
 
-FT_WS = re.compile(r'<a class="ft-ws".*?</a>', re.S)
+FT_WS = re.compile(r'<a class="ft-(?:ws|pv)".*?</a>', re.S)
 
 def add_nav(path, lang, prefix):
     s = FT_WS.sub("", path.read_text(encoding="utf-8")); nav, about, _ = NAV[lang]
@@ -226,6 +249,8 @@ def main():
     for lang in ("ja", "en"):
         out = C / ("products" if lang == "ja" else "en/products"); out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(make_page(lang), encoding="utf-8")
+        out = C / ("privacy" if lang == "ja" else "en/privacy"); out.mkdir(parents=True, exist_ok=True)
+        (out / "index.html").write_text(make_privacy(lang), encoding="utf-8")
         out = C / ("news" if lang == "ja" else "en/news"); out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(make_news(lang), encoding="utf-8")
         for old in out.iterdir():  # 消したお知らせのページを残さない（中身が index.html だけの、ここで作ったフォルダに限る）

@@ -1,0 +1,146 @@
+{
+ "ja": {
+  "h1": "プライバシーポリシー",
+  "draft": "お店の確認用の下書きです。",
+  "intro": "株式会社飯野（以下「当社」）は、Gluten Free T's Kitchen のウェブサイト（https://glutenfree.co.jp/ 、以下「当サイト」）でお預かりする個人情報を、次のとおり取り扱います。",
+  "s": [
+   [
+    "お預かりする情報",
+    [
+     "- お問い合わせフォームに入力された情報（お問い合わせの種類、企業名、お名前、メールアドレス、題名、メッセージの内容）",
+     "- 当サイトの利用状況（見たページ、日時、端末やブラウザの種類、おおよその地域など。Cookie を使って集めます）",
+     "アレルギーや健康に関することは、ご相談に必要な範囲でのみご記入ください。"
+    ]
+   ],
+   [
+    "利用する目的",
+    [
+     "- お問い合わせ、ご相談、お見積もりへの回答と、そのためのご連絡",
+     "- ケータリング・お弁当、卸売、取材、コンサルティングのご依頼への対応",
+     "- 当サイトの利用状況の確認と改善",
+     "- 不正な利用や迷惑な送信の防止"
+    ]
+   ],
+   [
+    "第三者への提供",
+    [
+     "法令で認められている場合を除き、ご本人の同意なく、個人情報を第三者に提供しません。"
+    ]
+   ],
+   [
+    "外部のサービス",
+    [
+     "当サイトでは、次の外部サービスを使っています。情報の一部は、これらの会社のサーバー（日本国外を含む）で扱われることがあります。",
+     "- Google アナリティクス（Google）：利用状況の確認のため。止めたい場合は、Google が配布している「Google アナリティクス オプトアウト アドオン」をご利用ください。",
+     "- Google Fonts（Google）：文字の表示のため",
+     "- TableCheck：ご予約の受付のため。予約ページで入力された情報は、TableCheck のプライバシーポリシーも確認してください。",
+     "- ロリポップ！（GMOペパボ）：当サイトとメールのサーバー",
+     "- Instagram・YouTube・地図へのリンク：開いた先では、各サービスの規約が適用されます。"
+    ]
+   ],
+   [
+    "保管と安全管理",
+    [
+     "お預かりした情報は、担当者だけが扱い、漏えいや紛失を防ぐために必要な対策を行います。お問い合わせの内容は、必要がなくなった時点で削除します。"
+    ]
+   ],
+   [
+    "開示・訂正・削除などのご請求",
+    [
+     "ご自身の情報の開示、訂正、利用の停止、削除などをご希望の場合は、下の窓口までご連絡ください。ご本人であることを確認したうえで、法令に従って対応します。"
+    ]
+   ],
+   [
+    "EU・英国などにお住まいの方へ",
+    [
+     "お問い合わせへの回答は、ご本人の同意、またはご依頼への対応に必要であることを根拠に行います。同意はいつでも取り消せます。情報の開示、訂正、削除、利用の制限、データの受け取り、異議の申し立てを求めること、お住まいの国の監督機関に申し立てることができます。"
+    ]
+   ],
+   [
+    "内容の変更",
+    [
+     "内容を変えるときは、このページでお知らせします。"
+    ]
+   ],
+   [
+    "お問い合わせ窓口",
+    [
+     "株式会社飯野（Gluten Free T's Kitchen）\n代表取締役　飯野孝子\n〒135-0034 東京都江東区永代2-35-8\n61@glutenfree.co.jp"
+    ]
+   ]
+  ],
+  "date": "制定日：公開する日を入れます"
+ },
+ "en": {
+  "h1": "Privacy Policy",
+  "draft": "Draft for the restaurant to review.",
+  "intro": "Iino Corporation (“we”) handles personal information collected through the Gluten Free T's Kitchen website (https://glutenfree.co.jp/, “this site”) as follows.",
+  "s": [
+   [
+    "Information we collect",
+    [
+     "- Information you enter in the contact form (type of inquiry, company name, name, email address, subject and message)",
+     "- How this site is used (pages viewed, date and time, type of device and browser, approximate location and so on, collected using cookies)",
+     "Please include details about allergies or health only as far as needed for your inquiry."
+    ]
+   ],
+   [
+    "How we use it",
+    [
+     "- To answer inquiries, consultations and requests for quotes, and to contact you about them",
+     "- To handle requests for catering and bento, wholesale, media coverage and consulting",
+     "- To understand and improve how this site is used",
+     "- To prevent misuse and spam"
+    ]
+   ],
+   [
+    "Sharing with third parties",
+    [
+     "We do not provide personal information to third parties without your consent, except where permitted by law."
+    ]
+   ],
+   [
+    "External services",
+    [
+     "This site uses the following external services. Some information may be handled on their servers, including servers outside Japan.",
+     "- Google Analytics (Google): to understand how the site is used. To opt out, use the Google Analytics Opt-out Browser Add-on provided by Google.",
+     "- Google Fonts (Google): to display text",
+     "- TableCheck: to take reservations. For information entered on the reservation page, please also see TableCheck’s privacy policy.",
+     "- Lolipop! (GMO Pepabo): server for this site and our email",
+     "- Links to Instagram, YouTube and maps: the terms of each service apply once you open them."
+    ]
+   ],
+   [
+    "Storage and security",
+    [
+     "Only the staff in charge handle the information, and we take the measures needed to prevent leaks and loss. We delete inquiries once they are no longer needed."
+    ]
+   ],
+   [
+    "Requests to access, correct or delete",
+    [
+     "To request access to, correction of, suspension of use of or deletion of your information, please contact us at the address below. We will confirm your identity and respond in accordance with the law."
+    ]
+   ],
+   [
+    "If you live in the EU, the UK or similar regions",
+    [
+     "We reply to inquiries on the basis of your consent, or because it is necessary to handle your request. You can withdraw your consent at any time. You may request access, correction, deletion, restriction of use or a copy of your data, object to its use, and lodge a complaint with the supervisory authority in your country."
+    ]
+   ],
+   [
+    "Changes to this policy",
+    [
+     "We will announce any changes on this page."
+    ]
+   ],
+   [
+    "Contact",
+    [
+     "Iino Corporation (Gluten Free T's Kitchen)\nTakako Iino, CEO\n2-35-8 Eitai, Koto-ku, Tokyo 135-0034, Japan\n61@glutenfree.co.jp"
+    ]
+   ]
+  ],
+  "date": "Effective date: to be added on publication"
+ }
+}
