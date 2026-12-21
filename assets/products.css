@@ -72,3 +72,23 @@ html[data-warm="c"] .pd-entry a.pd-go:not(#_){display:inline;color:var(--ink)!im
   html[data-warm="c"] .pd-ws{padding:56px 0 112px}
   html[data-warm="c"] .pd-entry{padding:88px 0}
 }
+
+/* ───────── 卸売（2026-12-21 yuga「もっとわかりやすく」。Codex と相談）：上は枠線のボタン、下は濃いクリームの全幅の帯。見出しとボタンが主役、写真は4点を小さくひとまとまりに ───────── */
+html[data-warm="c"] .pd .pd-b2b:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;padding:8px 26px;border:1px solid var(--ink);border-radius:999px!important;color:var(--ink)!important;font-size:15px;font-weight:600;line-height:1.4;text-decoration:none}
+html[data-warm="c"] .pd .pd-ws:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--kinari);padding:64px 0 72px!important;margin-top:56px!important;scroll-margin-top:-20px}
+html[data-warm="c"] .pd .pd-ws-h:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:clamp(25px,3vw,40px)!important;line-height:1.45;margin:0 0 14px!important}
+html[data-warm="c"] .pd .pd-ws-p:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:16px;margin:0 0 24px!important}
+html[data-warm="c"] .pd .pd-ws-btn:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:56px;padding:8px 36px;border-radius:999px!important;background:var(--acc);color:var(--acc-ink)!important;font-size:17px;font-weight:700;line-height:1.4;text-decoration:none}
+html[data-warm="c"] .pd .pd-ws-ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex;align-items:flex-end;justify-content:center;gap:10px;margin-top:40px}
+html[data-warm="c"] .pd .pd-ws-ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) img{display:block;width:auto;height:104px;min-width:0;object-fit:contain}
+html[data-warm="c"] .pd .pd-ws-ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) img:last-child{height:86px}
+html[data-warm="c"] .pd :is(.pd-b2b,.pd-ws-btn):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):focus-visible{outline:2px solid var(--ink)!important;outline-offset:3px}
+@media(hover:hover){html[data-warm="c"] .pd .pd-b2b:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):hover{background:var(--ink);color:#fffaf2!important}html[data-warm="c"] .pd .pd-ws-btn:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):hover{background:var(--acc-hover)}}
+@media(min-width:768px){
+  html[data-warm="c"] .pd .pd-ws:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:88px 0!important;margin-top:88px!important}
+  html[data-warm="c"] .pd .pd-ws .pd-wrap:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:center}
+  html[data-warm="c"] .pd .pd-ws-btn:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex}
+  html[data-warm="c"] .pd .pd-ws-ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:0;gap:14px}
+  html[data-warm="c"] .pd .pd-ws-ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) img{height:clamp(110px,13vw,190px)}
+  html[data-warm="c"] .pd .pd-ws-ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) img:last-child{height:clamp(90px,10.6vw,156px)}
+}
