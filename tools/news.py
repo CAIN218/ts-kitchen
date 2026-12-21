@@ -39,7 +39,7 @@ def _compare(c, lang):
     """前と後の比較表。セルは行の配列で、| の後ろは次の行に小さく出す。"""
     cell = lambda ls: "".join("<span>" + escape(a) + (f"<small>{escape(b)}</small>" if b else "") + "</span>" for a, _, b in (l.partition("|") for l in ls))
     head = "<td></td>" + "".join(f'<th scope="col">{escape(h)}</th>' for h in c["head"][1:])
-    rows = "".join(f'<tr><th scope="row">{escape(d)}</th><td>{cell(x)}</td><td>{cell(y)}</td></tr>' for d, x, y in c["rows"])
+    rows = "".join(f'<tr><th scope="row">{cell([d])}</th><td>{cell(x)}</td><td>{cell(y)}</td></tr>' for d, x, y in c["rows"])
     return f'<table class="nw-cmp" lang="{lang}"><caption>{escape(c["title"])}</caption><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>'
 
 def _body(n, lang, reserve):
