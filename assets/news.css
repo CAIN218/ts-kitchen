@@ -17,7 +17,7 @@ html[data-warm="c"] .news .wrap:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){
 html[data-warm="c"] .news h2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0 0 20px!important}
 html[data-warm="c"] .nw-top:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){list-style:none;margin:0!important;padding:0!important;border-bottom:1px solid var(--rule)}
 html[data-warm="c"] .nw-top li:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0!important;padding:0!important;border-top:1px solid var(--rule)}
-html[data-warm="c"] .nw-top a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:grid;gap:6px;padding:16px 0;color:var(--ink);text-decoration:none}
+html[data-warm="c"] .nw-top .nw-line:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:grid;gap:6px;padding:16px 0;color:var(--ink);text-decoration:none}
 html[data-warm="c"] .nw-more:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:8px 0 0!important;max-width:none!important;text-align:right!important}
 html[data-warm="c"] .nw-more a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:600;color:var(--ink)!important;text-decoration:none!important;border:0!important}
 html[data-warm="c"] .nw-more a>span:first-child{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
@@ -37,6 +37,9 @@ html[data-warm="c"] .nw-item:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){mar
 html[data-warm="c"] .nw-h:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0!important;font-size:inherit!important;line-height:inherit;letter-spacing:0}
 html[data-warm="c"] .nw-row:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){appearance:none;position:relative;display:grid;gap:6px;width:100%;box-sizing:border-box;margin:0;padding:18px 36px 18px 0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none;font:inherit;color:var(--ink)!important;text-align:left}
 html[data-warm="c"] button.nw-row:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){cursor:pointer}
+html[data-warm="c"] a.nw-row:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){text-decoration:none}
+/* 個別ページへ飛ぶ印 */
+html[data-warm="c"] .nw-go{position:absolute;right:4px;top:50%;width:16px;margin-top:-.8em;font-family:var(--f-body);font-size:22px;font-weight:600;line-height:1.6;text-align:center;color:var(--acc-text-on-cream)}
 /* 開閉の印：＋ → − */
 html[data-warm="c"] .nw-list:focus{outline:none!important}
 html[data-warm="c"] .nw-list:not(.nw-ready) .nw-ic{display:none}
@@ -53,15 +56,16 @@ html[data-warm="c"] .nw-body p:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){m
 html[data-warm="c"] .nw-links{display:flex;flex-wrap:wrap;gap:12px;padding:4px 0 2px}
 html[data-warm="c"] .nw-btn:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:8px 24px;border:1px solid var(--ink);border-radius:999px!important;background:none;color:var(--ink)!important;font-size:14px;font-weight:600;line-height:1.4;text-decoration:none}
 html[data-warm="c"] .nw-none:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0!important;padding:32px 0!important;font-size:15px;color:var(--ink-2)}
-html[data-warm="c"] .nw-pager:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin:36px 0 0}
-html[data-warm="c"] .nw-pager button:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){appearance:none;min-width:44px;min-height:44px;padding:0 8px!important;background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none;font-family:var(--f-body);font-size:16px;font-weight:500;color:var(--ink)!important;cursor:pointer}
+html[data-warm="c"] .nw-pager:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex;justify-content:center;flex-wrap:wrap;gap:0;margin:36px 0 0}
+html[data-warm="c"] .nw-pager span:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;color:var(--ink-2)}
+html[data-warm="c"] .nw-pager button:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){appearance:none;min-width:40px;min-height:44px;padding:0 4px!important;background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none;font-family:var(--f-body);font-size:16px;font-weight:500;color:var(--ink)!important;cursor:pointer}
 html[data-warm="c"] .nw-pager button[aria-current]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){border-bottom-color:var(--acc)!important;font-weight:700}
 html[data-warm="c"] .nw-pager button:disabled:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){opacity:.35;cursor:default}
 html[data-warm="c"] :is(.nw-tabs,.nw-pager,.nw-tabs~*,.nw-more)[hidden]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"] .nw [hidden]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important}
 html[data-warm="c"] :is(.nw,.news) :is(a,button):focus-visible:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){outline:2px solid var(--ink)!important;outline-offset:3px}
 
 @media(hover:hover){
-  html[data-warm="c"] .nw-top a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):hover .nw-t,html[data-warm="c"] button.nw-row:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):hover .nw-t{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+  html[data-warm="c"] .nw-top a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):hover .nw-t,html[data-warm="c"] :is(a,button).nw-row:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):hover .nw-t{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
   html[data-warm="c"] .nw-btn:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):hover{background:var(--ink);color:#fffaf2!important}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -71,15 +75,25 @@ html[data-warm="c"] :is(.nw,.news) :is(a,button):focus-visible:not(#_):not(#_):n
 @media(min-width:768px){
   html[data-warm="c"] .news:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:72px 0 0!important}
   html[data-warm="c"] .news .wrap:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 64px;align-items:start}
-  html[data-warm="c"] .nw-top a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start;padding:18px 0}
-  html[data-warm="c"] .nw-meta{width:214px}
-  html[data-warm="c"][lang="en"] .nw-meta{width:194px}
+  html[data-warm="c"] .nw-top .nw-line:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start;padding:18px 0}
+  html[data-warm="c"] .nw-meta{width:180px}
   html[data-warm="c"] .nw-wrap{padding-top:88px;padding-bottom:120px}
   html[data-warm="c"] .nw-tabs:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){gap:0 36px;margin-bottom:28px}
   html[data-warm="c"] .nw-row:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start;padding:22px 48px 22px 0!important}
   html[data-warm="c"] .nw-t{font-size:16px;line-height:1.6}
-  html[data-warm="c"] .nw-body{padding:0 48px 28px 238px}
-  html[data-warm="c"][lang="en"] .nw-body{padding-left:218px}
+  html[data-warm="c"] .nw-body{padding:0 48px 28px 204px}
 }
 /* 開いたタブレット幅のトップ：見出しを上に置いて題名の幅を確保する */
 @media(min-width:768px) and (max-width:1023px){html[data-warm="c"] .news .wrap:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block}}
+
+/* 個別ページ */
+html[data-warm="c"] .nw-art{max-width:calc(720px + 2*var(--gutter))}
+html[data-warm="c"] .nw-art .nw-meta{width:auto}
+html[data-warm="c"] .nw-art .nw-h1:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:12px 0 28px!important;font-size:clamp(23px,2.6vw,34px)!important;line-height:1.55}
+html[data-warm="c"][lang="ja"] .nw-art .nw-h1:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){word-break:keep-all!important;overflow-wrap:anywhere;line-break:strict}
+html[data-warm="c"] .nw-art .nw-body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:0!important}
+html[data-warm="c"] .nw-art .nw-body p:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-bottom:20px!important;font-size:16px;line-height:2}
+html[data-warm="c"] .nw-art .nw-links{padding-top:12px}
+html[data-warm="c"] .nw-back:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:56px 0 0!important;max-width:none!important}
+html[data-warm="c"] .nw-back a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:600;color:var(--ink)!important;text-decoration:none}
+html[data-warm="c"] .nw-back a>span:last-child{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
