@@ -2097,11 +2097,11 @@ html[data-warm="c"] .crumb:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){backg
 html[data-warm="c"] .crumb ol:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){list-style:none;display:flex;max-width:1296px;margin:0 auto!important;padding:0 var(--gutter)!important;box-sizing:border-box;font-family:var(--f-body);font-size:13px;line-height:1.6;color:var(--ink-2)}
 html[data-warm="c"] .crumb li:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex;align-items:center;flex:none;min-height:44px;margin:0!important;padding:0!important;white-space:nowrap}
 html[data-warm="c"] .crumb li:last-child:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){flex:0 1 auto;min-width:0}
-html[data-warm="c"] .crumb li:last-child>span:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){overflow:hidden;text-overflow:ellipsis}
+html[data-warm="c"] .crumb li:last-child>span:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;min-width:0;white-space:nowrap!important;text-wrap:nowrap!important;overflow:hidden;text-overflow:ellipsis}
 html[data-warm="c"] .crumb li+li:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)::before{content:"/";content:"/" / "";margin:0 10px;color:var(--ink-2)}
 html[data-warm="c"] .crumb a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;min-height:44px;color:var(--ink)!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 html[data-warm="c"] .crumb a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):focus-visible{outline:2px solid var(--ink)!important;outline-offset:2px}
-html[data-warm="c"] .crumb wbr{display:none}
+html[data-warm="c"] .crumb wbr:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important}
 /* コンサルティングは見出しの帯が紺なので、ここも紺の地にする。順番を入れ替えるページなので先頭に固定する */
 html[data-warm="c"] body main>.crumb:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:-1!important}
 html[data-warm="c"] body[data-page="consulting"] .crumb:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--ink)}
@@ -2110,5 +2110,5 @@ html[data-warm="c"] body[data-page="consulting"] .crumb a:not(#_):not(#_):not(#_
 /* すぐ上に「ホーム / …」が入った分、見出しの上の余白を詰める */
 html[data-warm="c"] .crumb+.page-hero:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:clamp(20px,3.4vw,48px)!important}
 html[data-warm="c"] body[data-page="menu"] .crumb+.page-hero:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:clamp(12px,2vw,28px)!important}
-html[data-warm="c"] .crumb+.pd-fv:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:clamp(20px,3.4vw,48px)!important}
+html[data-warm="c"] .crumb+.pd-fv .pd-fv-tx:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:clamp(20px,3.4vw,48px)!important}
 html[data-warm="c"] .crumb+.nw-wrap:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:clamp(20px,3.4vw,48px)}

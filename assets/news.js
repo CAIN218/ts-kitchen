@@ -21,7 +21,7 @@
 
   function render(say){
     var hit=items.filter(match),pages=Math.max(1,Math.ceil(hit.length/PER));page=Math.min(Math.max(1,page),pages);
-    var show=hit.slice((page-1)*PER,page*PER);
+    var show=hit.slice((page-1)*PER,page*PER),from=(page-1)*PER+1;
     items.forEach(function(li){var on=show.indexOf(li)>-1;li.hidden=!on;if(!on)set(li,false)});
     tabs.forEach(function(t){t.setAttribute('aria-pressed',t.getAttribute('data-f')===cat?'true':'false')});
     none.hidden=hit.length>0;list.hidden=!hit.length;
@@ -30,7 +30,7 @@
       nums(pages).forEach(function(i){if(i)return pager.appendChild(btn(String(i),i,{name:L(i+'ページ目','Page '+i),now:i===page}));
         var s=d.createElement('span');s.textContent='…';s.setAttribute('aria-hidden','true');pager.appendChild(s)});
       pager.appendChild(btn('>',page+1,{name:L('次のページ','Next page'),off:page===pages}))}
-    if(say)status.textContent=L(hit.length+'件中 '+show.length+'件を表示',show.length+' of '+hit.length+' shown')}
+    if(say)status.textContent=hit.length?L(hit.length+'件中 '+from+'〜'+(from+show.length-1)+'件目を表示',from+' to '+(from+show.length-1)+' of '+hit.length+' shown'):none.textContent}
 
   function openHash(){var id=location.hash.slice(1),li=id&&d.getElementById(id);if(!li||items.indexOf(li)<0)return false;
     if(!match(li))cat='all';page=Math.floor(items.filter(match).indexOf(li)/PER)+1;render();set(li,true);save('#'+id);

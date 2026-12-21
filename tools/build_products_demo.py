@@ -10,7 +10,7 @@ import html as _html
 import phrase, news
 R = pathlib.Path(__file__).resolve().parent.parent
 C = R / "warm-c"
-V = "20261221j"
+V = "20261221l"
 
 # 商品の文章（日本語はお店から届いたもの。書き換えない）
 CONTENT = json.loads((R / "tools" / "products_content.json").read_text(encoding="utf-8"))
@@ -168,11 +168,11 @@ def main():
         (out / "index.html").write_text(make_page(lang), encoding="utf-8")
         out = C / ("news" if lang == "ja" else "en/news"); out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(make_news(lang), encoding="utf-8")
-        for old in out.iterdir():  # 消したお知らせのページを残さない
-            if old.is_dir(): shutil.rmtree(old)
+        for old in out.iterdir():  # 消したお知らせのページを残さない（中身が index.html だけの、ここで作ったフォルダに限る）
+            if old.is_dir() and [f.name for f in old.iterdir()] == ["index.html"]: shutil.rmtree(old)
         for n in news.ITEMS:
             if n["type"] == "page":
-                (out / n["id"]).mkdir(); (out / n["id"] / "index.html").write_text(make_news_detail(lang, n), encoding="utf-8")
+                (out / n["id"]).mkdir(exist_ok=True); (out / n["id"] / "index.html").write_text(make_news_detail(lang, n), encoding="utf-8")
     for lang, base in (("ja", C), ("en", C / "en")):
         for p in [base / "index.html"] + sorted(base.glob("*/index.html")):
             if lang == "ja" and p.parent.name == "en": continue
