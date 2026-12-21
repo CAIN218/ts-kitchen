@@ -1,8 +1,8 @@
 {
  "ja": {
   "h1": "プライバシーポリシー",
-  "draft": "お店の確認用の下書きです。色のついた「お店に確認中」は、お返事をもとに直します。",
-  "intro": "株式会社飯野{{（お店に確認中）}}（以下「当社」）は、Gluten Free T's Kitchen のウェブサイトとご予約でお預かりする個人情報を、次のとおり取り扱います。",
+  "draft": "お店の確認用の下書きです。",
+  "intro": "株式会社飯野（以下「当社」）は、Gluten Free T's Kitchen のウェブサイトとご予約でお預かりする個人情報を、次のとおり取り扱います。",
   "s": [
    [
     "お預かりする情報と使いみち",
@@ -11,7 +11,7 @@
      "- 情報：お問い合わせの種類、企業名、お名前、メールアドレス、題名、メッセージの内容",
      "- 使いみち：お問い合わせ・お見積もり・ご依頼への回答とご連絡",
      "### ご予約",
-     "- 情報：お名前、電話番号、メールアドレス、ご予約の内容、ご要望{{（お店に確認中）}}",
+     "- 情報：お名前、電話番号、メールアドレス、ご予約の内容",
      "- 使いみち：ご予約の受付と管理、ご来店時の対応、ご予約に関するご連絡",
      "### サイトのご利用状況",
      "- 情報：見たページ、日時、端末やブラウザの種類、おおよその地域、どこから来たか",
@@ -24,13 +24,13 @@
    [
     "アレルギーや健康に関する情報",
     [
-     "アレルギーや病気のことは、ご相談やご来店に必要な場合だけお知らせください。いただいた情報は、ご質問への回答と、お食事のご用意のために使います。ほかの目的には使いません。{{（お店に確認中）}}"
+     "アレルギーや病気のことは、ご相談やご来店に必要な場合だけお知らせください。いただいた情報は、ご質問への回答と、お食事のご用意のために使います。ほかの目的には使いません。"
     ]
    ],
    [
     "第三者への提供と業務の委託",
     [
-     "法令で認められている場合を除き、ご本人の同意なく、個人情報を第三者に提供しません。サイトの運営などを外部の会社に任せる場合は、適切に扱われるよう確認します。{{（お店に確認中）}}"
+     "法令で認められている場合を除き、ご本人の同意なく、個人情報を第三者に提供しません。サイトの運営などを外部の会社に任せる場合は、適切に扱われるよう確認します。"
     ]
    ],
    [
@@ -49,13 +49,13 @@
     [
      "- サイトとの通信を暗号化しています。",
      "- サイトの管理画面に入れる人を限っています。",
-     "- 店舗での管理のしかた{{（お店に確認中）}}"
+     "- お問い合わせの内容を見る人を、担当者とサイトの管理者に限っています。"
     ]
    ],
    [
     "保存する期間",
     [
-     "- お問い合わせとご予約の情報{{（お店に確認中）}}",
+     "- お問い合わせとご予約の情報：回答やご連絡、ご予約の管理に必要な間、保存します。削除をご希望の方は、下の窓口にご連絡ください。",
      "- サイトのご利用状況：Google アナリティクスで14か月"
     ]
    ],
@@ -80,7 +80,7 @@
    [
     "お問い合わせ窓口",
     [
-     "株式会社飯野（Gluten Free T's Kitchen）{{（お店に確認中）}}\n代表取締役　飯野孝子\n〒135-0034 東京都江東区永代2-35-8\n61@glutenfree.co.jp"
+     "株式会社飯野（Gluten Free T's Kitchen）\n代表取締役　飯野孝子\n〒135-0034 東京都江東区永代2-35-8\n61@glutenfree.co.jp"
     ]
    ]
   ],
@@ -88,8 +88,8 @@
  },
  "en": {
   "h1": "Privacy Policy",
-  "draft": "Draft for the restaurant to review. Parts marked “to be confirmed” will be updated.",
-  "intro": "Iino Corporation {{(to be confirmed)}} (“we”) handles personal information collected through the Gluten Free T's Kitchen website and reservations as follows.",
+  "draft": "Draft for the restaurant to review.",
+  "intro": "Iino Corporation (“we”) handles personal information collected through the Gluten Free T's Kitchen website and reservations as follows.",
   "s": [
    [
     "What we collect and why",
@@ -98,7 +98,7 @@
      "- Information: type of inquiry, company name, name, email address, subject and message",
      "- Purpose: to reply to your inquiry, quote or request, and to contact you about it",
      "### Reservations",
-     "- Information: name, phone number, email address, reservation details and requests {{(to be confirmed)}}",
+     "- Information: name, phone number, email address, reservation details",
      "- Purpose: to take and manage your reservation, to look after you on the day, and to contact you about it",
      "### Use of this site",
      "- Information: pages viewed, date and time, type of device and browser, approximate location, and how you reached us",
@@ -111,13 +111,13 @@
    [
     "Allergies and health",
     [
-     "Please tell us about allergies or medical conditions only when we need to know for your inquiry or visit. We use this information to answer your question and prepare your meal, and for nothing else. {{(to be confirmed)}}"
+     "Please tell us about allergies or medical conditions only when we need to know for your inquiry or visit. We use this information to answer your question and prepare your meal, and for nothing else."
     ]
    ],
    [
     "Sharing and service providers",
     [
-     "We do not give personal information to third parties without your consent, except where permitted by law. When we ask another company to help run this site, we check that it handles the information properly. {{(to be confirmed)}}"
+     "We do not give personal information to third parties without your consent, except where permitted by law. When we ask another company to help run this site, we check that it handles the information properly."
     ]
    ],
    [
@@ -136,13 +136,13 @@
     [
      "- Communication with this site is encrypted.",
      "- Only a limited number of people can sign in to manage this site.",
-     "- How information is handled at the restaurants {{(to be confirmed)}}"
+     "- Only the person in charge and the site administrator can see inquiries."
     ]
    ],
    [
     "How long we keep it",
     [
-     "- Inquiry and reservation information {{(to be confirmed)}}",
+     "- Inquiry and reservation information: for as long as we need it to reply, contact you and manage your reservation. If you would like us to delete it, please contact us at the address below.",
      "- Use of this site: 14 months in Google Analytics"
     ]
    ],
@@ -167,7 +167,7 @@
    [
     "Contact",
     [
-     "Iino Corporation (Gluten Free T's Kitchen) {{(to be confirmed)}}\nTakako Iino, CEO\n2-35-8 Eitai, Koto-ku, Tokyo 135-0034, Japan\n61@glutenfree.co.jp"
+     "Iino Corporation (Gluten Free T's Kitchen)\nTakako Iino, CEO\n2-35-8 Eitai, Koto-ku, Tokyo 135-0034, Japan\n61@glutenfree.co.jp"
     ]
    ]
   ],
