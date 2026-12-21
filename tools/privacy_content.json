@@ -37,7 +37,7 @@
     "使っている外部のサービス",
     [
      "情報の一部は、アメリカなど日本の外で扱われることがあります。",
-     "- Google アナリティクス（Google）：サイトの利用状況を知るため。Cookie を使い、見たページや端末の種類などを送ります。お名前やメールアドレス、お問い合わせの内容は送りません。EU・EEA、英国、スイスからご覧の場合は使いません。止めたい方は、[Google のオプトアウト アドオン](https://tools.google.com/dlpage/gaoptout?hl=ja)をご利用ください。[Google によるデータの使い方](https://policies.google.com/technologies/partner-sites?hl=ja)",
+     "- Google アナリティクス（Google）：サイトの利用状況を知るため。Cookie を使い、見たページや端末の種類などを送ります。お名前やメールアドレス、お問い合わせの内容は送りません。EU・EEA、英国、スイスからご覧の場合は、使わないようにしています（端末の時間帯の設定で判断します）。止めたい方は、[Google のオプトアウト アドオン](https://tools.google.com/dlpage/gaoptout?hl=ja)をご利用ください。[Google によるデータの使い方](https://policies.google.com/technologies/partner-sites?hl=ja)",
      "- reCAPTCHA（Google）：お問い合わせフォームを、自動の迷惑送信から守るため。Cookie を使い、端末の情報や操作のしかたを送ります。",
      "- TableCheck（株式会社TableCheck）：ご予約の受付のため。入力された情報は、TableCheck と当店の両方で扱います。[TableCheck のプライバシーポリシー](https://www.tablecheck.com/ja/policy/privacy)",
      "- ロリポップ！（GMOペパボ株式会社）：サイトとメールのサーバー。",
@@ -124,7 +124,7 @@
     "External services",
     [
      "Some information may be handled outside Japan, including in the United States.",
-     "- Google Analytics (Google): to understand how this site is used. It uses cookies and sends information such as the pages you view and your type of device. We do not send your name, email address or messages. We do not use it for visitors from the EU/EEA, the UK or Switzerland. To opt out, use [Google’s opt-out add-on](https://tools.google.com/dlpage/gaoptout?hl=en). [How Google uses data](https://policies.google.com/technologies/partner-sites?hl=en)",
+     "- Google Analytics (Google): to understand how this site is used. It uses cookies and sends information such as the pages you view and your type of device. We do not send your name, email address or messages. We keep it turned off for visitors from the EU/EEA, the UK and Switzerland, based on the time zone set on your device. To opt out, use [Google’s opt-out add-on](https://tools.google.com/dlpage/gaoptout?hl=en). [How Google uses data](https://policies.google.com/technologies/partner-sites?hl=en)",
      "- reCAPTCHA (Google): to protect our contact form from automated spam. It uses a cookie and sends information about your device and how you use the page.",
      "- TableCheck (TableCheck Inc.): to take reservations. Both TableCheck and our restaurants handle the information you enter. [TableCheck privacy policy](https://www.tablecheck.com/en/policy/privacy)",
      "- Lolipop! (GMO Pepabo, Inc.): the server for this site and our email.",
