@@ -2,7 +2,7 @@
  "ja": {
   "h1": "プライバシーポリシー",
   "draft": "お店の確認用の下書きです。",
-  "intro": "株式会社飯野（以下「当社」）は、Gluten Free T's Kitchen のウェブサイトとご予約でお預かりする個人情報を、次のとおり取り扱います。",
+  "intro": "株式会社飯野と株式会社たいのいかこ（以下「当社」）は、Gluten Free T's Kitchen のウェブサイトとご予約でお預かりする個人情報を、次のとおり取り扱います。",
   "s": [
    [
     "お預かりする情報と使いみち",
@@ -24,13 +24,16 @@
    [
     "アレルギーや健康に関する情報",
     [
-     "アレルギーや病気のことは、ご相談やご来店に必要な場合だけお知らせください。いただいた情報は、ご質問への回答と、お食事のご用意のために使います。ほかの目的には使いません。"
+     "アレルギーや病気のことは、ご相談やご来店に必要な場合だけお知らせください。いただいた情報は、ご質問への回答と、お食事のご用意のために使います。ほかの目的には使いません。",
+     "お知らせいただいた場合は、上の目的で取り扱うことに同意いただいたものとします。"
     ]
    ],
    [
     "第三者への提供と業務の委託",
     [
-     "法令で認められている場合を除き、ご本人の同意なく、個人情報を第三者に提供しません。サイトの運営などを外部の会社に任せる場合は、適切に扱われるよう確認します。"
+     "法令で認められている場合を除き、ご本人の同意なく、個人情報を第三者に提供しません。",
+     "サイトの運営などを外部の会社に任せる場合は、適切に扱われるよう確認します。",
+     "原宿店のご予約とお問い合わせでお預かりした情報は、株式会社飯野と株式会社たいのいかこが共同で利用します。共同で利用する情報と使いみちは、1に書いたとおりです。管理の責任者は株式会社飯野です。"
     ]
    ],
    [
@@ -55,20 +58,20 @@
    [
     "保存する期間",
     [
-     "- お問い合わせとご予約の情報：回答やご連絡、ご予約の管理に必要な間、保存します。削除をご希望の方は、下の窓口にご連絡ください。",
+     "- お問い合わせとご予約の情報：回答やご連絡、ご予約の管理に必要な間、保存します。対応が終わってから1年を目安とします。削除をご希望の方は、下の窓口にご連絡ください。",
      "- サイトのご利用状況：Google アナリティクスで14か月"
     ]
    ],
    [
     "開示・訂正・削除などのご請求",
     [
-     "ご自身の情報の開示、訂正、利用の停止、削除などをご希望の方は、下の窓口にご連絡ください。ご本人であることを確認し、法令に従って対応します。"
+     "ご自身の情報の開示、訂正、利用の停止、削除などをご希望の方は、下の窓口にご連絡ください。ご本人であることを確認し、法令に従って対応します。手数料はかかりません。2週間ほどを目安にお返事します。"
     ]
    ],
    [
     "海外にお住まいの方へ",
     [
-     "お住まいの国の法律によって、情報の利用の制限、データの受け取り、異議の申し立て、監督機関への申し立てなどができる場合があります。いただいた同意は、いつでも取り消せます。取り消す前に行った対応には影響しません。下の窓口にご連絡ください。"
+     "お住まいの国の法律によって、情報の利用の停止や、情報の写しの受け取りを求められる場合があります。ご希望の方は、下の窓口にご連絡ください。法令に従って対応します。"
     ]
    ],
    [
@@ -89,88 +92,91 @@
  "en": {
   "h1": "Privacy Policy",
   "draft": "Draft for the restaurant to review.",
-  "intro": "Iino Corporation (“we”) handles personal information collected through the Gluten Free T's Kitchen website and reservations as follows.",
+  "intro": "Iino Corporation and Tainoikako Co., Ltd. (“we”) handle the personal information we receive through the Gluten Free T’s Kitchen website and reservations as described below.",
   "s": [
    [
     "What we collect and why",
     [
      "### Inquiries",
-     "- Information: type of inquiry, company name, name, email address, subject and message",
-     "- Purpose: to reply to your inquiry, quote or request, and to contact you about it",
+     "- Information: type of inquiry, company name, your name, email address, subject, message",
+     "- Purpose: to reply to inquiries, quote requests and other requests, and to stay in touch",
      "### Reservations",
-     "- Information: name, phone number, email address, reservation details",
-     "- Purpose: to take and manage your reservation, to look after you on the day, and to contact you about it",
-     "### Use of this site",
-     "- Information: pages viewed, date and time, type of device and browser, approximate location, and how you reached us",
-     "- Purpose: to improve this site",
-     "### Server records",
-     "- Information: IP address, date and time, pages viewed and type of browser",
-     "- Purpose: to look into problems and prevent unauthorized access"
+     "- Information: your name, phone number, email address, reservation details",
+     "- Purpose: to accept and manage reservations, to look after you when you visit, and to contact you about your reservation",
+     "### Site usage",
+     "- Information: pages viewed, date and time, device and browser type, approximate region, how you reached the site",
+     "- Purpose: to improve the site",
+     "### Server logs",
+     "- Information: IP address, date and time, pages viewed, browser type",
+     "- Purpose: to investigate problems and prevent unauthorized access"
     ]
    ],
    [
     "Allergies and health",
     [
-     "Please tell us about allergies or medical conditions only when we need to know for your inquiry or visit. We use this information to answer your question and prepare your meal, and for nothing else."
+     "Please tell us about allergies or health conditions only when needed for your inquiry or visit. We use what you tell us only to answer your questions and to prepare your meal. We do not use it for any other purpose.",
+     "If you tell us, we will take it that you agree to our handling it for the purposes above."
     ]
    ],
    [
     "Sharing and service providers",
     [
-     "We do not give personal information to third parties without your consent, except where permitted by law. When we ask another company to do work for us, such as running this site, we check that it handles the information properly."
+     "Except where the law allows, we do not give personal information to third parties without your consent.",
+     "When we ask outside companies to help run the site or similar work, we check that they handle information properly.",
+     "Information received through reservations and inquiries for the Harajuku restaurant is used jointly by Iino Corporation and Tainoikako Co., Ltd. The information and purposes are those in section 1. Iino Corporation is responsible for managing it."
     ]
    ],
    [
     "External services",
     [
      "Some information may be handled outside Japan, including in the United States.",
-     "- Google Analytics (Google): to understand how this site is used. It uses cookies and sends information such as the pages you view and your type of device. We do not send your name, email address or messages. We aim not to use it for visitors from the EU/EEA, the UK and Switzerland, based on the time zone set on their device. To opt out, use [Google’s opt-out add-on](https://tools.google.com/dlpage/gaoptout?hl=en). [How Google uses data](https://policies.google.com/technologies/partner-sites?hl=en)",
-     "- reCAPTCHA (Google): to protect our contact form from automated spam. It uses a cookie and sends information about your device and how you use the page.",
-     "- TableCheck (TableCheck Inc.): to take reservations. Both TableCheck and our restaurants handle the information you enter. [TableCheck privacy policy](https://www.tablecheck.com/en/policy/privacy)",
-     "- Lolipop! (GMO Pepabo, Inc.): the server for this site and our email.",
-     "We only link to Instagram, YouTube and Google Maps. Nothing is sent to them until you open a link."
+     "- Google Analytics (Google): to understand how the site is used. It uses cookies and sends information such as the pages you view and your type of device. It does not send your name, email address or the contents of your inquiry. For visitors from the EU, EEA, UK and Switzerland, we aim not to use it (we judge this by your device’s time zone setting). To opt out, please use [Google’s opt-out add-on](https://tools.google.com/dlpage/gaoptout?hl=en). [How Google uses data](https://policies.google.com/technologies/partner-sites?hl=en)",
+     "- reCAPTCHA (Google): to protect the inquiry form from automated spam. It uses cookies and sends information about your device and how you use the form.",
+     "- TableCheck (TableCheck Inc.): to accept reservations. The information you enter is handled by both TableCheck and us. [TableCheck Privacy Policy](https://www.tablecheck.com/en/policy/privacy)",
+     "- Lolipop! (GMO Pepabo, Inc.): servers for the site and email.",
+     "We only link to Instagram, YouTube and Google Maps. No information is sent to them until you open those links."
     ]
    ],
    [
     "Security",
     [
-     "- Communication with this site is encrypted.",
-     "- Only a limited number of people can sign in to manage this site.",
-     "- We limit who sees inquiries to the staff in charge and those who manage this site."
+     "- Communication with the site is encrypted.",
+     "- Access to the site’s admin screen is limited.",
+     "- Only staff in charge and the site administrator can see the contents of inquiries."
     ]
    ],
    [
     "How long we keep it",
     [
-     "- Inquiry and reservation information: for as long as we need it to reply, contact you and manage your reservation. If you would like us to delete it, please contact us at the address below.",
-     "- Use of this site: 14 months in Google Analytics"
+     "- Inquiry and reservation information: we keep it as long as needed to reply, to stay in touch and to manage reservations. As a guide, this is one year after we finish dealing with it. If you would like it deleted, please contact us at the address below.",
+     "- Site usage information: 14 months in Google Analytics"
     ]
    ],
    [
     "Your requests",
     [
-     "To ask for access to, correction of, deletion of, or an end to the use of your information, contact us at the address below. We will confirm your identity and respond as the law requires."
+     "If you would like to see, correct, stop us using, or delete your information, please contact us at the address below. We will confirm that the request is from you and respond in line with the law. There is no fee. As a guide, we reply within about two weeks."
     ]
    ],
    [
     "If you live outside Japan",
     [
-     "Depending on the law where you live, you may also be able to ask us to restrict how we use your information, receive a copy of it, object to its use, or complain to your local authority. You can withdraw your consent at any time; this does not affect what we did before then. Please contact us at the address below."
+     "Depending on the law of the country where you live, you may be able to ask us to stop using your information or to give you a copy of it. If so, please contact us at the address below. We will respond in line with the law."
     ]
    ],
    [
     "Changes",
     [
-     "We will announce any changes on this page."
+     "If we change this policy, we will announce it on this page."
     ]
    ],
    [
     "Contact",
     [
-     "Iino Corporation (Gluten Free T's Kitchen)\nTakako Iino, CEO\n2-35-8 Eitai, Koto-ku, Tokyo 135-0034, Japan\n61@glutenfree.co.jp"
+     "Iino Corporation (Gluten Free T’s Kitchen)\nTakako Iino, Representative Director\n2-35-8 Eitai, Koto-ku, Tokyo 135-0034, Japan\n61@glutenfree.co.jp"
     ]
    ]
   ],
-  "date": "Effective date: to be added on publication"
+  "date": "Established: date to be added on publication"
  }
 }
