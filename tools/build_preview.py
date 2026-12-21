@@ -31,7 +31,7 @@ def sub1(pat, rep, s, **kw):
     assert c == 1, pat
     return n
 
-WARM_V = '20261221w'
+WARM_V = '20261221x'
 WARM_NAME = {'a': ('白い食卓', 'Light'), 'b': ('黒板と赤い扉', 'Chalkboard'), 'c': ('紺の誌面', 'Navy')}
 def warm(x, look, name, lang, up, rel):
     """Warm Editorial のデモ用。文言は変えず、上乗せCSS・data属性・デモの切り替え（フッター最下部）だけを足す。
@@ -47,7 +47,10 @@ def warm(x, look, name, lang, up, rel):
     # 電話・地図の 📞 📍 は全案で消す（yuga 2026-11-24「地図とか電話はどれも絵文字なし」）。番号と「地図」/「Map」は残す
     x = re.sub(r'(?:📞|📍)[  ]?', '', x)
     # 元のフォントURLは Fraunces の指定（opsz,wght@9..144,500;600;700）が書式違いで 400 エラーになり、4書体とも読み込まれない。デモでは正しい書き方に直す（本番は要確認）
-    x = x.replace('Fraunces:opsz,wght@9..144,500;600;700', 'Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700')
+    # フォントは自社に置いたものを使う（Google へ通信しない。2026-12-21 yuga）。作り方は tools/build_fonts.py
+    x = re.sub(r'<link rel="preconnect" href="https://fonts\.(?:googleapis|gstatic)\.com"[^>]*>\n?', '', x)
+    x, n = re.subn(r'<link href="https://fonts\.googleapis\.com/css2\?[^"]*" rel="stylesheet">', f'<link rel="stylesheet" href="{up}assets/fonts.css?v={WARM_V}">', x)
+    assert n == 1, 'fonts link'
     x = x.replace('</body>', f'<script src="{up}assets/warm.js?v={WARM_V}"></script></body>', 1)
     if look == 'c':
         # 案C：差し色の切り替え（デモ用）など。html[data-acc] は先に決めておき、読み込み時のちらつきを防ぐ
@@ -555,11 +558,19 @@ for name in PAGES:
                         assert n == 1, ('media: input', lab)
                     # 同意のチェック：「GDPR」では伝わりにくいので「プライバシーポリシーに同意する」に。入力が消えないよう新しいタブで開く（2026-12-21 yuga）
                     if lang == 'ja':
-                        g_old, g_new = '<span lang="ja">GDPRに同意する</span>', '<span lang="ja"><a class="pv-link" href="../privacy/" target="_blank" rel="noopener">プライバシーポリシー<span class="vh">（新しいタブで開きます）</span></a>に同意する</span>'
+                        g_old, g_new = '<span lang="ja">GDPRに同意する</span>', '<span lang="ja"><a class="pv-link" href="../privacy/" target="_blank" rel="noopener">プライバシーポリシー<span class="vh">（新しいタブで開きます）</span></a>を読み、書いた内容（アレルギーや健康のことを含む）を回答のために使うことに同意する</span>'
                     else:
-                        g_old, g_new = '<span lang="en">I agree to the GDPR terms</span>', '<span lang="en">I agree to the <a class="pv-link" href="../privacy/" target="_blank" rel="noopener">Privacy Policy<span class="vh"> (opens in a new tab)</span></a></span>'
+                        g_old, g_new = '<span lang="en">I agree to the GDPR terms</span>', '<span lang="en">I have read the <a class="pv-link" href="../privacy/" target="_blank" rel="noopener">Privacy Policy<span class="vh"> (opens in a new tab)</span></a> and agree that what I write, including anything about allergies or health, will be used to reply to me</span>'
                     assert g_old in x, 'media: gdpr'
                     x = x.replace(g_old, g_new, 1)
+                    # 健康のことは必要な時だけ書いてもらう一文と、reCAPTCHA の表示（マークを隠す時に Google が求める文）
+                    T_ = lambda a, b: a if lang == 'ja' else b
+                    x, n = re.subn(r'(<textarea rows="6" required)(></textarea></label></p>)', lambda m: m.group(1) + ' aria-describedby="msg-note"' + m.group(2)
+                                   + f'\n    <p class="f-note" id="msg-note"><span lang="{lang}">' + T_('アレルギーや病気のことは、ご相談に必要な場合だけお書きください。', 'Please mention allergies or medical conditions only if we need to know for your inquiry.') + '</span></p>', x, count=1)
+                    assert n == 1, 'media: health note'
+                    x, n = re.subn(r'(<button type="button" class="btn wc3-next">.*?</button></p>)', lambda m: m.group(1)
+                                   + f'\n    <p class="f-note"><span lang="{lang}">' + T_('このサイトは reCAPTCHA で保護されています。', 'This site is protected by reCAPTCHA.') + '</span></p>', x, count=1, flags=re.S)
+                    assert n == 1, 'media: recaptcha note'
                 if look == 'c' and name == 'index':
                     # 9回目：FV の文字（H1〜注記）を .fv8-panel で包む。試し案 ?fv=8 で「下からふわっと出る板」にするため。写真1枚の案（fv=7）では display:contents で今まで通り
                     x = re.sub(r'(<div class="hero-in">.*?</p>\n)(\s*<p lang="(?:ja|en)" class="hero-sub">.*?<div class="sub">.*?</div>)', lambda m: m.group(1) + '<div class="fv8-panel">' + m.group(2) + '</div>', x, count=1, flags=re.S)

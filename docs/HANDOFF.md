@@ -261,3 +261,4 @@ researcher・brand-strategist・art-director・ux-designer・ui-designer・conte
   - ピスタチオは不使用（29品目への変更 OK がその意味。yuga 確認）。上の「公開前に必ず確認」は済み。
   - 本番の管理画面に Flamingo（問い合わせの控え）のメニューがある＝すでに入っている。上の「未実施」「公開後に導入」は古い。中の設定は未確認。
 - 2026-12-21（yuga）：プライバシーポリシーのページをデモに追加（`warm-c/privacy/`・`warm-c/en/privacy/`、本文は `tools/privacy_content.json`）。お問い合わせのチェックは「プライバシーポリシーに同意する」にして、そこから新しいタブで開く。フッターにもリンク。yuga が高ちゃん（たかちゃん）に送って確認する。残りは `docs/privacy-policy-draft.md`。
+- 2026-12-21（yuga）：Cookie のバナーは出さず、**EU・EEA・英国・スイスでは GA4 を読み込まない**に決定（本番はまだ。コードは `tools/ga4_head.html`、確認は `node tools/ga4_test.js`）。ポリシーの文を見直し、お店に確認中のところに印。同意の文は「プライバシーポリシーを読み、書いた内容（アレルギーや健康のことを含む）を回答のために使うことに同意する」。デモのフォントは自社に置き、Google への通信をなくした（文章を大きく変えたら `tools/build_fonts.py` で作り直すと軽くなる。作り直さなくても表示は崩れない）。

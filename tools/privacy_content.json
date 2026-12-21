@@ -1,59 +1,74 @@
 {
  "ja": {
   "h1": "プライバシーポリシー",
-  "draft": "お店の確認用の下書きです。",
-  "intro": "株式会社飯野（以下「当社」）は、Gluten Free T's Kitchen のウェブサイト（https://glutenfree.co.jp/ 、以下「当サイト」）でお預かりする個人情報を、次のとおり取り扱います。",
+  "draft": "お店の確認用の下書きです。色のついた「お店に確認中」は、お返事をもとに直します。",
+  "intro": "株式会社飯野{{（お店に確認中）}}（以下「当社」）は、Gluten Free T's Kitchen のウェブサイトとご予約でお預かりする個人情報を、次のとおり取り扱います。",
   "s": [
    [
-    "お預かりする情報",
+    "お預かりする情報と使いみち",
     [
-     "- お問い合わせフォームに入力された情報（お問い合わせの種類、企業名、お名前、メールアドレス、題名、メッセージの内容）",
-     "- 当サイトの利用状況（見たページ、日時、端末やブラウザの種類、おおよその地域など。Cookie を使って集めます）",
-     "アレルギーや健康に関することは、ご相談に必要な範囲でのみご記入ください。"
+     "### お問い合わせ",
+     "- 情報：お問い合わせの種類、企業名、お名前、メールアドレス、題名、メッセージの内容",
+     "- 使いみち：お問い合わせ・お見積もり・ご依頼への回答とご連絡",
+     "### ご予約",
+     "- 情報：お名前、電話番号、メールアドレス、ご予約の内容、ご要望{{（お店に確認中）}}",
+     "- 使いみち：ご予約の受付と管理、ご来店時の対応、ご予約に関するご連絡",
+     "### サイトのご利用状況",
+     "- 情報：見たページ、日時、端末やブラウザの種類、おおよその地域、どこから来たか",
+     "- 使いみち：サイトの改善",
+     "### サーバーの記録",
+     "- 情報：IPアドレス、日時、見たページ、ブラウザの種類",
+     "- 使いみち：不具合の調査と、不正なアクセスの防止"
     ]
    ],
    [
-    "利用する目的",
+    "アレルギーや健康に関する情報",
     [
-     "- お問い合わせ、ご相談、お見積もりへの回答と、そのためのご連絡",
-     "- ケータリング・お弁当、卸売、取材、コンサルティングのご依頼への対応",
-     "- 当サイトの利用状況の確認と改善",
-     "- 不正な利用や迷惑な送信の防止"
+     "アレルギーや病気のことは、ご相談やご来店に必要な場合だけお知らせください。いただいた情報は、ご質問への回答と、お食事のご用意のために使います。ほかの目的には使いません。{{（お店に確認中）}}"
     ]
    ],
    [
-    "第三者への提供",
+    "第三者への提供と業務の委託",
     [
-     "法令で認められている場合を除き、ご本人の同意なく、個人情報を第三者に提供しません。"
+     "法令で認められている場合を除き、ご本人の同意なく、個人情報を第三者に提供しません。サイトの運営などを外部の会社に任せる場合は、適切に扱われるよう確認します。{{（お店に確認中）}}"
     ]
    ],
    [
-    "外部のサービス",
+    "使っている外部のサービス",
     [
-     "当サイトでは、次の外部サービスを使っています。情報の一部は、これらの会社のサーバー（日本国外を含む）で扱われることがあります。",
-     "- Google アナリティクス（Google）：利用状況の確認のため。止めたい場合は、Google が配布している「Google アナリティクス オプトアウト アドオン」をご利用ください。",
-     "- Google Fonts（Google）：文字の表示のため",
-     "- TableCheck：ご予約の受付のため。予約ページで入力された情報は、TableCheck のプライバシーポリシーも確認してください。",
-     "- ロリポップ！（GMOペパボ）：当サイトとメールのサーバー",
-     "- Instagram・YouTube・地図へのリンク：開いた先では、各サービスの規約が適用されます。"
+     "情報の一部は、アメリカなど日本の外で扱われることがあります。",
+     "- Google アナリティクス（Google）：サイトの利用状況を知るため。Cookie を使い、見たページや端末の種類などを送ります。お名前やメールアドレス、お問い合わせの内容は送りません。EU・EEA、英国、スイスからご覧の場合は、使わないようにしています（端末の時間帯の設定で判断します）。止めたい方は、[Google のオプトアウト アドオン](https://tools.google.com/dlpage/gaoptout?hl=ja)をご利用ください。[Google によるデータの使い方](https://policies.google.com/technologies/partner-sites?hl=ja)",
+     "- reCAPTCHA（Google）：お問い合わせフォームを、自動の迷惑送信から守るため。Cookie を使い、端末の情報や操作のしかたを送ります。",
+     "- TableCheck（株式会社TableCheck）：ご予約の受付のため。入力された情報は、TableCheck と当店の両方で扱います。[TableCheck のプライバシーポリシー](https://www.tablecheck.com/ja/policy/privacy)",
+     "- ロリポップ！（GMOペパボ株式会社）：サイトとメールのサーバー。",
+     "Instagram、YouTube、Google マップへはリンクだけを置いています。開くまで、情報は送られません。"
     ]
    ],
    [
-    "保管と安全管理",
+    "安全管理",
     [
-     "お預かりした情報は、担当者だけが扱い、漏えいや紛失を防ぐために必要な対策を行います。お問い合わせの内容は、必要がなくなった時点で削除します。"
+     "- サイトとの通信を暗号化しています。",
+     "- サイトの管理画面に入れる人を限っています。",
+     "- 店舗での管理のしかた{{（お店に確認中）}}"
+    ]
+   ],
+   [
+    "保存する期間",
+    [
+     "- お問い合わせとご予約の情報{{（お店に確認中）}}",
+     "- サイトのご利用状況：Google アナリティクスで14か月"
     ]
    ],
    [
     "開示・訂正・削除などのご請求",
     [
-     "ご自身の情報の開示、訂正、利用の停止、削除などをご希望の場合は、下の窓口までご連絡ください。ご本人であることを確認したうえで、法令に従って対応します。"
+     "ご自身の情報の開示、訂正、利用の停止、削除などをご希望の方は、下の窓口にご連絡ください。ご本人であることを確認し、法令に従って対応します。"
     ]
    ],
    [
-    "EU・英国などにお住まいの方へ",
+    "海外にお住まいの方へ",
     [
-     "お問い合わせへの回答は、ご本人の同意、またはご依頼への対応に必要であることを根拠に行います。同意はいつでも取り消せます。情報の開示、訂正、削除、利用の制限、データの受け取り、異議の申し立てを求めること、お住まいの国の監督機関に申し立てることができます。"
+     "お住まいの国の法律によって、情報の利用の制限、データの受け取り、異議の申し立て、監督機関への申し立てなどができる場合があります。いただいた同意は、いつでも取り消せます。取り消す前に行った対応には影響しません。下の窓口にご連絡ください。"
     ]
    ],
    [
@@ -65,7 +80,7 @@
    [
     "お問い合わせ窓口",
     [
-     "株式会社飯野（Gluten Free T's Kitchen）\n代表取締役　飯野孝子\n〒135-0034 東京都江東区永代2-35-8\n61@glutenfree.co.jp"
+     "株式会社飯野（Gluten Free T's Kitchen）{{（お店に確認中）}}\n代表取締役　飯野孝子\n〒135-0034 東京都江東区永代2-35-8\n61@glutenfree.co.jp"
     ]
    ]
   ],
@@ -73,63 +88,78 @@
  },
  "en": {
   "h1": "Privacy Policy",
-  "draft": "Draft for the restaurant to review.",
-  "intro": "Iino Corporation (“we”) handles personal information collected through the Gluten Free T's Kitchen website (https://glutenfree.co.jp/, “this site”) as follows.",
+  "draft": "Draft for the restaurant to review. Parts marked “to be confirmed” will be updated.",
+  "intro": "Iino Corporation {{(to be confirmed)}} (“we”) handles personal information collected through the Gluten Free T's Kitchen website and reservations as follows.",
   "s": [
    [
-    "Information we collect",
+    "What we collect and why",
     [
-     "- Information you enter in the contact form (type of inquiry, company name, name, email address, subject and message)",
-     "- How this site is used (pages viewed, date and time, type of device and browser, approximate location and so on, collected using cookies)",
-     "Please include details about allergies or health only as far as needed for your inquiry."
+     "### Inquiries",
+     "- Information: type of inquiry, company name, name, email address, subject and message",
+     "- Purpose: to reply to your inquiry, quote or request, and to contact you about it",
+     "### Reservations",
+     "- Information: name, phone number, email address, reservation details and requests {{(to be confirmed)}}",
+     "- Purpose: to take and manage your reservation, to look after you on the day, and to contact you about it",
+     "### Use of this site",
+     "- Information: pages viewed, date and time, type of device and browser, approximate location, and how you reached us",
+     "- Purpose: to improve this site",
+     "### Server records",
+     "- Information: IP address, date and time, pages viewed and type of browser",
+     "- Purpose: to look into problems and prevent unauthorized access"
     ]
    ],
    [
-    "How we use it",
+    "Allergies and health",
     [
-     "- To answer inquiries, consultations and requests for quotes, and to contact you about them",
-     "- To handle requests for catering and bento, wholesale, media coverage and consulting",
-     "- To understand and improve how this site is used",
-     "- To prevent misuse and spam"
+     "Please tell us about allergies or medical conditions only when we need to know for your inquiry or visit. We use this information to answer your question and prepare your meal, and for nothing else. {{(to be confirmed)}}"
     ]
    ],
    [
-    "Sharing with third parties",
+    "Sharing and service providers",
     [
-     "We do not provide personal information to third parties without your consent, except where permitted by law."
+     "We do not give personal information to third parties without your consent, except where permitted by law. When we ask another company to help run this site, we check that it handles the information properly. {{(to be confirmed)}}"
     ]
    ],
    [
     "External services",
     [
-     "This site uses the following external services. Some information may be handled on their servers, including servers outside Japan.",
-     "- Google Analytics (Google): to understand how the site is used. To opt out, use the Google Analytics Opt-out Browser Add-on provided by Google.",
-     "- Google Fonts (Google): to display text",
-     "- TableCheck: to take reservations. For information entered on the reservation page, please also see TableCheck’s privacy policy.",
-     "- Lolipop! (GMO Pepabo): server for this site and our email",
-     "- Links to Instagram, YouTube and maps: the terms of each service apply once you open them."
+     "Some information may be handled outside Japan, including in the United States.",
+     "- Google Analytics (Google): to understand how this site is used. It uses cookies and sends information such as the pages you view and your type of device. We do not send your name, email address or messages. We aim not to use it for visitors from the EU/EEA, the UK and Switzerland, based on the time zone set on their device. To opt out, use [Google’s opt-out add-on](https://tools.google.com/dlpage/gaoptout?hl=en). [How Google uses data](https://policies.google.com/technologies/partner-sites?hl=en)",
+     "- reCAPTCHA (Google): to protect our contact form from automated spam. It uses a cookie and sends information about your device and how you use the page.",
+     "- TableCheck (TableCheck Inc.): to take reservations. Both TableCheck and our restaurants handle the information you enter. [TableCheck privacy policy](https://www.tablecheck.com/en/policy/privacy)",
+     "- Lolipop! (GMO Pepabo, Inc.): the server for this site and our email.",
+     "We only link to Instagram, YouTube and Google Maps. Nothing is sent to them until you open a link."
     ]
    ],
    [
-    "Storage and security",
+    "Security",
     [
-     "Only the staff in charge handle the information, and we take the measures needed to prevent leaks and loss. We delete inquiries once they are no longer needed."
+     "- Communication with this site is encrypted.",
+     "- Only a limited number of people can sign in to manage this site.",
+     "- How information is handled at the restaurants {{(to be confirmed)}}"
     ]
    ],
    [
-    "Requests to access, correct or delete",
+    "How long we keep it",
     [
-     "To request access to, correction of, suspension of use of or deletion of your information, please contact us at the address below. We will confirm your identity and respond in accordance with the law."
+     "- Inquiry and reservation information {{(to be confirmed)}}",
+     "- Use of this site: 14 months in Google Analytics"
     ]
    ],
    [
-    "If you live in the EU, the UK or similar regions",
+    "Your requests",
     [
-     "We reply to inquiries on the basis of your consent, or because it is necessary to handle your request. You can withdraw your consent at any time. You may request access, correction, deletion, restriction of use or a copy of your data, object to its use, and lodge a complaint with the supervisory authority in your country."
+     "To ask for access to, correction of, deletion of, or an end to the use of your information, contact us at the address below. We will confirm your identity and respond as the law requires."
     ]
    ],
    [
-    "Changes to this policy",
+    "If you live outside Japan",
+    [
+     "Depending on the law where you live, you may also be able to ask us to restrict how we use your information, receive a copy of it, object to its use, or complain to your local authority. You can withdraw your consent at any time; this does not affect what we did before then. Please contact us at the address below."
+    ]
+   ],
+   [
+    "Changes",
     [
      "We will announce any changes on this page."
     ]
@@ -137,7 +167,7 @@
    [
     "Contact",
     [
-     "Iino Corporation (Gluten Free T's Kitchen)\nTakako Iino, CEO\n2-35-8 Eitai, Koto-ku, Tokyo 135-0034, Japan\n61@glutenfree.co.jp"
+     "Iino Corporation (Gluten Free T's Kitchen) {{(to be confirmed)}}\nTakako Iino, CEO\n2-35-8 Eitai, Koto-ku, Tokyo 135-0034, Japan\n61@glutenfree.co.jp"
     ]
    ]
   ],
