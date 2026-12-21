@@ -95,9 +95,6 @@
   var d=document,f=d.querySelector('form.cf7.wc3');if(!f)return;
   var en=(d.documentElement.getAttribute('lang')||'').indexOf('en')===0,L=function(j,e){return en?e:j};
   var body=f.parentNode,steps=d.querySelectorAll('.wc-steps li'),sec=f.closest('section')||body;
-  /* GDPR：開いて読める */
-  var g=f.querySelector('.gdpr-open'),gt=d.getElementById('gdpr-txt');
-  if(g&&gt)g.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var o=gt.hidden;gt.hidden=!o;g.setAttribute('aria-expanded',o?'true':'false')});
   function step(n){[].forEach.call(steps,function(li){var k=+li.getAttribute('data-s');li.classList.toggle('done',k<n);if(k===n)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
     body.setAttribute('data-step',n);var top=sec.getBoundingClientRect().top+window.scrollY-(parseInt(getComputedStyle(d.documentElement).getPropertyValue('--hd-h'))||64)-8;
     if(window.scrollY>top)window.scrollTo({top:top,behavior:'smooth'})}
@@ -118,7 +115,7 @@
     var c=body.querySelector('.wc3-confirm');if(c)c.remove();c=d.createElement('div');c.className='wc3-confirm';
     var h='<h2 tabindex="-1">'+L('入力内容の確認','Review your message')+'</h2><p class="wc3-lead">'+L('以下の内容でよろしければ「送信する」を押してください。','If everything looks right, press “Send”.')+'</p><dl>';
     rows().forEach(function(r){var v=r[1]?r[1].replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]}):'<span class="none">'+L('（未入力）','(not provided)')+'</span>';h+='<dt>'+r[0]+'</dt><dd>'+v+'</dd>'});
-    h+='<dt>GDPR</dt><dd>'+L('同意する','Agreed')+'</dd></dl><p class="wc3-acts"><button type="button" class="btn line wc3-back">'+L('入力画面に戻る','Back to edit')+'</button><button type="button" class="btn wc3-send">'+L('送信する','Send')+'</button></p>';
+    h+='<dt>'+L('プライバシーポリシー','Privacy Policy')+'</dt><dd>'+L('同意する','Agreed')+'</dd></dl><p class="wc3-acts"><button type="button" class="btn line wc3-back">'+L('入力画面に戻る','Back to edit')+'</button><button type="button" class="btn wc3-send">'+L('送信する','Send')+'</button></p>';
     c.innerHTML=h;body.appendChild(c);step(2);c.querySelector('h2').focus({preventScroll:true});
     c.querySelector('.wc3-back').addEventListener('click',function(){c.remove();step(1);f.querySelector('.wc3-next').focus({preventScroll:true})});
     c.querySelector('.wc3-send').addEventListener('click',function(){var b=this;b.disabled=true;b.classList.add('sending');b.firstChild&&(b.textContent=L('送信中…','Sending…'));
