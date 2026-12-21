@@ -17,12 +17,12 @@
   /* 固定ボタン（.fab／コンサルは .cta-float）の出し入れ（4回目）：renew14 の fab-on・warm.js の warm-stop・前の warm-c-stop・メニューのスクロール連動アニメの4つをやめ、
      ここだけで html に wc-fab を付け外しする（CSS は opacity と transform の 200ms。display は切り替えない）。
      - 出す：TOP はヒーローを過ぎたら、ほかのページは最初の画面（画面の高さの半分）を過ぎたら
-     - 隠す：TOP は #stores・商品のボタン・フッターが見えている間。ほかのページは、そのページの予約ボタン・フォーム・卸売の帯とフッターが見えている間
+     - 隠す：TOP は #stores・商品のボタン・フッターが見えている間。ほかのページは、そのページの予約ボタン・フォーム・卸売のボタンとフッターが見えている間
      - 境目で行ったり来たりしないよう、同じ判定が 120ms 続いたときだけ切り替える */
   var page=d.body.getAttribute('data-page'),fab=d.querySelector('body>.fab,body>.cta-float');
   if(fab){
     var isTop=page==='index',hero=d.querySelector('.hero'),
-        stops=[].slice.call(d.querySelectorAll(isTop?'#stores,.shop-act,footer':'.menu-actions,#contact,#wholesale,.cons-hero .cons-cta,footer'));
+        stops=[].slice.call(d.querySelectorAll(isTop?'#stores,.shop-act,footer':'.menu-actions,.pd-ws-btn,#contact,.cons-hero .cons-cta,footer'));
     var on=false,timer=0,raf=0;
     function want(){
       var vh=window.innerHeight,past=isTop&&hero?hero.getBoundingClientRect().bottom<=0:window.scrollY>vh*.5;

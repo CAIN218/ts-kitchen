@@ -1711,7 +1711,7 @@ html[data-warm="c"] .cf7 .wpcf7-response-output.ok:not(#_):not(#_):not(#_){backg
    - ドロワー・PC FV の帯：動きをなめらかに */
 html[data-warm="c"] body[data-page=media] #contact .wrap.narrow:not(#_):not(#_){max-width:calc(1000px + 2*var(--gutter))!important}
 html[data-warm="c"] .wc-steps{list-style:none;margin:0 0 32px;padding:0;display:flex;gap:0;counter-reset:none}
-html[data-warm="c"] .wc-steps li{flex:1 1 0;padding:10px 0 0;border-top:2px solid rgba(28,43,69,.15);color:rgba(28,43,69,.45);font-size:12px;line-height:1.5}
+html[data-warm="c"] .wc-steps li{flex:1 1 0;padding:10px 0 0;border-top:2px solid rgba(28,43,69,.15);color:rgba(28,43,69,.72);font-size:12px;line-height:1.5}
 html[data-warm="c"] .wc-steps li+li{margin-left:8px}
 html[data-warm="c"] .wc-steps li b{display:block;font-family:var(--f-head);font-weight:600;font-size:13px;letter-spacing:.04em}
 html[data-warm="c"] .wc-steps li[aria-current="step"]{color:var(--ink);border-top-color:var(--acc,#C9963E)}
@@ -2274,3 +2274,5 @@ html[data-warm="c"] .cf7 .chk label:not(#_):not(#_):not(#_):not(#_):not(#_):not(
 html[data-warm="c"] .cf7 .chk input:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){flex:none;margin-top:10px!important}
 html[data-warm="c"] .cf7 .chk .pv-link:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline;padding:10px 0;min-height:0}
 html[data-warm="c"] .cf7 .chk span[lang]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){line-height:1.8;padding-top:8px}
+/* スマホ：ほかのページから #contact に来た時、題名がヘッダーに隠れないように（2026-12-21） */
+@media(max-width:767px){html[data-warm="c"] body[data-page="media"] #contact{scroll-margin-top:92px}}@media(max-width:359px){html[data-warm="c"] body[data-page="media"] #contact{scroll-margin-top:124px}}

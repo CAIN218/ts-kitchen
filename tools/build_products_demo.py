@@ -10,15 +10,15 @@ import html as _html
 import phrase, news
 R = pathlib.Path(__file__).resolve().parent.parent
 C = R / "warm-c"
-V = "20261221z"
+V = "20261222b"
 
 # 商品の文章（日本語はお店から届いたもの。書き換えない）
 CONTENT = json.loads((R / "tools" / "products_content.json").read_text(encoding="utf-8"))
 
 NAV = {"ja": ("商品", "会社概要", "卸売・お取り扱い"), "en": ("Products", "About us", "Wholesale")}
 
-# 商品の写真（ファイル, 幅, 高さ）。ホットソースと天ぷら粉はトップと同じ写真。唐揚げ粉・たこ焼き粉はパッケージの画像（日英とも同じ。2026-12-21 yuga）
-PHOTO = {"hotsauce": ("src/images/hotsauce.png", 0, 0), "tempura": ("src/images/tempura-mix.png", 0, 0),
+# 商品の写真（ファイル, 幅, 高さ）。ホットソースと天ぷら粉はトップと同じ写真（天ぷら粉は同じ写真の大きいもの）。唐揚げ粉・たこ焼き粉はパッケージの画像（日英とも同じ。2026-12-21 yuga）
+PHOTO = {"hotsauce": ("src/images/hotsauce.png", 276, 328), "tempura": ("assets/img/products/tempura-bag.webp", 481, 810),
          "karaage": ("assets/img/products/karaage-pack.jpg", 800, 1000), "takoyaki": ("assets/img/products/takoyaki-pack-front.jpg", 800, 1000)}
 
 
@@ -30,20 +30,27 @@ def main_html(lang, up):
     t = (lambda a, b: a if lang == "ja" else b)
     esc = lambda s: _html.escape(s, quote=True)
     ps = lambda c: "".join(f'<p class="pd-tx">{esc(p)}</p>' for p in c["p"])
-    ul = lambda cls, xs: f'<ul class="{cls}">' + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>"
+    # スマホの特徴は2列。半分に入らない長さのものは pd-w で1行使う
+    wide = lambda x: ' class="pd-w"' if len(x) > t(10, 16) else ""
+    ul = lambda cls, xs: f'<ul class="{cls}">' + "".join(f"<li{wide(x)}>{esc(x)}</li>" for x in xs) + "</ul>"
     def slot(k, n):
         f, w, h = PHOTO[k]
         size = f' width="{w}" height="{h}"' if w else ""
         return f'<div class="pd-slot" data-slot="{k}"><img src="{up}{f}" alt="{n}{t("のパッケージ", " package")}"{size} loading="lazy" decoding="async"></div>'
     mix, hot = CONTENT["mix"][lang], CONTENT["hotsauce"][lang]
     lis = "".join(f'<li class="pd-item">{slot(k, n)}<h3 class="pd-name">{n}</h3></li>' for k, n in mix_names(lang))
+    # スマホだけ：冒頭の4商品（画面の端まで。押すとその商品へ）と、画面の下に出しておく卸売のボタン（出し入れは warm-c.js の .fab）
+    form = "../media/?type=wholesale#contact"
+    line = "".join(f'<li><a href="#{"hotsauce" if k == "hotsauce" else "mix"}"><span class="pd-ph is-{k}"><img src="{up}{PHOTO[k][0]}" alt="" width="{PHOTO[k][1]}" height="{PHOTO[k][2]}" decoding="async"></span><span class="pd-cap">{n}</span></a></li>'
+                   for k, n in [*mix_names(lang), ("hotsauce", esc(hot["h"]))])
     return f'''<main id="top" class="pd">
 <section class="pd-fv" aria-labelledby="pd-h1">
   <div class="pd-wrap pd-fv-tx">
     <h1 id="pd-h1" class="pd-h1">{t("お店で買える商品", "Available at Our Restaurants")}</h1>
     <p class="pd-lead">{t("T&#39;sオリジナルの商品です。販売は店頭のみです。", "Original T&#39;s products. Sold at our restaurants only.")}</p>
-    <p class="pd-jump"><a class="pd-b2b" href="#wholesale">{t("卸売をご希望の事業者様へ", "For wholesale inquiries")}</a></p>
+    <p class="pd-jump"><a class="pd-b2b" href="#wholesale">{t("卸売をご希望の事業者様へ", "For wholesale inquiries")}</a><a class="pd-ws-btn pd-sp" href="{form}">{t("卸売のお問い合わせ", "Wholesale inquiries")}</a></p>
   </div>
+  <ul class="pd-line pd-sp">{line}</ul>
 </section>
 <section class="pd-mix" id="mix" aria-labelledby="pd-mix-h"><div class="pd-wrap">
   <div class="pd-mix-in">
@@ -68,10 +75,11 @@ def main_html(lang, up):
 <section class="pd-ws" id="wholesale" aria-labelledby="pd-ws-h"><div class="pd-wrap">
   <div class="pd-ws-tx"><h2 class="pd-ws-h" id="pd-ws-h">{t("お取り扱いをご希望の事業者様へ", "For businesses interested in stocking T&#39;s products")}</h2>
   <p class="pd-ws-p">{t("T&#39;sの商品を取り扱いたい事業者様を募集しています。", "We are looking for businesses who would like to carry T&#39;s products.")}</p>
-  <a class="pd-ws-btn" href="../media/?type=wholesale#contact">{t("卸売のお問い合わせ", "Wholesale inquiries")}</a></div>
+  <a class="pd-ws-btn" href="{form}">{t("卸売のお問い合わせ", "Wholesale inquiries")}</a></div>
   <div class="pd-ws-ph" aria-hidden="true">{"".join(f'<img src="{up}{PHOTO[k][0]}" alt="" loading="lazy" decoding="async">' for k in ("tempura", "karaage", "takoyaki", "hotsauce"))}</div>
 </div></section>
-</main>'''
+</main>
+<a class="fab pd-fab" href="{form}"><span lang="{lang}">{t("卸売のお問い合わせ", "Wholesale inquiries")}</span></a>'''
 
 HEAD_JS = ('<script>document.documentElement.setAttribute("data-bg","b")</script>')
 
