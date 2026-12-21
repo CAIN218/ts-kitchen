@@ -17,12 +17,12 @@
   /* 固定ボタン（.fab／コンサルは .cta-float）の出し入れ（4回目）：renew14 の fab-on・warm.js の warm-stop・前の warm-c-stop・メニューのスクロール連動アニメの4つをやめ、
      ここだけで html に wc-fab を付け外しする（CSS は opacity と transform の 200ms。display は切り替えない）。
      - 出す：TOP はヒーローを過ぎたら、ほかのページは最初の画面（画面の高さの半分）を過ぎたら
-     - 隠す：TOP は #stores とフッターが見えている間。ほかのページは、そのページの予約ボタン・フォームとフッターが見えている間
+     - 隠す：TOP は #stores・商品のボタン・フッターが見えている間。ほかのページは、そのページの予約ボタン・フォーム・卸売の帯とフッターが見えている間
      - 境目で行ったり来たりしないよう、同じ判定が 120ms 続いたときだけ切り替える */
   var page=d.body.getAttribute('data-page'),fab=d.querySelector('body>.fab,body>.cta-float');
   if(fab){
     var isTop=page==='index',hero=d.querySelector('.hero'),
-        stops=[].slice.call(d.querySelectorAll(isTop?'#stores,footer':'.menu-actions,#contact,.cons-hero .cons-cta,footer'));
+        stops=[].slice.call(d.querySelectorAll(isTop?'#stores,.shop-act,footer':'.menu-actions,#contact,#wholesale,.cons-hero .cons-cta,footer'));
     var on=false,timer=0,raf=0;
     function want(){
       var vh=window.innerHeight,past=isTop&&hero?hero.getBoundingClientRect().bottom<=0:window.scrollY>vh*.5;
@@ -133,13 +133,13 @@
   var im=document.querySelector('.fvx-band img'),ps=[];if(im&&im.decode)ps.push(im.decode().catch(function(){}));if(document.fonts&&document.fonts.ready)ps.push(document.fonts.ready);
   Promise.all(ps).then(go);setTimeout(go,1200);
   /* 2026-12-21（yuga「ちょっと動かしたらアニメーションが終わって、ご予約や上のタブを出してほしい」）：
-     スクロール・スワイプ・ホイール・キー操作があったら、待ち時間を飛ばして帯とヘッダーをすぐ（約0.5秒で）出す。スクロールは止めない。
-     写真・帯・ヘッダーは同じ動き方でそろえてあるので、3つとも同じ速さ（3倍）にする（ずれると写真の外が見える） */
+     スクロール・スワイプ・ホイール・キー操作があったら、待ち時間を飛ばして帯とヘッダーをすぐ（約0.4秒で）出す。スクロールは止めない。
+     写真の拡大は速めない（急に縮んで「がくん」と見えるため）。帯とヘッダーだけ2倍の速さにする */
   var ev=['scroll','wheel','touchmove','keydown'],hurry=function(){
     ev.forEach(function(n){removeEventListener(n,hurry)});done=true;r.classList.remove('fv-wait');
     if(!document.getAnimations)return;
-    document.getAnimations().forEach(function(a){if(!/^wc-fv9-(up|down|zoom)$/.test(a.animationName||'')||a.playState==='finished')return;
-      var t=a.effect.getTiming();if((a.currentTime||0)<t.delay)a.currentTime=t.delay;if(a.updatePlaybackRate)a.updatePlaybackRate(3)})};
+    document.getAnimations().forEach(function(a){if(!/^wc-fv8-(up|down)$/.test(a.animationName||'')||a.playState==='finished')return;
+      var t=a.effect.getTiming();if((a.currentTime||0)<t.delay)a.currentTime=t.delay;if(a.updatePlaybackRate)a.updatePlaybackRate(2)})};
   ev.forEach(function(n){addEventListener(n,hurry,{passive:true})})})();
 
 /* 16回目（yuga 2026-11-25「受賞歴のアニメーションの線がない」）：renew14.js は最初の年表（沿革）だけに線を引く。2つ目以降（会社概要の受賞歴）にも同じ線と表示の流れを付ける */

@@ -2139,8 +2139,8 @@ html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){disp
   html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) ul{list-style:none;margin:0;padding:0}
   html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-list{padding:12px 28px 8px}
   html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) li{margin:0;padding:0}
-  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-list>li>a{display:flex;align-items:center;min-height:52px;padding:0;border:0!important;background:none!important;font-family:var(--f-head);font-size:21px;font-weight:500;line-height:1.4;letter-spacing:.04em;color:#fffaf2!important;text-decoration:none}
-  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-list ul{padding:0 0 8px 2px}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-list>li>a{display:flex;align-items:center;min-height:46px;padding:0;border:0!important;background:none!important;font-family:var(--f-head);font-size:21px;font-weight:500;line-height:1.4;letter-spacing:.04em;color:#fffaf2!important;text-decoration:none}
+  html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-list ul{padding:0 0 2px 2px}
   html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-list ul a{display:flex;align-items:center;gap:10px;min-height:44px;font-family:var(--f-body);font-size:15px;font-weight:500;color:var(--olive-ink)!important;text-decoration:none}
   html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-list ul a::before{content:"";width:8px;height:2px;background:var(--acc-text-on-navy)}
   html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .dw-list a[aria-current]{color:var(--acc-text-on-navy)!important}
@@ -2157,34 +2157,15 @@ html[data-warm="c"] .drawer:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){disp
 
 
 /* ═════════ 2026-12-21（yuga）見直し ═════════ */
-/* 濃いクリームは少し明るく。トップの並び：お知らせ＝クリーム、レストラン紹介＋受賞＝濃いクリーム、店舗＝クリーム、ケータリング＝紺、商品・SNS＝クリーム、コンサル＝濃いクリーム */
+/* 濃いクリームは少し明るく。トップの並び：お知らせ＝クリーム、レストラン紹介＋受賞＝濃いクリーム、店舗・ケータリング＝クリーム、商品＝濃いクリーム、SNS＝クリーム、コンサル＝濃いクリーム（紺の帯は使わない） */
 html[data-warm="c"][data-bg="b"]{--kinari:#EADFC8}
 html[data-warm="c"] body[data-page=index] main>.blk:has(>.about):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"] body[data-page=index] main>.awards-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--kinari)!important}
-html[data-warm="c"] body[data-page=index] #catering:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--navy)!important}
-html[data-warm="c"] body[data-page=index] #catering :is(h2,h3,p,li,span,a:not(.btn)):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:var(--olive-ink)!important}
-html[data-warm="c"] body[data-page=index] #catering .btn:not(.line) span:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:var(--acc-ink)!important}
-html[data-warm="c"] body[data-page=index] #catering .mail a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){text-decoration:underline;text-underline-offset:4px}
-html[data-warm="c"] body[data-page=index] #catering a:focus-visible:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){outline:2px solid var(--acc-text-on-navy)!important;outline-offset:3px}
+html[data-warm="c"] body[data-page=index] #catering:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--paper)!important}
 /* 会社概要：理念とビジョンを1つの帯にまとめ、数字から下は同じ地に */
 html[data-warm="c"] body[data-page=about] .philosophy+.blk:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--kinari)!important;padding-top:0!important}
 html[data-warm="c"] body[data-page=about] :is(.numbers,.biz-sec):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--paper)!important}
 html[data-warm="c"] body[data-page=about] main .policy:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:none!important;padding:0!important}
 @media(min-width:768px){html[data-warm="c"] body[data-page=about] .numbers .nums:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:1296px!important;margin:0 auto!important;grid-template-columns:repeat(2,max-content)!important;gap:0 96px!important;justify-content:start!important}html[data-warm="c"] body[data-page=about] .numbers .nums>div:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){text-align:left!important;padding-left:0!important}html[data-warm="c"] body[data-page=about] .motto:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:16em!important}}
-
-/* トップ（2026-12-21 yuga）：形は「画面いっぱいの写真 → 帯とヘッダーが出る」のまま。写真は寄った所から始まり、見える範囲に料理がいちばん多く入る所まで引く。
-   引き終わりの大きさ＝ヘッダーと帯の間（--vh）をちょうど覆う大きさ。写真・帯・ヘッダーは同じ動き方で同時に動くので、途中で写真の外が見えない */
-html[data-warm="c"][data-fv="8"]{--pn:150px;--ra:.6441;--vh:calc(100svh - var(--hd-h,64px) - var(--pn))}
-html[data-warm="c"][data-fv="8"] .hero .fvx-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){overflow:hidden;height:100svh!important}
-html[data-warm="c"][data-fv="8"] .hero .fvx-band img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:absolute!important;inset:auto!important;left:50%!important;top:calc(var(--hd-h,64px) + var(--vh)/2)!important;width:max(100vw,calc(var(--vh)*var(--ra)))!important;height:auto!important;max-width:none!important;margin:0!important;translate:-50% -50%;animation:wc-fv9-zoom 1.6s cubic-bezier(.45,0,.15,1) .4s both!important}
-html[data-warm="c"][data-fv="8"] .hero .fv8-panel:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){animation:wc-fv9-up 1.6s cubic-bezier(.45,0,.15,1) .4s both!important}
-html[data-warm="c"][data-fv="8"]:has(body[data-page="index"]) .hd:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){animation:wc-fv9-down 1.6s cubic-bezier(.45,0,.15,1) .4s both!important}
-html[data-warm="c"][data-fv="8"].fv-wait .hero :is(.fv8-panel,.fvx-band img):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"][data-fv="8"].fv-wait:has(body[data-page="index"]) .hd:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){animation-play-state:paused!important}
-@keyframes wc-fv9-zoom{from{transform:scale(1.65)}to{transform:scale(1)}}
-@keyframes wc-fv9-up{from{transform:translate3d(0,var(--pn),0)}to{transform:none}}
-@keyframes wc-fv9-down{from{transform:translate3d(0,-100%,0)}to{transform:none}}
-@media(max-width:767px){html[data-warm="c"][data-fv="8"][lang="en"]{--pn:140px}}
-@media(min-width:768px){html[data-warm="c"][data-fv="8"]{--pn:172px;--ra:1.5524}}
-@media(prefers-reduced-motion:reduce){html[data-warm="c"][data-fv="8"] .hero :is(.fv8-panel,.fvx-band img):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"][data-fv="8"]:has(body[data-page="index"]) .hd:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){animation:none!important}}
 
 /* トップの余白：色が変わる所の内側は PC 88px・スマホ 56px。受賞の帯は「私たちのレストランについて」に近づける */
 html[data-warm="c"] body[data-page=index]{--in:56px}
@@ -2244,3 +2225,35 @@ html[data-warm="c"] body[data-page=consulting] .founder .profile:not(#_):not(#_)
   html[data-warm="c"] body[data-page=consulting] .founder .profile>div>.quote:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-column:1;grid-row:1/8;margin-top:0!important}
   html[data-warm="c"][lang="ja"] body[data-page=consulting] .founder .quote:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){word-break:keep-all;overflow-wrap:anywhere}
 }
+
+/* トップの商品（2026-12-21 yuga「商品ページへ行くまでをもっとわかりやすく。卸売の人が導線を引きやすいように」）：
+   SNS と並べるのをやめて、4つの商品を見せる全幅の章に。その下に「商品を見る」と、事業者向けの入口を並べる */
+html[data-warm="c"] .shop-top:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--kinari)!important;padding:var(--in) 0!important}
+html[data-warm="c"] .shop-top .shop-in:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:1296px;margin:0 auto;padding:0 var(--gutter);box-sizing:border-box}
+html[data-warm="c"] .shop-top h2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:var(--h2)!important;margin:0 0 12px!important}
+html[data-warm="c"] .shop-top p:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0!important;font-size:15px;line-height:1.9;color:var(--ink)!important}
+html[data-warm="c"] .shop-top .shop-list:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){list-style:none;margin:32px 0 36px!important;padding:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
+html[data-warm="c"] .shop-top .shop-list li:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0!important;padding:0!important}
+html[data-warm="c"] .shop-top .shop-list a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;color:var(--ink)!important;text-decoration:none}
+html[data-warm="c"] .shop-top .shop-list img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;width:100%;height:clamp(150px,44vw,190px);object-fit:contain;object-position:50% 100%;border-radius:0!important}
+html[data-warm="c"] .shop-top .shop-list span:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;margin-top:14px;text-align:center;font-family:var(--f-head);font-size:16px;line-height:1.5;color:var(--ink)!important}
+html[data-warm="c"] .shop-top :is(.shop-go,.shop-ws-go):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:52px;padding:8px 32px;border-radius:999px!important;font-size:16px;font-weight:700;line-height:1.4;text-align:center;text-decoration:none}
+html[data-warm="c"] .shop-top .shop-go:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--acc)!important;color:var(--acc-ink)!important}
+html[data-warm="c"] .shop-top .shop-ws-go:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){border:1px solid var(--ink);color:var(--ink)!important;font-weight:600}
+html[data-warm="c"] .shop-top .shop-ws:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:40px}
+html[data-warm="c"] .shop-top .shop-ws p:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0 0 14px!important}
+html[data-warm="c"] .shop-top a:focus-visible:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){outline:2px solid var(--ink)!important;outline-offset:3px}
+@media(hover:hover){
+  html[data-warm="c"] .shop-top .shop-list a:hover span:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){text-decoration:underline;text-underline-offset:5px}
+  html[data-warm="c"] .shop-top .shop-go:hover:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--acc-hover)!important}
+  html[data-warm="c"] .shop-top .shop-ws-go:hover:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--ink);color:#fffaf2!important}
+}
+@media(min-width:768px){
+  html[data-warm="c"] .shop-top .shop-list:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,3vw,48px);margin:48px 0 56px!important}
+  html[data-warm="c"] .shop-top .shop-list img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){height:clamp(170px,19vw,270px)}
+  html[data-warm="c"] .shop-top .shop-act:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
+  html[data-warm="c"] .shop-top .shop-go:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){min-width:220px}
+  html[data-warm="c"] .shop-top .shop-ws:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0;display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap}
+  html[data-warm="c"] .shop-top .shop-ws p:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0!important}
+}
+html[data-warm="c"] body[data-page=index] main>.shop-sns:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block!important}

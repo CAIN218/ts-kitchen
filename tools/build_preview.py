@@ -31,7 +31,7 @@ def sub1(pat, rep, s, **kw):
     assert c == 1, pat
     return n
 
-WARM_V = '20261221t'
+WARM_V = '20261221u'
 WARM_NAME = {'a': ('白い食卓', 'Light'), 'b': ('黒板と赤い扉', 'Chalkboard'), 'c': ('紺の誌面', 'Navy')}
 def warm(x, look, name, lang, up, rel):
     """Warm Editorial のデモ用。文言は変えず、上乗せCSS・data属性・デモの切り替え（フッター最下部）だけを足す。
@@ -175,7 +175,7 @@ def warm_c_html(x, name, lang, up, rel):
         # 認証の文は、すぐ下の about の lead（既存の文）と同じもの
         cert = ('アジアで初めて、グルテンフリーの認証を取得したレストランです。' if ja
                 else 'We were the first restaurant in Asia to receive gluten-free certification.')
-        fvx = (f'<div class="fvx fvx-band"><picture><source media="(max-width:767px)" srcset="{up}assets/img/fv/food-sp-1080.webp 1080w, {up}assets/img/fv/food-sp-1649.webp 1649w" sizes="100vw" width="1649" height="2560"><img src="{up}assets/img/fv/food-2560.webp" srcset="{up}assets/img/fv/food-1600.webp 1600w, {up}assets/img/fv/food-2560.webp 2560w" sizes="(min-width:1200px) 75vw, 100vw" alt="" width="2560" height="1649" loading="eager" fetchpriority="high" decoding="async"></picture></div>'
+        fvx = (f'<div class="fvx fvx-band"><picture><source media="(max-width:767px)" srcset="{up}assets/img/fv/food-sp-1080.webp 1080w, {up}assets/img/fv/food-sp-1649.webp 1649w" sizes="max(100vw, 58vh)" width="1649" height="2560"><img src="{up}assets/img/fv/food-2560.webp" srcset="{up}assets/img/fv/food-1600.webp 1600w, {up}assets/img/fv/food-2560.webp 2560w" sizes="max(100vw, 140vh)" alt="" width="2560" height="1649" loading="eager" fetchpriority="high" decoding="async"></picture></div>'
                f'<img class="fvx fvx-har" src="{up}src/images/harajuku.jpg" alt="" width="1448" height="1086" loading="eager" decoding="async">'
                f'<p class="fvx fvx-cert"><img class="fvx-mark" src="{up}src/images/award-gig.png" alt="Validated Gluten Free Safe Spot" width="320" height="320" loading="eager" decoding="async">'
                f'<span class="fvx-cert-t"><span lang="{lang}">{cert}</span></span></p>')
