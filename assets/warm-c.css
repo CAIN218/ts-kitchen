@@ -1926,7 +1926,7 @@ html[data-warm="c"] .wc-zoom .wz-bar:not(#_){border-radius:999px!important;posit
 html[data-warm="c"] .wc-zoom .wz-bar button:not(#_){border-radius:999px!important;min-width:48px;height:48px;padding:0 14px;border:0;border-radius:999px!important;background:none;color:#F2EADB;font-size:20px;cursor:pointer;font-family:inherit}
 html[data-warm="c"] .wc-zoom .wz-bar .wz-fit{font-size:14px;letter-spacing:.06em}
 html[data-warm="c"] .wc-zoom .wz-bar button:hover,html[data-warm="c"] .wc-zoom .wz-close:hover{background:rgba(242,234,219,.16)}
-html[data-warm="c"] .wc-zoom :focus-visible{outline:2px solid #C9963E;outline-offset:2px}
+html[data-warm="c"] .wc-zoom :focus-visible:not(#_){outline:2px solid #C9963E!important;outline-offset:2px!important}
 html[data-warm="c"] .wc-zoom .wz-hint{position:absolute;top:calc(24px + env(safe-area-inset-top));left:16px;right:72px;margin:0;color:rgba(242,234,219,.8);font-size:13px;transition:opacity .4s}
 html[data-warm="c"] .wc-zoom.hint-off .wz-hint{opacity:0}
 html[data-warm="c"] #menuLink{position:relative;display:block}

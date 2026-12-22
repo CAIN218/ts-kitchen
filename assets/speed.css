@@ -12,5 +12,5 @@ html:not(.js):not(#_) .car-s:has(img[data-src]){display:none!important}
 @media (scripting:none){
   html:not(.js):not(#_):not(#_) .car-s:has(img[data-src]){display:block!important}
   html:not(.js):not(#_) .car-s img[data-src]{display:none!important}
-  html:not(.js):not(#_):not(#_) .wc-car .car-track{overflow-x:auto!important}
+  html:not(.js):not(#_):not(#_) .wc-car .car-track{overflow-x:auto!important;touch-action:auto!important}
 }
