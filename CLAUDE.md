@@ -42,14 +42,14 @@ codex exec --sandbox read-only "このリポジトリの現在のブランチを
 ## ビルドの順番
 ```
 python3 -m pip install -r tools/requirements.txt   # 初回だけ（日本語の改行位置を決める BudouX）
-python3 tools/build_preview.py          # src/ → warm-c/ （日本語 warm-c/、英語 warm-c/en/）
+python3 tools/build_preview.py          # src/ → base/ （日本語 base/、英語 base/en/。材料）
 python3 tools/build_products_demo.py    # 商品ページ。2回実行する（ナビに「商品」を入れるため）
 python3 tools/build_wp.py               # src/ → wp/ （WordPress に貼る断片）
 node tools/shots.js --pages index,menu --widths 375,390 --langs ja,en --out .shots/qa   # 撮影（Playwright）
 ```
-- トップの完成候補（`warm-c/demo.html` 日英）の公開用ファイル `assets/pub/` は、`build_products_demo.py` の中で自動で作られる（写真・文字が変わった時は Playwright と fonttools を使う）。仕組みと更新の手順は `docs/BUILD.md`、公開前の確認は `docs/RELEASE_CHECKLIST.md`。
-- **確認用のデモ `demo/`（日本語）・`demo/en/`（英語）** は、上の3つのあとに `python3 tools/build_demo.py` を1回動かして作る（`warm-c/` を材料に読むだけで、書き換えない）。新しい見た目と動きは `assets/demo/`、まとめたファイルは `assets/pub-demo/`、文章の直しは `tools/demo_text.py`。**お店に見せている `warm-c/` に影響する共通ファイル（`src/`、`assets/*.css`・`*.js`）を変える時は、実装前に yuga に報告する**（2026-12-22）。
-- 順番を逆にすると商品ページ・ナビの「商品」が消える。生成物（`warm-c/`、`wp/`）は手で直さず、元（`src/`、`assets/`、`tools/`）を直して作り直す。
+- トップの完成候補（`base/demo.html` 日英）の公開用ファイル `assets/pub/` は、`build_products_demo.py` の中で自動で作られる（写真・文字が変わった時は Playwright と fonttools を使う）。仕組みと更新の手順は `docs/BUILD.md`、公開前の確認は `docs/RELEASE_CHECKLIST.md`。
+- **確認用のデモ `demo/`（日本語）・`demo/en/`（英語）** は、上の3つのあとに `python3 tools/build_demo.py` を1回動かして作る（`base/` を材料に読むだけで、書き換えない）。新しい見た目と動きは `assets/demo/`、まとめたファイルは `assets/pub-demo/`、文章の直しは `tools/demo_text.py`。**お店（たかちゃん）に見せているページ `warm-c/`（英語 `warm-c/en/`）は、`python3 tools/share.py` で `demo/` と同じ内容にする。動かすのは yuga の OK が出た時だけ**（`demo/` を作り直しても `warm-c/` は変わらない。CSS・JS・メニュー画像も写しの `assets/pub-share/` を使う。2026-12-23）。写真（`assets/img/`・`src/images/`・`assets/pub/img/`）は両方で同じファイルを使うので、差し替える時は先に yuga に報告する。
+- 順番を逆にすると商品ページ・ナビの「商品」が消える。生成物（`base/`、`demo/`、`warm-c/`、`wp/`）は手で直さず、元（`src/`、`assets/`、`tools/`）を直して作り直す。
 - Windows では `python3` が `python` / `py` の場合がある。
 
 ## WordPress に反映するときの落とし穴
@@ -60,8 +60,9 @@ node tools/shots.js --pages index,menu --widths 375,390 --langs ja,en --out .sho
 
 ## リポジトリ
 - `src/`：本番（WordPress）用の元データ。`tools/build_wp.py` で `wp/` を作る。
-- `warm-c/`：採用デザイン（紺の誌面）のデモ（日本語 `warm-c/`、英語 `warm-c/en/`）。`python3 tools/build_preview.py` のあと `python3 tools/build_products_demo.py` を2回で `src/` から作り直す。共通のCSS・JSは `assets/`。（`split/` は 2026-11-29 に廃止）
-- 生成されたHTML（`warm-c/`、`wp/`）は手で直さず、元を直して作り直す。
+- `warm-c/`：お店に見せているページ（`demo/` の写し。`tools/share.py`）。`demo/`：確認用デモ。
+- `base/`：採用デザイン（紺の誌面）の材料（日本語 `base/`、英語 `base/en/`。2026-12-23 に `warm-c/` から移した）。`python3 tools/build_preview.py` のあと `python3 tools/build_products_demo.py` を2回で `src/` から作り直す。共通のCSS・JSは `assets/`。（`split/` は 2026-11-29 に廃止）
+- 生成されたHTML（`base/`、`demo/`、`warm-c/`、`wp/`）は手で直さず、元を直して作り直す。
 
 ## 守ること
 - 公開中サイトの文章・数字・名前・アレルギー表記・画像は変えない。食い違いは「要確認事項」として報告する。

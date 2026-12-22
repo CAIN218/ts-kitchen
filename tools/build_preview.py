@@ -1,4 +1,4 @@
-"""src/ の5ページから、デモ warm-c/（日本語 / 、英語 /en/）を作る（split/ は 2026-11-29 に廃止）。
+"""src/ の5ページから、デモ base/（日本語 / 、英語 /en/）を作る（split/ は 2026-11-29 に廃止）。
 読み込むCSS・JS（renew〜renew14 の改修分）はすべて assets/ の中にある。ほかのデモは 2026-11-22 yuga の指示で削除（git の履歴から戻せる）。
 本文・リンク・フォームの送信先は元ページのまま。"""
 import re, pathlib, os, sys
@@ -61,7 +61,7 @@ def warm(x, look, name, lang, up, rel):
           + ' / '.join(
               (f'<b aria-current="true">{lab}</b>' if k == look else f'<a href="{up}{d}/{cur_path(name, lang)}">{lab}</a>')
               for k, d, lab in (('split', 'split', '今のデザイン' if lang == 'ja' else 'Current'),
-                                ('c', 'warm-c', 'C ' + WARM_NAME['c'][0 if lang == 'ja' else 1])))
+                                ('c', 'base', 'C ' + WARM_NAME['c'][0 if lang == 'ja' else 1])))
           + '</p>')
     if look == 'c':
         # 16回目（yuga 2026-11-25「開発者用のデザイン選択など消して」）：案Cでは切り替えの行を出さない
@@ -300,7 +300,7 @@ for name in PAGES:
     h = h.replace('</body>', '<script src="form.js?v=' + V + '"></script></body>', 1)
     # ── 日本語・英語を別URLに分けた版（split/）：/ と /en/ の2系統。公開サイトと同じ並びのフォルダで、リンクは相対パス ──
     #    Warm Editorial のデモ（warm-a/ 白い食卓、warm-b/ 黒板と赤い扉、warm-c/ 紺の誌面）も、同じページに上乗せCSSとHTML変換（warm()）を足して作る（2026-11-24。yuga が選ぶまで src/ には入れない）
-    for out, look in (('warm-c', 'c'),):  # 2026-11-29 yuga「いらないページ消しちゃって」「splitも」：案A・案B・split/ のプレビューは作らない（warm-c だけ）  # 2026-11-29 yuga「いらないページ消しちゃって」：使わなくなった案A（warm-a）・案B（warm-b）は作らない
+    for out, look in (('base', 'c'),):  # 2026-11-29 yuga「いらないページ消しちゃって」「splitも」：案A・案B・split/ のプレビューは作らない（warm-c だけ）  # 2026-11-29 yuga「いらないページ消しちゃって」：使わなくなった案A（warm-a）・案B（warm-b）は作らない
         for lang in ('ja', 'en'):
             d = root/out/(('en'/pathlib.Path(LS.SLUG[name])) if lang == 'en' else pathlib.Path(LS.SLUG[name]))
             def rel(page, l, _d=d, _o=out):

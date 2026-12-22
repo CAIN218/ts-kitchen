@@ -28,7 +28,7 @@ def get(url, path):
     return path
 
 def used():
-    t = "".join(re.sub(r"<style.*?</style>|<[^>]+>", " ", p.read_text(encoding="utf-8"), flags=re.S) for p in (R / "warm-c").rglob("*.html"))
+    t = "".join(re.sub(r"<style.*?</style>|<[^>]+>", " ", p.read_text(encoding="utf-8"), flags=re.S) for p in (R / "base").rglob("*.html"))
     t += (R / "assets" / "warm-c.js").read_text(encoding="utf-8")
     kana = "".join(map(chr, [*range(0x20, 0x7F), *range(0x3000, 0x3030), *range(0x3041, 0x3100), *range(0xFF01, 0xFF5F)]))
     return {ord(c) for c in unescape(t) + kana if ord(c) >= 0x20}
