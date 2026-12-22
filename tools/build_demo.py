@@ -3,9 +3,9 @@
 - 新しい見た目と動きは assets/demo/ だけに書く（assets/warm-c.css などの共通のファイルは、お店に見せているページにも効くので触らない）
 - 最後に、トップと同じやり方（tools/build_public.py）で CSS・JS・フォントをまとめる → assets/pub-demo/
 warm-c/ を作り直した後に、これだけを1回動かす： python tools/build_demo.py（warm-c/ には何も書かない）"""
-import json, os, re, shutil, subprocess, sys
+import json, os, posixpath, re, shutil, subprocess, sys
 from pathlib import Path
-import build_public as bp, menu_layout as ml, phrase, top_new
+import build_public as bp, demo_text, phrase, top_new
 
 R = Path(__file__).resolve().parent.parent
 C, D, P = R / "warm-c", R / "demo", R / "assets" / "pub-demo"
@@ -18,8 +18,20 @@ def sub(pat, rep, x, n=1):
 
 # ---------- 共通のヘッダー・フッター ----------
 STORES = [("harajuku", "原宿店", "Harajuku", "glutenfree-harajuku"), ("roppongi", "六本木店", "Roppongi", "glutenfree"), ("ueno", "上野広小路店", "Ueno-Hirokoji", "glutenfree-uenohirokoji")]
-FT = [[("menu/", "メニュー", "Menu"), ("products/", "商品", "Products"), ("#catering", "ケータリング・お弁当", "Catering &amp; Bento"), ("news/", "お知らせ", "News")],
-      [("about/", "会社概要", "About us"), ("consulting/", "コンサルティング", "Consulting"), ("products/#wholesale", "卸売・お取り扱い", "Wholesale"), ("media/", "お問い合わせ", "Contact")]]
+# 用途ごとに2列：お食事・来店 ／ 商品・サービス・会社（2026-12-22 yuga「最終改善」の1）。None は3店舗
+FT = [[("menu/", "メニュー", "Menu"), ("#stores", "店舗・営業時間", "Locations &amp; Hours"), None, ("news/", "お知らせ", "News")],
+      [("products/", "商品", "Products"), ("#catering", "ケータリング・お弁当", "Catering &amp; Bento"), ("consulting/", "コンサルティング", "Consulting"), ("about/", "会社概要", "About us"), ("media/", "お問い合わせ", "Contact")]]
+# ナビの順番（同じく2）：来店のお客様に関わるものを先に
+NAV = ["menu/", "#stores", "products/", "consulting/", "about/", "media/"]
+DRAWER = ["./", "menu/", "#stores", "products/", "#catering", "consulting/", "about/", "news/", "media/"]
+
+def reorder(html, items, order, page, what):
+    """リンクの並び順だけを変える（中身はそのまま）。items = html の中の、1つずつのリンク"""
+    def dest(it):   # サイトのトップから見た場所にそろえる（表示中のページ自身へのリンクは ./ になっている）
+        path, _, h = re.search(r'href="([^"]*)"', it).group(1).partition("#"); path = posixpath.normpath(posixpath.join(page, path)); return "#" + h if h else "./" if path == "." else path + "/"
+    by = {dest(i): i for i in items}
+    must(len(by) == len(items) and set(by) == set(order), f"{what}の項目 {sorted(by)}")
+    a = html.index(items[0]); z = html.index(items[-1]) + len(items[-1]); return html[:a] + "".join(by[k] for k in order) + html[z:]
 
 def common(x, lang, page, up):
     """up = サイトのトップまでの戻り方（トップは ""）"""
@@ -35,63 +47,36 @@ def common(x, lang, page, up):
     sns = re.findall(r'<a class="sns[^"]*" href="([^"]+)" aria-label="([^"]+)"[^>]*>(<svg.*?</svg>)</a>', x[a:z], re.S); must(len(sns) == 2, "SNS")
     x = x[:a] + '<div class="tools">\n      ' + x[z:]
     x = x.replace('<nav class="nav">', f'<nav class="nav" aria-label="{T("サイト内", "Main")}">', 1)
-    # フッター B案：店名を残し、住所・電話は店舗情報（トップの #store-…）へ
+    def nav(m): h = m.group(0); return reorder(h, re.findall(r"<a .*?</a>", h, re.S), NAV, page, "ヘッダー")
+    x = sub(r'<nav class="nav".*?</nav>', nav, x)
+    def drawer(m): h = m.group(1); return reorder(h, re.findall(r"<li>(?:(?!<ul>|</li>).)*(?:<ul>.*?</ul>)?</li>", h, re.S), DRAWER, page, "スマホのメニュー") + "</ul></nav>"
+    x = sub(r'(<ul class="dw-list">.*?)</ul></nav>', drawer, x)
+    # フッター：左にロゴと SNS、中央と右に用途別のリンク、最下部に著作権表示と規約。住所・電話・時間は店舗情報（トップの #store-…）へ
     here = page + "/" if page else ""
     def a_(to, ja, en, cls=""):
         cur = ' aria-current="page"' if to == here and page else ""
         return f'<a{cls} href="{(up + to) or "./"}"{cur}>{T(ja, en)}</a>'
-    ul = lambda xs: "<ul>" + "".join(f"<li>{a_(*k)}</li>" for k in xs) + "</ul>"
+    ul = lambda xs, c="": f"<ul{c}>" + "".join(f"<li>{a_(*k)}</li>" for k in xs) + "</ul>"
+    shops = ul([(f"#store-{k}", ja, en) for k, ja, en, _ in STORES], ' class="fx-sh"')
+    links = lambda xs: ul([k for k in xs if k]).replace("</a></li><li>" + a_(*xs[3]), "</a>" + shops + "</li><li>" + a_(*xs[3])) if None in xs else ul(xs)
     copy = re.search(r'<div class="copy">(.*?)</div>', x[x.index("<footer>"):], re.S).group(1)
     logo = re.search(r'<img class="ft-logo" src="([^"]+)"', x).group(1)
     ft = (f'<footer class="fx"><div class="fx-in"><div class="fx-top"><a class="fx-logo" href="{up or "./"}"><img src="{logo}" alt="" width="52" height="52">Gluten Free T&#39;s Kitchen</a>'
-          '<div class="fx-sns">' + "".join(f'<a href="{h}" aria-label="{n}" target="_blank" rel="noopener">{s}</a>' for h, n, s in sns) + "</div></div>"
-          f'<div class="fx-st">{a_("#stores", "店舗・営業時間", "Locations &amp; Hours", " class=fx-h")}' + ul([(f"#store-{k}", ja, en) for k, ja, en, _ in STORES]) + "</div>"
-          f'<nav class="fx-ln" aria-label="{T("サイト内リンク", "Site links")}">{ul(FT[0])}{ul(FT[1])}</nav>'
-          f'<div class="fx-bt"><p>{copy}</p>{a_("privacy/", "プライバシーポリシー", "Privacy Policy")}</div></div></footer>').replace(" class=fx-h", ' class="fx-h"')
+          '<div class="fx-sns">' + "".join(f'<a href="{h}" target="_blank" rel="noopener">{s}<span>{n}</span></a>' for h, n, s in sns) + "</div></div>"
+          f'<nav class="fx-ln" aria-label="{T("サイト内リンク", "Site links")}">{links(FT[0])}{links(FT[1])}</nav>'
+          f'<div class="fx-bt"><p>{copy}</p>{a_("privacy/", "プライバシーポリシー", "Privacy Policy")}</div></div></footer>')
     return sub(r"<footer>.*?</footer>", ft, x)
 
 # ---------- メニュー ----------
 CAT = {"dish": ("お料理", "Dishes"), "dessert": ("デザート", "Desserts"), "drink": ("ドリンク", "Drinks"), "morning": ("モーニング", "Breakfast")}
-# (画像の名前 ja, en, 切り出しの表 ja, en)。元の画像（本番のメディア https://glutenfree.co.jp/wp-content/uploads/ …）：
+# (種類, 画像の名前 ja, en)。元の画像（本番のメディア https://glutenfree.co.jp/wp-content/uploads/ …）：
 #   harajuku-dish-ja 2026/04/2.png、harajuku-dish-en 2026/04/2-1536x1086.jpg（日英で中身が違う。お店に確認中。STORE_CHECKLIST の 11）、harajuku-dessert 2026/04/sdk.png、
 #   harajuku-drink 2026/04/Black-White-Natural-Rustic-Coffee-Shop-Drinks-and-Desserts-Cafe-Menu.jpg、roppongi-dish・dessert src/images/menu-roppongi-1・2.jpg、
 #   roppongi-drink 2024/07/240314_GFC_drink-scaled.jpg、ueno-dish 2026/08/1.png、ueno-dessert 2024/12/4b6c78a547aebb8004987e864114fa1b.jpg、
 #   ueno-drink 2024/03/240321_A4_drink_lunch_dinner_ol-scaled.jpg、ueno-morning 2024/03/240313_A2_morning_poster_ol-scaled.jpg
-MENU = {"harajuku": [("dish", "harajuku-dish-ja", "harajuku-dish-en", ml.HARAJUKU_JA, ml.HARAJUKU_EN), ("dessert", "harajuku-dessert", 0, ml.HARAJUKU_DESSERT, 0), ("drink", "harajuku-drink", 0, ml.HARAJUKU_DRINK, 0)],
-        "roppongi": [("dish", "roppongi-dish", 0, ml.ROPPONGI_1, 0), ("dessert", "roppongi-dessert", 0, ml.ROPPONGI_2, 0), ("drink", "roppongi-drink", 0, ml.ROPPONGI_DRINK, 0)],
-        "ueno": [("dish", "ueno-dish", 0, ml.UENO_1, 0), ("dessert", "ueno-dessert", 0, ml.UENO_DESSERT, 0), ("drink", "ueno-drink", 0, ml.UENO_DRINK, 0), ("morning", "ueno-morning", 0, ml.UENO_MORNING, 0)]}
-BG = {"harajuku-dish-ja": "#000", "harajuku-dish-en": "#000", "harajuku-dessert": "#000", "harajuku-drink": "#000", "roppongi-dish": "#130a0d", "roppongi-dessert": "#130a0d", "ueno-dish": "#090102",
-      "ueno-dessert": "#130a0d", "roppongi-drink": "#fff", "ueno-drink": "#fff", "ueno-morning": "#fff"}
-TAN = {"roppongi-dish": "#6d654e", "ueno-dish": "#6a614f"}
-
-def flow(name, rows, size):
-    """切り出しの表 → HTML。1つの切り出し（.t）は、同じ画像を背景に置いて位置をずらしたもの"""
-    W, H, cut, band = size["w"], size["h"], size["cut"], size["band"]
-    # 同じ料理が2回出たり、となりの料理の印・値段が入ったりしないように、切り出し同士の重なりを止める（端の数ピクセルは余白）
-    bs = []; walk = lambda i: bs.append(i[1:]) if i[0] == "b" else [walk(j) for j in i[2]]
-    for r in rows: [walk(i) for i in r[2]]
-    for k, (x, y, w, h) in enumerate(bs):
-        for x2, y2, w2, h2 in bs[:k]:
-            ox, oy = min(x + w, x2 + w2) - max(x, x2), min(y + h, y2 + h2) - max(y, y2)
-            must(ox <= 0 or oy <= 0 or min(ox, oy) <= 9, f"{name} の切り出しが重なっている {(x, y, w, h)} {(x2, y2, w2, h2)}")
-    n = lambda v: f"{v:.3f}".rstrip("0").rstrip(".")
-    def t(box, total):
-        _, x, y, w, h = box; right = cut and x >= cut; must(not cut or right or x + w <= cut, f"{name} {box} が左右の境目をまたぐ"); must(x + w <= W and y + h <= H, f"{name} {box} が画像の外")
-        top = right and y + h <= band; h0 = band if top else H   # 右ページの上の帯は、小さな画像（-n）から
-        x0, w0 = (x - cut, W - cut) if right else (x, cut or W)
-        px = x0 / (w0 - w) * 100 if w0 > w else 0; py = y / (h0 - h) * 100 if h0 > h else 0
-        return (f'<i class="t{" n" if top else " r" if right else ""}" data-b="{x},{y},{w},{h}" style="width:{n(w / total * 100)}%;aspect-ratio:{w}/{h};background-size:{n(w0 / w * 100)}% auto;background-position:{n(px)}% {n(py)}%"></i>')
-    def item(it, total):
-        return t(it, total) if it[0] == "b" else f'<span class="st" style="width:{n(it[1] / total * 100)}%">' + "".join(t(j, it[1]) for j in it[2]) + "</span>"
-    out = ""
-    for r in rows:
-        if r[0] == "c":
-            u = r[3] or max(i[3] for i in r[2]) + 6
-            out += f'<span class="g g{r[1]}">' + "".join(f'<span class="c">{t(i, u)}</span>' for i in r[2]) + "</span>"
-        else:
-            _, u, items, bg, al, pad = r; bg = {"tan": TAN.get(name), "yellow": "#f9e66e"}.get(bg, bg); st = (f"background:{bg};" if bg else "") + (f"justify-content:{ {'left': 'flex-start'}.get(al, al)};" if al != "center" else "")
-            out += f'<span class="w{f" p{pad}" if pad else ""}{" on" if bg else ""}"' + (f' style="{st}"' if st else "") + ">" + "".join(item(i, u) for i in items) + "</span>"
-    return out
+MENU = {"harajuku": [("dish", "harajuku-dish-ja", "harajuku-dish-en"), ("dessert", "harajuku-dessert", 0), ("drink", "harajuku-drink", 0)],
+        "roppongi": [("dish", "roppongi-dish", 0), ("dessert", "roppongi-dessert", 0), ("drink", "roppongi-drink", 0)],
+        "ueno": [("dish", "ueno-dish", 0), ("dessert", "ueno-dessert", 0), ("drink", "ueno-drink", 0), ("morning", "ueno-morning", 0)]}
 
 def menu_page(x, lang, up):
     i = int(lang == "en"); T = lambda j, e: (j, e)[i]; img = up + "../assets/img/menu/" if lang == "ja" else up + "../../assets/img/menu/"
@@ -99,20 +84,18 @@ def menu_page(x, lang, up):
     note = re.search(r'<div class="notice">(.*?)</div>', x, re.S).group(1); cap = re.search(r"<figcaption>(.*?)</figcaption>", x, re.S).group(1)
     read = re.search(r"<b>(.*?)</b>", note, re.S).group(1); names = re.findall(r'<button type="button" data-store="\w+"[^>]*>(.*?)</button>', x, re.S); must(len(names) == 3, "店舗のタブ")
     tabs = "".join(f'<a role="tab" id="tab-{k}" href="#{k}" aria-controls="{k}" aria-selected="{str(n == 0).lower()}">{names[n]}</a>' for n, (k, *_) in enumerate(STORES))
-    body = ""; css = ""
+    body = ""; first = ""
     for n, (k, ja, en, slug) in enumerate(STORES):
         store = T(ja, en); cats, ps = "", ""
-        for m, (c, f_ja, f_en, r_ja, r_en) in enumerate(MENU[k]):
-            f, rows = (f_en, r_en) if i and f_en else (f_ja, r_ja); s = man[f]; cat = CAT[c][i]; two = s["cut"]; ver = "?v=" + bp.ver((R / f"assets/img/menu/{f}.webp").read_bytes())
-            alt = T(f"{store}の{cat}のメニュー", f"{cat} menu, {store}"); url = f"{img}{f}.webp{ver}"
+        for m, (c, f_ja, f_en) in enumerate(MENU[k]):   # 画像は分けず、元のまま1枚で見せる（2026-12-22 yuga「最終改善」の3）
+            f = f_en if i and f_en else f_ja; s = man[f]; cat = CAT[c][i]; v = lambda n: "?v=" + bp.ver((R / f"assets/img/menu/{n}.webp").read_bytes())
+            alt = T(f"{store}の{cat}のメニュー", f"{cat} menu, {store}"); url = f"{img}{f}.webp{v(f)}"
+            small = f"{f}-1200"; sets = (f"{img}{small}.webp{v(small)} 1200w, " if (R / f"assets/img/menu/{small}.webp").exists() else "") + f'{url} {s["w"]}w'; sizes = "(max-width:767px) 100vw, " + ("min(860px,100vw)" if s["h"] > s["w"] else "min(1296px,100vw)")
+            first = first or (sets, sizes)
             cats += f'<a role="tab" id="tab-{k}-{c}" href="#{k}-{c}" aria-controls="{k}-{c}" aria-selected="{str(m == 0).lower()}">{cat}</a>'
-            css += f"#{k}-{c} .t{{background-image:url({img}{f}{'-l' if two else ''}.webp{ver})}}" + (f"#{k}-{c} .t.r{{background-image:url({img}{f}-r.webp{ver})}}" if two else "") + (f"#{k}-{c} .t.n{{background-image:url({img}{f}-n.webp{ver})}}" if s["band"] else "")
-            half = "".join(f'<img src="{img}{f}-{e}.webp{ver}" width="{w}" height="{s["h"]}" alt="" loading="lazy" decoding="async">' for e, w in (("l", two), ("r", s["w"] - two))) if two else ""
             ps += (f'<div class="mn-p" id="{k}-{c}" role="tabpanel" aria-labelledby="tab-{k}-{c}" data-img="{url}" data-w="{s["w"]}" data-h="{s["h"]}">'
-                   f'<a class="mn-open{" two" if two else ""}{" tall" if s["h"] > s["w"] else ""}" href="{url}" aria-label="{alt}{T("を拡大する", " – enlarge")}">'
-                   f'<span class="mn-flow{" light" if BG[f] == "#fff" else ""}" style="--bg:{BG[f]}">{flow(f, rows, s)}</span>'
-                   + (f'<span class="mn-half" style="--bg:{BG[f]}">{half}</span>' if two else "")
-                   + f'<img class="mn-full" src="{url}" width="{s["w"]}" height="{s["h"]}" alt="" loading="lazy" decoding="async"></a>'
+                   f'<a class="mn-open{" tall" if s["h"] > s["w"] else ""}" href="{url}" aria-label="{alt}{T("を拡大する", " – enlarge")}">'
+                   f'<img src="{url}" srcset="{sets}" sizes="{sizes}" width="{s["w"]}" height="{s["h"]}" alt="" loading="lazy" decoding="async"></a>'
                    f'<p class="mn-cap">{cap}</p></div>')
         body += (f'<div class="mn-store" id="{k}" role="tabpanel" aria-labelledby="tab-{k}" data-name="{store}"><h2 class="mn-h">{names[n]}</h2>'
                  f'<div class="mn-cats" role="tablist" aria-label="{T("メニューの種類", "Menu type")}">{cats}</div>'
@@ -122,13 +105,11 @@ def menu_page(x, lang, up):
            f'<div class="mn-note" id="notice" tabindex="-1">{note.replace("<b>", "<h2>").replace("</b>", "</h2>")}</div></div></section>\n</main>')
     x = sub(r'<section class="blk menu-sec">.*?</main>', new, x)
     x = sub(r'<div class="lightbox" id="lightbox" hidden>.*?</div>\s*<script>\s*\(function\(\)\{\s*var U=.*?</script>', "", x)
-    # 最初に見える原宿店の料理だけ、先に読み始める（スマホは左半分、PCは全体）
-    first = MENU["harajuku"][0]; f = first[2] if i else first[1]; v = "?v=" + bp.ver((R / f"assets/img/menu/{f}.webp").read_bytes())
-    pre = ('<script>/^#(harajuku-(?!dish)|roppongi|ueno)/.test(location.hash)||document.write(\'<link rel="preload" as="image" fetchpriority="high" href="' + img + f
-           + '\'+(matchMedia("(max-width:767px)").matches?"-l":matchMedia("(min-width:1101px)").matches?"":"-l")+\'.webp' + v + '">\')</script>')
+    # 最初に見える原宿店の料理だけ、先に読み始める
+    pre = f"<script>/^#(harajuku-(?!dish)|roppongi|ueno)/.test(location.hash)||(function(l){{l.rel='preload';l.as='image';l.fetchPriority='high';l.imageSizes='{first[1]}';l.imageSrcset='{first[0]}';document.head.appendChild(l)}})(document.createElement('link'))</script>"
     # 最初に見せない店舗・種類は、動きの script が届くまで隠しておく（画像を全部読みに行かないように）
     wait = "<script>/^#(harajuku-(?!dish)|roppongi|ueno)/.test(location.hash)&&document.documentElement.classList.add('mn-wait')</script>"
-    return x.replace("</head>", f"<style>{css}</style>{wait}{pre}</head>", 1)
+    return x.replace("</head>", f"{wait}{pre}</head>", 1)
 
 # ---------- そのほかのページ ----------
 def news_page(x, lang):
@@ -162,7 +143,7 @@ def products_page(x, lang, up):
     return sub(r'(<p class="pd-jump">)', lambda m: f'{m.group(1)}<a class="pd-go" href="{up}#stores">{T("店舗・営業時間", "Locations &amp; Hours")}</a>', x)
 
 def about_page(x, lang, up):
-    # 企業理念と「食の多様化を広げる。」と実績の数字を1つの章に（文章はそのまま、置く場所だけ）
+    # 企業理念と「食の選択肢を広げる。」と実績の数字を1つの章に（文章はそのまま、置く場所だけ）
     cv = re.search(r'<section class="blk"><div class="wrap cv">\s*(<div class="cv-box">.*?</div>)\s*</div></section>\s*', x, re.S); num = re.search(r'<section class="numbers"><div class="wrap (nums nums2)">(.*?)\n</div></section>\s*', x, re.S); must(cv and num, "会社概要の章")
     x = x.replace(cv.group(0), "", 1).replace(num.group(0), "", 1)
     x = sub(r'<section class="blk philosophy"><div class="wrap">(.*?)</div>\s*</div></section>', lambda m: f'<section class="blk philosophy"><div class="wrap ph2"><div class="ph-a">{m.group(1)}</div></div><div class="ph-b">{cv.group(1)}<div class="ab-nums">{num.group(2)}\n</div></div></div></section>', x)
@@ -198,6 +179,17 @@ def consulting_page(x, lang):
         pat = r'<span lang="' + lang + r'">' + r"(?:<wbr data-p>)?".join(re.escape(c) for c in old) + "</span>"
         if new is None: pat = r"[ \t]*<(p|b)(?: class=\"body-lg\")?>" + pat + r"</\1>\s?"
         x = sub(pat, "" if new is None else phrase.add(f'<body><span lang="{lang}">{new}</span>')[6:] if lang == "ja" else f'<span lang="{lang}">{new}</span>', x)
+    return x
+
+def text(x, lang, page):
+    """文章の直し（tools/demo_text.py）。改行の位置の印は、いったん外して、直したあとに付け直す"""
+    todo = (demo_text.JA if lang == "ja" else demo_text.EN).get(page, [])
+    if todo:
+        if lang == "ja": x = phrase.strip(x)
+        for old, new in todo: must(old in x, f"{lang}/{page} の「{old[:30]}」が見つからない（元の文章が変わった）"); x = x.replace(old, new)
+        if lang == "ja": x = phrase.add(x)
+    if lang == "en" and page:
+        must('name="description"' not in x, f"{page} の英語の説明"); x = sub(r"</title>", f'</title>\n<meta name="description" content="{demo_text.DESC_EN[page]}">', x)
     return x
 
 # ---------- まとめる ----------
@@ -266,6 +258,7 @@ def main():
             elif page == "products": x = products_page(x, lang, up)
             elif page == "about": x = about_page(x, lang, up)
             elif page == "consulting": x = consulting_page(x, lang)
+            x = text(x, lang, page)
             f = out / page / "index.html"; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(x, encoding="utf-8")
             groups["top" if not page else "sub"].append((f, lang, root + up, x))
     rest = bp.strip_comments((R / "assets/fonts.css").read_text(encoding="utf-8")).replace("url(fonts/", "url(../fonts/").replace("\n", "").encode("utf-8")
