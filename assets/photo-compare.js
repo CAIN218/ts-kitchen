@@ -20,5 +20,6 @@
     a.addEventListener('click',save);nav.appendChild(a);
   });
   d.body.appendChild(nav);
-  if(sessionStorage.getItem(KEY)){history.scrollRestoration='manual';restore();addEventListener('load',function(){restore();try{sessionStorage.removeItem(KEY)}catch(e){}})}
+  var saved;try{saved=sessionStorage.getItem(KEY)}catch(e){}
+  if(saved){history.scrollRestoration='manual';restore();addEventListener('load',function(){restore();try{sessionStorage.removeItem(KEY)}catch(e){}})}
 })();
