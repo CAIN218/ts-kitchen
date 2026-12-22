@@ -93,7 +93,9 @@
     open(p,box)})});
   v.querySelector('.wz-close').addEventListener('click',function(){closeZoom()});bi.addEventListener('click',function(){by(1.6)});bo.addEventListener('click',function(){by(1/1.6)});bf.addEventListener('click',function(){s=1;x=y=0;apply(true)});
   ['gesturestart','gesturechange','gestureend'].forEach(function(t){d.addEventListener(t,function(e){if(!v.hidden)e.preventDefault()},{passive:false})});
-  v.addEventListener('touchend',function(e){var b=e.target.closest('button');if(b){e.preventDefault();b.click()}},{passive:false});
+  /* ボタン：押したその場で離した時だけ働く（ピンチやなぞる動きがボタンの上から始まっても、閉じたりしない） */
+  var multi=false;v.addEventListener('touchstart',function(e){multi=e.touches.length>1},{passive:true});
+  v.addEventListener('touchend',function(e){var b=e.target.closest('button');if(!b)return;e.preventDefault();var t=e.changedTouches[0],o=d.elementFromPoint(t.clientX,t.clientY);if(!multi&&o&&o.closest('button')===b)b.click()},{passive:false});
   v.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
   d.addEventListener('keydown',function(e){if(v.hidden)return;var k=e.key;
     if(k==='Escape'){e.stopPropagation();closeZoom()}else if(k==='+'||k==='=')by(1.6);else if(k==='-')by(1/1.6);
@@ -120,5 +122,5 @@
   function glide(vx,vy){cancelAnimationFrame(frame);frame=0;var t0=0;function go(t){var dt=t0?Math.min(32,t-t0):16,l=lim(s);t0=t;x+=vx*dt;y+=vy*dt;vx*=Math.exp(-dt/(Math.abs(x)>l[0]?40:260));vy*=Math.exp(-dt/(Math.abs(y)>l[1]?40:260));draw();
     if(Math.hypot(vx,vy)<.03||Math.abs(x)>l[0]+60||Math.abs(y)>l[1]+60)apply(true);else run=requestAnimationFrame(go)}run=requestAnimationFrame(go)}
   v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
-  addEventListener('resize',function(){if(!v.hidden){fit();g=null;apply(false);g=hold()}else{var p=$('.mn-p:not([hidden])',mn).filter(function(q){return !q.parentNode.hidden})[0];if(p)watch(p)}});
+  addEventListener('resize',function(){if(!v.hidden){fit();if(Object.keys(pts).length){draw();g=hold()}else{g=null;apply(false)}}else{var p=$('.mn-p:not([hidden])',mn).filter(function(q){return !q.parentNode.hidden})[0];if(p)watch(p)}});
 })();
