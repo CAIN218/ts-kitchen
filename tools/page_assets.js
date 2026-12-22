@@ -1,8 +1,10 @@
-/* トップの公開用の画像と、使っている文字の一覧を作る（写真や文章を変えた時だけ動かす。ふだんのビルドには要らない）
-   使い方：node tools/page_assets.js   → assets/pub/img/*.webp、assets/pub/img.json、assets/pub/chars.json
-   そのあと：python tools/build_page_fonts.py <元のフォントのフォルダ>、いつものビルド
+/* トップの公開用の画像と、使っている文字の一覧を作る。
+   ふだんは手で動かさない：build_public.py が、写真か文章が変わったのを見つけた時に自動で動かす（--chars は文字の一覧だけ）
+   → assets/pub/img/*.webp、assets/pub/img.json、assets/pub/chars.json
+   写真を新しく足した時は、下の JOBS に1行足す（足さなくても元の写真がそのまま出る）
    画像は「表示する大きさ×画面の細かさ」に足りる幅だけを足す。元の写真はそのまま残し、大きな画面では今まで通り元の写真を使う */
-const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), crypto = require('crypto');
+const CHARS_ONLY = process.argv.includes('--chars');
 const R = path.resolve(__dirname, '..'), OUT = path.join(R, 'assets/pub'), IMG = path.join(OUT, 'img');
 /* [元の画像, 作る幅, 画質] */
 const JOBS = [
@@ -20,7 +22,7 @@ const JOBS = [
 (async () => {
   fs.mkdirSync(IMG, { recursive: true });
   const b = await chromium.launch(), p = await b.newPage(), man = {};
-  for (const [src, widths, q] of JOBS) {
+  if (!CHARS_ONLY) for (const [src, widths, q] of JOBS) {
     const buf = fs.readFileSync(path.join(R, src)), type = { '.jpg': 'jpeg', '.png': 'png', '.webp': 'webp' }[path.extname(src)];
     const made = await p.evaluate(async ({ url, widths, q }) => {
       const bmp = await createImageBitmap(await (await fetch(url)).blob()), out = [];
@@ -37,14 +39,14 @@ const JOBS = [
     }, { url: `data:image/${type};base64,${buf.toString('base64')}`, widths, q });
     const stem = path.basename(src, path.extname(src)).replace(/-1649$/, ''), list = [];
     for (const [w, d] of made.out) { const f = `img/${stem}-${w}.webp`, by = Buffer.from(d, 'base64'); fs.writeFileSync(path.join(OUT, f), by); list.push([w, f]); console.log(f, Math.round(by.length / 1024) + 'KB', '←', Math.round(buf.length / 1024) + 'KB'); }
-    man[src] = { w: made.full, h: made.h, v: list };
+    man[src] = { w: made.full, h: made.h, hash: crypto.createHash('sha256').update(buf).digest('hex').slice(0, 10), v: list };
   }
-  fs.writeFileSync(path.join(OUT, 'img.json'), JSON.stringify(man, null, 1) + '\n');
+  if (!CHARS_ONLY) fs.writeFileSync(path.join(OUT, 'img.json'), JSON.stringify(man, null, 1) + '\n');
   /* 文字：書体と太さごとに、トップ（日英）で使うもの。日付で出し分ける文（data-from / data-until）は、消えている方も入れる */
   const use = {}, add = (l, k, t) => { const s = ((use[l] ??= {})[k] ??= new Set()); for (const c of t) if (c.codePointAt(0) >= 0x20) s.add(c); };
   for (const [l, f] of [['ja', 'warm-c/demo.html'], ['en', 'warm-c/en/demo.html']]) {
     const html = fs.readFileSync(path.join(R, f), 'utf8'), dated = [...html.matchAll(/<(tr|a|div|p|span)\b[^>]*data-(?:from|until)=[^>]*>.*?<\/\1>/gs)].map(m => m[0].replace(/<[^>]+>/g, '')).join('');
-    for (const w of [390, 1440]) {
+    for (const w of [390, 768, 1440]) {
       const q = await b.newPage({ viewport: { width: w, height: 900 } }); await q.goto('file:///' + path.join(R, f).replace(/\\/g, '/')); await q.waitForTimeout(1200);
       const got = await q.evaluate(() => {
         const out = [], face = (e, ps, t) => {

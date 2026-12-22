@@ -2,6 +2,7 @@
  "assets/img/fv/food-sp-1649.webp": {
   "w": 1649,
   "h": 2560,
+  "hash": "5afce9350d",
   "v": [
    [
     860,
@@ -16,6 +17,7 @@
  "src/images/harajuku.jpg": {
   "w": 1448,
   "h": 1086,
+  "hash": "a859d1ef09",
   "v": [
    [
     480,
@@ -38,6 +40,7 @@
  "assets/img/stores/roppongi.webp": {
   "w": 1567,
   "h": 1045,
+  "hash": "7a23a4e63b",
   "v": [
    [
     480,
@@ -56,6 +59,7 @@
  "assets/img/stores/ueno.webp": {
   "w": 1477,
   "h": 1108,
+  "hash": "df6a1368eb",
   "v": [
    [
     480,
@@ -74,6 +78,7 @@
  "assets/img/food/mazesoba.webp": {
   "w": 1000,
   "h": 1331,
+  "hash": "027bcb2ecc",
   "v": [
    [
     640,
@@ -84,6 +89,7 @@
  "assets/img/food/croquette.webp": {
   "w": 1000,
   "h": 750,
+  "hash": "54be00a9ef",
   "v": [
    [
     640,
@@ -94,6 +100,7 @@
  "assets/img/food/karaage.webp": {
   "w": 1000,
   "h": 1228,
+  "hash": "61d9ee56e7",
   "v": [
    [
     640,
@@ -104,6 +111,7 @@
  "assets/img/food/okonomiyaki.webp": {
   "w": 1000,
   "h": 647,
+  "hash": "2378f5fcfd",
   "v": [
    [
     640,
@@ -114,6 +122,7 @@
  "assets/img/food/orange-chicken.webp": {
   "w": 1000,
   "h": 658,
+  "hash": "0aaf9b30cb",
   "v": [
    [
     640,
@@ -124,6 +133,7 @@
  "assets/img/food/crispy-noodle.webp": {
   "w": 1000,
   "h": 652,
+  "hash": "29b970549e",
   "v": [
    [
     640,
@@ -134,6 +144,7 @@
  "src/images/bento.jpg": {
   "w": 1200,
   "h": 800,
+  "hash": "15a2f181f0",
   "v": [
    [
     800,
@@ -148,6 +159,7 @@
  "assets/img/products/shop-basket.webp": {
   "w": 1477,
   "h": 1108,
+  "hash": "1350744f0d",
   "v": [
    [
     800,
@@ -162,6 +174,7 @@
  "src/images/owner.jpg": {
   "w": 538,
   "h": 807,
+  "hash": "2be2144f87",
   "v": [
    [
     538,
@@ -172,6 +185,7 @@
  "src/images/award-gig.png": {
   "w": 320,
   "h": 320,
+  "hash": "970bd8d32c",
   "v": [
    [
     224,
@@ -182,6 +196,7 @@
  "src/images/award-gf-product-of-the-year.png": {
   "w": 320,
   "h": 289,
+  "hash": "ff2d813011",
   "v": [
    [
     224,
@@ -192,6 +207,7 @@
  "src/images/award-food-action-nippon.png": {
   "w": 273,
   "h": 320,
+  "hash": "2451a82bfe",
   "v": [
    [
     224,
@@ -202,6 +218,7 @@
  "src/images/award-tripadvisor.png": {
   "w": 152,
   "h": 124,
+  "hash": "f01bfaa5c1",
   "v": [
    [
     152,
@@ -212,6 +229,7 @@
  "src/images/logo.png": {
   "w": 200,
   "h": 200,
+  "hash": "0be549de59",
   "v": [
    [
     104,

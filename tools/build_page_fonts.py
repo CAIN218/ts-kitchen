@@ -1,18 +1,37 @@
 """トップの公開用フォント：このページで使っている文字だけを1つにまとめる（assets/pub/fonts/ と assets/pub/fonts.css）。
-使い方：python tools/build_page_fonts.py <元のフォント（Zen*.ttf）のフォルダ>   先に node tools/page_assets.js で文字の一覧を作る
-必要なもの：pip install fonttools brotli（文章を大きく変えた時だけ。ふだんのビルドには要らない）
-ここに無い文字が後から増えても、assets/fonts/ の全体のフォントが自動で読まれるので表示は崩れない（少し遅くなるだけ）。"""
-import json, re, sys, shutil, tempfile
+ふだんは手で動かさない：build_public.py が、このページに新しい文字が増えたのを見つけた時に自動で動かす。
+元のフォント（OFL）は .fonts-src/ に置く（git には入れない）。無ければ公式の配布元の決まった版から取り、中身を照合してから使う。
+必要なもの：pip install -r tools/requirements.txt
+ここに無い文字がページに出ても（WordPress の管理画面で直した時など）、assets/fonts/ の全体のフォントから読まれるので同じ書体で出る。"""
+import hashlib, json, re, sys, shutil, tempfile, urllib.request
 from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
 R = Path(__file__).resolve().parent.parent
-SRC, P = Path(sys.argv[1]), R / "assets" / "pub"
+SRC, P = R / ".fonts-src", R / "assets" / "pub"
 OUT = Path(tempfile.mkdtemp())   # 全部できてから assets/pub/fonts に入れ替える（途中で止まっても今のフォントは消えない）
 FILES = {"Zen Old Mincho|500": "ZenOldMincho-Medium", "Zen Old Mincho|700": "ZenOldMincho-Bold",
          "Zen Kaku Gothic New|400": "ZenKakuGothicNew-Regular", "Zen Kaku Gothic New|500": "ZenKakuGothicNew-Medium", "Zen Kaku Gothic New|700": "ZenKakuGothicNew-Bold"}
+
+RAW = "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/"
+SHA = {"ZenOldMincho-Medium": "e60c7961e5110d0f08f902de43fe60865f1538845ff2092c779837257efac3bf",
+       "ZenOldMincho-Bold": "d6b95c1ff45c8dac153d28961e4c37d7d03b648330c71f884d124dc652a13c0d",
+       "ZenKakuGothicNew-Regular": "b840cd07a67d89cacca44249ae49aa99ee7640eb5ce623be8d8983d6aabac801",
+       "ZenKakuGothicNew-Medium": "651a3f7280b7f36262601ee76d8388a8dc4372dcc67aff025a608939a562b525",
+       "ZenKakuGothicNew-Bold": "0081cedabc4921982fcd061f845a005664ac7fb642af2dd34b4007bc63ccd235"}
+
+def source(name):
+    """元のフォント。照合が合わないものは使わない"""
+    p = SRC / f"{name}.ttf"
+    if not p.exists():
+        SRC.mkdir(exist_ok=True); print("元のフォントを取得:", name)
+        d = urllib.request.urlopen(RAW + name.split("-")[0].lower() + f"/{name}.ttf", timeout=60).read()
+        if hashlib.sha256(d).hexdigest() != SHA[name]: raise SystemExit(f"build_page_fonts: {name} の中身が決めた版と違う")
+        p.write_bytes(d)
+    if hashlib.sha256(p.read_bytes()).hexdigest() != SHA[name]: raise SystemExit(f"build_page_fonts: {p} が壊れている。消してやり直す")
+    return p
 
 def ranges(cps):
     out = []
@@ -31,7 +50,9 @@ def cut(src, cps, name, features, wght=None):
 chars = json.loads((P / "chars.json").read_text(encoding="utf-8"))
 css = "/* tools/build_page_fonts.py が作る。手で直さない */\n"
 for key, file in FILES.items():
-    fam, w = key.split("|"); ttf = SRC / f"{file}.ttf"; have = set(TTFont(ttf).getBestCmap())
+    fam, w = key.split("|"); ttf = source(file); have = set(TTFont(ttf).getBestCmap())
+    none = {c for l in ("ja", "en") for c in chars[l].get(key, "") if ord(c) > 0x7E and ord(c) not in have}
+    if none: print(f"  {file} に無い文字（端末の書体か英字の書体で出る）:", "".join(sorted(none)))
     # 半角の英数字は Figtree / Fraunces が先に使われるので入れない
     need = {l: {ord(c) for c in chars[l].get(key, "") if ord(c) > 0x7E} & have for l in ("ja", "en")}
     both, ja = need["en"], need["ja"] - need["en"]   # 英語ページでも使う記号は別にして、英語ページで日本語のフォントを読まない

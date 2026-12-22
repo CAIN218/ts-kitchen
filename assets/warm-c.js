@@ -183,7 +183,8 @@
   function base(){var sw=stage.clientWidth,sh=stage.clientHeight,r=Math.min(sw/im.naturalWidth,sh/im.naturalHeight);return {w:im.naturalWidth*r,h:im.naturalHeight*r,sw:sw,sh:sh}}
   function clamp(){var b=base(),mx=Math.max(0,(b.w*s-b.sw)/2),my=Math.max(0,(b.h*s-b.sh)/2);x=Math.min(mx,Math.max(-mx,x));y=Math.min(my,Math.max(-my,y))}
   function apply(anim){clamp();im.style.transition=anim?'transform .28s cubic-bezier(.2,.7,.2,1)':'none';im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';v.classList.toggle('zoomed',s>1.01);
-    var bi=v.querySelector('.wz-in'),bo=v.querySelector('.wz-out'),bf=v.querySelector('.wz-fit');if(bi){bi.disabled=s>=MAX-.01;bo.disabled=s<=1.01;bf.disabled=s<=1.01}}
+    var bi=v.querySelector('.wz-in'),bo=v.querySelector('.wz-out'),bf=v.querySelector('.wz-fit');if(bi){var fo=v.contains(d.activeElement)&&d.activeElement;bi.disabled=s>=MAX-.01;bo.disabled=s<=1.01;bf.disabled=s<=1.01;
+      /* 今いるボタンが押せなくなったら、枠の外へ出ないよう反対のボタンへ移す */if(fo&&fo.disabled)(fo===bi?bo:bi).focus()}}
   /* 画面上の点 (cx,cy) を中心に倍率を変える */
   function zoomAt(ns,cx,cy,anim){ns=Math.min(MAX,Math.max(1,ns));var r=stage.getBoundingClientRect(),px=cx-r.left-r.width/2,py=cy-r.top-r.height/2;
     x=px-(px-x)*ns/s;y=py-(py-y)*ns/s;s=ns;apply(anim)}
@@ -204,7 +205,7 @@
   d.addEventListener('keydown',function(e){if(v.hidden)return;var c=center();
     if(e.key==='Escape')close();else if(e.key==='+'||e.key==='=')zoomAt(s*1.6,c[0],c[1],true);else if(e.key==='-')zoomAt(s/1.6,c[0],c[1],true);
     else if(/^Arrow/.test(e.key)){e.preventDefault();var k=60;if(e.key==='ArrowLeft')x+=k;if(e.key==='ArrowRight')x-=k;if(e.key==='ArrowUp')y+=k;if(e.key==='ArrowDown')y-=k;apply(true)}
-    else if(e.key==='Tab'){var f=[].slice.call(v.querySelectorAll('button')),i=f.indexOf(d.activeElement);e.preventDefault();f[(i+(e.shiftKey?f.length-1:1))%f.length].focus()}});
+    else if(e.key==='Tab'){var f=[].slice.call(v.querySelectorAll('button:not(:disabled)')),i=f.indexOf(d.activeElement);e.preventDefault();f[e.shiftKey?(i<=0?f.length-1:i-1):(i+1)%f.length].focus()}});
   stage.addEventListener('wheel',function(e){e.preventDefault();zoomAt(s*Math.exp(-e.deltaY*.0022),e.clientX,e.clientY,false)},{passive:false});
   /* ポインター：1本でドラッグ、2本でピンチ、素早く2回でダブルタップ */
   var pts={},start=null,tap=0,moved=false;
