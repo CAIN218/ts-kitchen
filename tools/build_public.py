@@ -139,11 +139,11 @@ def css_for(files, w):
 # ---------- HTML ----------
 def ver(b): return hashlib.sha256(b).hexdigest()[:10]
 
-SIZES = [  # 画像ごとの、画面に出る幅
-    ("car-s", "(max-width:767px) 78vw, (max-width:1023px) 44vw, 374px"),
-    ("cater-ph", "(max-width:767px) 100vw, (max-width:1023px) 90vw, 630px"),
-    ("shop-ph", "(max-width:767px) 90vw, (max-width:1023px) 600px, 622px"),
-]
+SIZES = {  # 写真ごとの、画面に出る幅（枠に合わせて切る分も入れる）
+    "slide": "(max-width:767px) 87vw, (max-width:1023px) 50vw, 420px",
+    "bento": "(max-width:767px) 100vw, (max-width:1023px) 90vw, 630px",
+    "shop-basket": "(max-width:767px) 90vw, (max-width:1023px) 600px, 622px",
+}
 
 def html_for(x, up, man, css_tag, js_tag):
     def one(pat, rep):
@@ -164,13 +164,13 @@ def html_for(x, up, man, css_tag, js_tag):
     def img(m):
         tag = m.group(0); src = re.search(r'\bsrc="([^"]+)"', tag).group(1); key = src.replace(up, "", 1)
         if key not in man or "srcset=" in tag: return tag
-        o = man[key]; v = o["v"]; before = x[:m.start()]; last = before[max(before.rfind("<figure"), before.rfind("<a class=\"shop-ph\""), 0):]
+        o = man[key]; v = o["v"]
         if "/logo.png" in src:   # ロゴは34〜56pxで出るので、細かい画面の時だけ大きい方
             tag = tag.replace(f'src="{src}"', f'src="{pub}{v[0][1]}" srcset="{pub}{v[0][1]}, {pub}{v[1][1]} 2.4x"')
         elif len(v) == 1 and v[0][0] <= 540:   # 認証・人物：1枚で足りる
             tag = tag.replace(f'src="{src}"', f'src="{pub}{v[0][1]}"')
         else:
-            size = next(s for c, s in SIZES if c in tag or c in last)
+            name = "slide" if "data-car-img" in tag else Path(key).stem; must(name in SIZES, f"SIZES に {name} の幅を足す"); size = SIZES[name]
             cand = [(w, pub + f) for w, f in v if w > 480] + ([] if v[-1][0] >= o["w"] else [(o["w"], src)])
             tag = tag.replace(f'src="{src}"', f'src="{cand[-1][1]}" srcset="{", ".join(f"{u} {w}w" for w, u in cand)}" sizes="{size}"')
         if "loading=" not in tag and "/logo-" not in tag: tag = tag.replace("<img ", '<img loading="lazy" decoding="async" ', 1)

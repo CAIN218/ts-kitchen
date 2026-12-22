@@ -45,7 +45,8 @@ USED = {ord(c) for l in chars.values() for k in ("Figtree", "Fraunces") for c in
 LAT = {*range(0x20, 0x7F), *USED, 0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2026}
 for fam in ("Figtree", "Fraunces"):
     faces = re.findall(r'@font-face\{font-family:"' + fam + r'";font-style:normal;font-weight:(\d+);font-display:swap;src:url\(fonts/([\w.-]+-latin-\d+\.woff2)\)', base)
-    files = {f for _, f in faces}; assert len(files) == 1, faces
+    files = {f for _, f in faces}; 
+    if len(files) != 1: raise SystemExit(f'{fam}: {faces}')
     src = R / "assets" / "fonts" / files.pop(); have = set(TTFont(src).getBestCmap()); name = f"{fam}-top.woff2"
     print(name, f"{src.stat().st_size // 1024}KB →", f"{cut(src, LAT & have, name, ['*'], (min(int(w) for w, _ in faces), max(int(w) for w, _ in faces)))}KB")
     for w, _ in faces: css += f'@font-face{{font-family:"{fam}";font-style:normal;font-weight:{w};font-display:swap;src:url(fonts/{name}) format("woff2");unicode-range:{ranges(LAT & have)}}}\n'

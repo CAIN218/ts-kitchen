@@ -319,7 +319,7 @@
       if(lock){tr.style.transition='none';tr.style.transform='translate3d('+(x(cur)+dx)+'px,0,0)'}});
     function end(){if(!drag)return;drag=false;if(lock&&Math.abs(dx)>40){var k=Math.max(1,Math.round(Math.abs(dx)/(sw+GAP)));go(cur+(dx<0?k:-k))}else if(lock)place(true)}
     addEventListener('pointerup',end);addEventListener('pointercancel',end);
-    tr.addEventListener('click',function(e){if(Math.abs(dx)>6){e.preventDefault();e.stopPropagation()}},true);
+    tr.addEventListener('click',function(e){if(Math.abs(dx)>6&&e.detail){e.preventDefault();e.stopPropagation()}},true);
     tr.addEventListener('dragstart',function(e){e.preventDefault()});
     car.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();pauseFor(8000);if(!busy)go(cur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();pauseFor(8000);if(!busy)go(cur-1)}});
     var hold=false,seen=false,resume=0;function pauseFor(ms){resume=Date.now()+ms}
