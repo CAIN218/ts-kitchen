@@ -94,9 +94,9 @@
   v.querySelector('.wz-close').addEventListener('click',function(){closeZoom()});bi.addEventListener('click',function(){by(1.6)});bo.addEventListener('click',function(){by(1/1.6)});bf.addEventListener('click',function(){s=1;x=y=0;apply(true)});
   ['gesturestart','gesturechange','gestureend'].forEach(function(t){d.addEventListener(t,function(e){if(!v.hidden)e.preventDefault()},{passive:false})});
   /* ボタン：押したその場で離した時だけ働く（ピンチやなぞる動きがボタンの上から始まっても、閉じたりしない） */
-  var multi=false;v.addEventListener('touchstart',function(e){multi=e.touches.length>1},{passive:true});
-  v.addEventListener('touchend',function(e){var b=e.target.closest('button');if(!b)return;e.preventDefault();var t=e.changedTouches[0],o=d.elementFromPoint(t.clientX,t.clientY);if(!multi&&o&&o.closest('button')===b)b.click()},{passive:false});
-  v.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
+  var stray=false,t0=null;v.addEventListener('touchstart',function(e){t0=e.touches[0];stray=e.touches.length>1},{passive:true});
+  v.addEventListener('touchend',function(e){var b=e.target.closest('button');if(!b)return;e.preventDefault();if(!stray)b.click()},{passive:false});
+  v.addEventListener('touchmove',function(e){e.preventDefault();var t=e.touches[0];if(t0&&Math.hypot(t.clientX-t0.clientX,t.clientY-t0.clientY)>12)stray=true},{passive:false});
   d.addEventListener('keydown',function(e){if(v.hidden)return;var k=e.key;
     if(k==='Escape'){e.stopPropagation();closeZoom()}else if(k==='+'||k==='=')by(1.6);else if(k==='-')by(1/1.6);
     else if(/^Arrow/.test(k)){e.preventDefault();if(k==='ArrowLeft')x+=60;if(k==='ArrowRight')x-=60;if(k==='ArrowUp')y+=60;if(k==='ArrowDown')y-=60;apply(true)}
