@@ -1,0 +1,45 @@
+/* 下層ページごとの直し（確認用デモ）。「~~」は tools/build_demo.py が置き換える */
+/* お問い合わせ：予約と店舗情報への文字リンク、必須の説明、手順の文字を 12px 以上に */
+.ct-links~~{display:flex;flex-wrap:wrap;gap:0 28px;margin:8px 0 0!important}
+.ct-links~~ a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)!important;font-size:15px!important;font-weight:500;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:6px}
+.ct-req~~{margin:0 0 20px!important;color:var(--ink-2)!important;font-size:14px!important}
+.wc-steps~~ li span{font-size:12.5px!important}
+/* 規約：目次（PC は右に固定、スマホは開閉式） */
+.pv-toc~~{margin:0 0 32px;color:var(--ink)}
+.pv-toc~~ summary{display:inline-flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;font-family:var(--f-head);font-size:17px;font-weight:700;list-style:none}
+.pv-toc~~ summary::-webkit-details-marker{display:none}
+.pv-toc~~ summary::after{content:"";width:8px;height:8px;margin-top:-5px;border:solid var(--ink);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.pv-toc[open]~~ summary::after{margin-top:3px;transform:rotate(225deg)}
+.pv-toc~~ ul{margin:0!important;padding:0!important;list-style:none!important}
+.pv-toc~~ li{margin:0!important;padding:0!important}
+.pv-toc~~ li::before{display:none!important}
+.pv-toc~~ a{display:flex;align-items:center;min-height:44px;color:var(--ink)!important;font-size:14.5px!important;line-height:1.5;word-break:auto-phrase;text-decoration:none!important}
+@media(hover:hover){.pv-toc~~ a:hover{text-decoration:underline!important;text-underline-offset:5px}}
+.pv-in~~ h2[id]{scroll-margin-top:calc(var(--hd-h,64px) + 20px)}
+@media(min-width:1101px){
+  .wrap:has(>.pv-toc)~~{display:grid!important;grid-template-columns:minmax(0,44em) 260px;justify-content:space-between;align-items:start}
+  .pv-toc~~{grid-column:2;grid-row:1;position:sticky;top:calc(var(--hd-h,76px) + 24px);margin:0}
+  .pv-toc~~ summary{pointer-events:none}.pv-toc~~ summary::after{display:none}
+  .pv-toc~~ a{min-height:38px}
+  .wrap:has(>.pv-toc)~~>.pv-in{grid-column:1;grid-row:1}
+}
+/* 商品：冒頭の文字リンク（大きな卸売ボタンの代わり） */
+.pd~~ .pd-jump{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 28px}
+.pd~~ .pd-jump .pd-go{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)!important;font-size:15px;font-weight:600;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:6px}
+@media(max-width:767px){.pd~~ .pd-jump{gap:0 24px}
+  .pd~~ .pd-jump .pd-b2b{display:inline-flex!important;min-height:44px;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:var(--ink)!important;font-size:15px;font-weight:600;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:6px}}
+/* 会社概要：理念・「食の多様化を広げる。」・数字を1つの章に。章の間は 96〜120px まで */
+body[data-page=about]~~ main>.blk{padding-top:clamp(64px,8vw,112px)!important;padding-bottom:clamp(64px,8vw,112px)!important}
+body[data-page=about]~~ main>.page-hero+.blk{padding-top:clamp(36px,4vw,56px)!important}
+.ph2~~ .cv-box{margin:0!important;padding:0!important;max-width:none!important}
+.ph2~~ .ab-nums{display:flex;flex-wrap:wrap;gap:20px clamp(24px,3.4vw,48px);margin:36px 0 0!important}
+.ph2~~ .ab-nums>div{display:block;margin:0!important;padding:0!important}
+.ph2~~ .ab-nums b{display:block;font-family:Fraunces,var(--f-head);font-size:clamp(40px,3.6vw,52px)!important;font-weight:600;line-height:1.1;color:var(--ink)!important}
+.ph2~~ .ab-nums b small{margin-left:2px;font-size:.45em}
+.ph2~~ .ab-nums>div>span{display:block;margin-top:6px;color:var(--ink-2)!important;font-size:14px;line-height:1.6}
+.ph2~~ .ph-b{margin-top:48px!important}
+@media(min-width:901px){
+  .ph2~~{display:grid!important;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(56px,7vw,112px);max-width:1296px!important}
+  .ph2~~ .ph-b{margin-top:0!important}
+}
+body[data-page=about]~~ .philosophy+.biz-sec{background:var(--paper)!important;padding-top:clamp(64px,8vw,112px)!important}

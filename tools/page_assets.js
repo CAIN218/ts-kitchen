@@ -5,7 +5,9 @@
    画像は「表示する大きさ×画面の細かさ」に足りる幅だけを足す。元の写真はそのまま残し、大きな画面では今まで通り元の写真を使う */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const CHARS_ONLY = process.argv.includes('--chars');
-const R = path.resolve(__dirname, '..'), OUT = path.join(R, 'assets/pub'), IMG = path.join(OUT, 'img');
+/* 確認用デモ（tools/build_demo.py）から呼ぶ時：TK_DIR=出力先、TK_SET=組の名前、TK_PAGES=ja:ファイル;en:ファイル…（写真は作らず、文字の一覧だけ） */
+const R = path.resolve(__dirname, '..'), OUT = path.join(R, process.env.TK_DIR || 'assets/pub'), IMG = path.join(OUT, 'img');
+const PAGES = process.env.TK_PAGES ? process.env.TK_PAGES.split(';').map(s => s.split(':')) : [['ja', 'warm-c/demo.html'], ['en', 'warm-c/en/demo.html']], CHARS = process.env.TK_SET ? `chars-${process.env.TK_SET}.json` : 'chars.json';
 /* [元の画像, 作る幅, 画質] */
 const JOBS = [
   ['assets/img/fv/food-sp-1649.webp', [860, 1300], .8],
@@ -44,7 +46,7 @@ const JOBS = [
   if (!CHARS_ONLY) fs.writeFileSync(path.join(OUT, 'img.json'), JSON.stringify(man, null, 1) + '\n');
   /* 文字：書体と太さごとに、トップ（日英）で使うもの。日付で出し分ける文（data-from / data-until）は、消えている方も入れる */
   const use = {}, add = (l, k, t) => { const s = ((use[l] ??= {})[k] ??= new Set()); for (const c of t) if (c.codePointAt(0) >= 0x20) s.add(c); };
-  for (const [l, f] of [['ja', 'warm-c/demo.html'], ['en', 'warm-c/en/demo.html']]) {
+  await Promise.all(PAGES.map(async ([l, f]) => {
     const html = fs.readFileSync(path.join(R, f), 'utf8'), dated = [...html.matchAll(/<(tr|a|div|p|span)\b[^>]*data-(?:from|until)=[^>]*>.*?<\/\1>/gs)].map(m => m[0].replace(/<[^>]+>/g, '')).join('');
     for (const w of [390, 768, 1440]) {
       const q = await b.newPage({ viewport: { width: w, height: 900 } }); await q.goto('file:///' + path.join(R, f).replace(/\\/g, '/')); await q.waitForTimeout(1200);
@@ -66,9 +68,9 @@ const JOBS = [
       await q.close();
     }
     for (const k in use[l]) add(l, k, dated);
-  }
+  }));
   const json = {}; for (const l in use) { json[l] = {}; for (const k in use[l]) json[l][k] = [...use[l][k]].sort().join(''); }
-  fs.writeFileSync(path.join(OUT, 'chars.json'), JSON.stringify(json, null, 1) + '\n');
+  fs.writeFileSync(path.join(OUT, CHARS), JSON.stringify(json, null, 1) + '\n');
   for (const l in json) console.log(l, Object.entries(json[l]).map(([k, v]) => k + ' ' + [...v].length).join(' / '));
   await b.close();
 })();

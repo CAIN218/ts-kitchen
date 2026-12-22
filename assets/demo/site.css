@@ -1,0 +1,41 @@
+/* 確認用デモ（demo/）の全ページ共通：フッター B案（2026-12-22 yuga 承認）と、小さな共通の直し。
+   「~~」は tools/build_demo.py が、今までの指定より必ず優先される書き方に置き換える */
+footer.fx~~{display:block!important;margin:0!important;padding:0!important;border:0!important;background:#1c2b45!important;color:#f7f3ec;font-size:14px;line-height:1.5;--cv-h:470px}
+footer.fx~~ :is(div,nav,ul,li,p,a,img,svg){box-sizing:border-box;margin:0!important;padding:0!important;border:0!important;background:none;max-width:none}
+footer.fx~~ ul{list-style:none!important}
+footer.fx~~ li::before{display:none!important}
+footer.fx~~ a{display:inline-flex!important;align-items:center;min-height:44px;color:#f7f3ec!important;font-size:14px!important;font-weight:500!important;letter-spacing:.02em!important;line-height:1.4!important;text-decoration:none!important;white-space:nowrap;opacity:1!important}
+footer.fx~~ .fx-in{max-width:1296px;margin:0 auto!important;padding:28px var(--gutter,20px) calc(20px + env(safe-area-inset-bottom))!important}
+footer.fx~~ .fx-top{display:flex;align-items:center;justify-content:space-between}
+footer.fx~~ .fx-logo{gap:12px;font-family:Fraunces,serif!important;font-size:17px!important;font-weight:600!important;letter-spacing:0!important}
+footer.fx~~ .fx-logo img{width:46px!important;height:46px!important;clip-path:circle(50%);padding:2px!important;background:#f2eadb!important;flex:none}
+footer.fx~~ .fx-sns{display:flex;margin-right:-12px!important}
+footer.fx~~ .fx-sns a{width:44px;justify-content:center}
+footer.fx~~ .fx-st{margin-top:14px!important}
+footer.fx~~ .fx-h{font-family:var(--f-head)!important;font-size:16px!important}
+footer.fx~~ .fx-st ul{display:flex;flex-wrap:wrap;margin:0 -10px!important}
+footer.fx~~ .fx-st li a{padding:0 10px!important;color:#e3b566!important}
+footer.fx~~ .fx-ln{display:grid;grid-template-columns:1.15fr 1fr;column-gap:16px;margin-top:12px!important}
+footer.fx~~ .fx-ln li{display:block}
+footer.fx~~ .fx-ln li a{min-width:44px}
+footer.fx~~ .fx-bt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px;margin-top:12px!important}
+footer.fx~~ .fx-bt p{font-size:12px!important;color:#c9cfd9!important;letter-spacing:0!important}
+footer.fx~~ .fx-bt a{font-size:12.5px!important;font-weight:400!important}
+footer.fx~~ a[aria-current]{text-decoration:underline!important;text-underline-offset:6px;text-decoration-thickness:1px!important}
+footer.fx~~ a:focus-visible{outline:2px solid #e3b566!important;outline-offset:2px!important}
+@media(hover:hover){footer.fx~~ :is(li,.fx-bt,.fx-st) a:hover{text-decoration:underline!important;text-underline-offset:6px}}
+@media(max-width:379px){footer.fx~~ .fx-logo{font-size:16px!important;gap:8px}}
+@media(max-width:349px){footer.fx~~ .fx-logo{font-size:14px!important}footer.fx~~ .fx-logo img{width:38px!important;height:38px!important}footer.fx~~ .fx-ln{column-gap:8px}footer.fx~~ .fx-ln a{letter-spacing:0!important;font-size:13.5px!important}}
+@media(min-width:600px) and (max-width:1100px){footer.fx~~{--cv-h:330px}footer.fx~~ .fx-in{padding-top:36px!important}
+  footer.fx~~ .fx-st{display:flex;align-items:center;gap:20px}footer.fx~~ .fx-ln{display:block}footer.fx~~ .fx-ln ul{display:flex;flex-wrap:wrap;gap:0 28px}}
+@media(min-width:1101px){footer.fx~~{--cv-h:276px}
+  footer.fx~~ .fx-in{display:grid;grid-template-columns:minmax(300px,1fr) auto;column-gap:80px;align-items:start;padding-top:44px!important}
+  footer.fx~~ .fx-top{flex-direction:column;align-items:flex-start;gap:6px;grid-row:1/3}
+  footer.fx~~ .fx-logo{font-size:19px!important;gap:14px}footer.fx~~ .fx-logo img{width:52px!important;height:52px!important}
+  footer.fx~~ .fx-sns{margin:0 0 0 -12px!important}
+  footer.fx~~ .fx-st{display:flex;align-items:center;gap:24px;grid-column:2;margin:0!important}
+  footer.fx~~ .fx-ln{display:block;grid-column:2;margin:0!important}footer.fx~~ .fx-ln ul{display:flex;gap:0 34px}
+  footer.fx~~ .fx-bt{grid-column:1/-1;margin-top:26px!important}}
+/* 店舗の情報へ飛んだ時、固定のヘッダーに店名が隠れないように */
+[id^=store-]~~{scroll-margin-top:16px!important}
+main:focus{outline:none!important}

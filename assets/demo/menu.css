@@ -1,0 +1,55 @@
+/* メニューのページ（確認用デモ）。スマホは、お店の画像を料理ごとに切り出して縦に並べる。中身・値段・印は画像のまま（切り出しの位置は tools/menu_layout.py） */
+.mn~~{padding:8px 0 72px!important}
+.mn~~ .wrap{display:block!important}
+.mn~~ :is(.mn-stores,.mn-cats) a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none!important;white-space:nowrap;letter-spacing:0;-webkit-tap-highlight-color:transparent}
+.mn~~ .mn-stores{display:flex;margin:0!important;border-bottom:1px solid var(--rule)}
+.mn~~ .mn-stores a{flex:1;min-height:52px;margin-bottom:-1px;border-bottom:3px solid transparent;color:var(--ink-2)!important;font-family:var(--f-head);font-size:clamp(14px,4vw,18px);font-weight:500}
+.mn~~ .mn-stores a[aria-selected=true]{border-bottom-color:var(--ink);color:var(--ink)!important;font-weight:700}
+.mn~~ .mn-cats{display:flex;flex-wrap:wrap;gap:8px;margin:0!important;padding:16px 0 4px!important}
+.mn~~ .mn-cats a{min-height:44px;padding:0 18px!important;border:1px solid var(--ink-2);border-radius:999px!important;background:var(--paper);color:var(--ink)!important;font-size:14px;font-weight:500}
+.mn~~ .mn-cats a[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fffaf2!important}
+.mn~~ :is(.mn-stores,.mn-cats) a:focus-visible,.mn~~ .mn-open:focus-visible{outline:2px solid var(--ink)!important;outline-offset:3px}
+.mn~~ .mn-read{margin:0!important;padding:0!important;font-size:14px!important;line-height:1.5!important}
+.mn~~ .mn-read a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:5px}
+.mn~~ .mn-h{margin:40px 0 8px!important;font-size:24px!important}
+html.js~~ .mn .mn-h{position:absolute;width:1px;height:1px;margin:0!important;overflow:hidden;clip-path:inset(50%)}
+html.js~~ .mn :is(.mn-store,.mn-p)[hidden],html.js~~ .mn:not(.on) :is(.mn-store:not(#harajuku),.mn-p:not(#harajuku-dish)),html.js.mn-wait~~ .mn:not(.on) .mn-store{display:none!important}
+.mn~~ .mn-open{display:block;margin:4px 0 0;border-radius:0!important;background:none!important;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.mn~~ .mn-open img{display:block;width:100%!important;height:auto!important;max-width:none!important;margin:0!important;border-radius:0!important;box-shadow:none!important}
+.mn~~ :is(.mn-flow,.mn-half,.mn-full){display:none!important}
+.mn~~ .mn-cap{margin:10px 0 0!important;color:var(--ink-2)!important;font-size:13px!important;text-align:center!important;max-width:none!important}
+.mn~~ .menu-actions{display:flex!important;justify-content:center!important;margin:28px 0 0!important;max-width:none!important;padding:0!important;background:none!important}
+.mn~~ .menu-actions .btn{min-width:min(100%,320px);justify-content:center;text-align:center;white-space:nowrap}
+.mn~~ .mn-note{max-width:900px;margin:48px 0 0!important;padding:0!important;scroll-margin-top:24px;outline:none}
+.mn~~ .mn-note h2{margin:0 0 12px!important;font-size:20px!important;line-height:1.5!important}
+.mn~~ .mn-note p{margin:0 0 12px!important;max-width:none!important;color:var(--ink)!important;font-size:15px!important;line-height:1.9!important}
+.mn~~ .mn-err{margin:12px 0 0!important;padding:0!important;color:var(--ink)!important;font-size:15px!important}
+.mn~~ .mn-err button{min-height:44px;margin-left:8px;padding:0 20px;border:1px solid var(--ink);border-radius:999px!important;background:none;color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+@media(max-width:767px){
+  .mn~~ .mn-cats{position:sticky;top:var(--hd-h,64px);z-index:5;flex-wrap:nowrap;gap:6px;margin:0 calc(var(--gutter)*-1)!important;padding:10px var(--gutter) 8px!important;background:var(--paper)}
+  .mn~~ .mn-cats a{flex:0 1 auto;min-width:0;padding:0 clamp(8px,3.8vw,18px)!important;font-size:clamp(12.5px,3.6vw,14px)}
+  .mn~~ .mn-cats a:first-child:nth-last-child(4),.mn~~ .mn-cats a:first-child:nth-last-child(4)~a{flex:1 1 auto;padding:0 clamp(5px,2vw,14px)!important}
+  .mn~~ .mn-open{margin:0 calc(var(--gutter)*-1)}
+  .mn~~ .mn-flow{display:block!important;overflow:hidden;background:var(--bg)}
+  .mn~~ .mn-flow span{box-sizing:border-box}
+  .mn~~ .t{display:block;flex:none;background-repeat:no-repeat}
+  .mn~~ .w{display:flex;align-items:center;justify-content:center;padding:2px 12px}
+  .mn~~ .w:first-child{padding-top:14px}
+  .mn~~ .w.p1{padding-top:12px}.mn~~ .w.p2{padding-bottom:12px}.mn~~ .w.p3{padding-top:12px;padding-bottom:12px}
+  .mn~~ .w:not(.on)+.g{margin-top:10px}
+  .mn~~ .st{display:block}
+  .mn~~ .g{display:grid;border-top:1px dashed rgba(255,255,255,.42)}
+  .mn~~ .g2{grid-template-columns:1fr 1fr}
+  .mn~~ .c{display:flex;justify-content:center;align-items:flex-start;padding:10px 0;border-top:1px dashed rgba(255,255,255,.42);margin-top:-1px}
+  .mn~~ .g2 .c:nth-child(even){border-left:1px dashed rgba(255,255,255,.42)}
+  .mn~~ .g2 .c:last-child:nth-child(odd){grid-column:1/-1}
+  .mn~~ .g2 .c:last-child:nth-child(odd) .t{max-width:50%}
+  .mn~~ .light .t{filter:brightness(1.07)}
+}
+@media(min-width:768px) and (max-width:1100px){.mn~~ .two .mn-half{display:block!important;background:var(--bg)}.mn~~ .mn-open:not(.two) .mn-full{display:block!important}}
+@media(min-width:1101px){.mn~~ .mn-open .mn-full{display:block!important}}
+@media(min-width:768px){.mn~~ .mn-open.tall{max-width:860px;margin-left:auto;margin-right:auto}}
+/* 固定の予約ボタン：店名が入るので1行に収める */
+body[data-page=menu]~~>.fab span{white-space:nowrap}
+body[data-page=menu]~~ .page-hero .wrap{max-width:1296px!important}
+body[data-page=menu]~~ .page-hero .wrap>*{margin-left:0!important;max-width:none!important}

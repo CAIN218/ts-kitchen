@@ -3,14 +3,15 @@
 元のフォント（OFL）は .fonts-src/ に置く（git には入れない）。無ければ公式の配布元の決まった版から取り、中身を照合してから使う。
 必要なもの：pip install -r tools/requirements.txt
 ここに無い文字がページに出ても（WordPress の管理画面で直した時など）、assets/fonts/ の全体のフォントから読まれるので同じ書体で出る。"""
-import hashlib, json, re, sys, shutil, tempfile, urllib.request
+import hashlib, json, os, re, sys, shutil, tempfile, urllib.request
 from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
 R = Path(__file__).resolve().parent.parent
-SRC, P = R / ".fonts-src", R / "assets" / "pub"
+SRC, P = R / ".fonts-src", R / os.environ.get("TK_DIR", "assets/pub")
+SET = os.environ.get("TK_SET", ""); TAG, SUF = SET or "top", f"-{SET}" if SET else ""   # 確認用デモ（build_demo.py）から呼ぶ時の、ページの組の名前
 OUT = Path(tempfile.mkdtemp())   # 全部できてから assets/pub/fonts に入れ替える（途中で止まっても今のフォントは消えない）
 FILES = {"Zen Old Mincho|500": "ZenOldMincho-Medium", "Zen Old Mincho|700": "ZenOldMincho-Bold",
          "Zen Kaku Gothic New|400": "ZenKakuGothicNew-Regular", "Zen Kaku Gothic New|500": "ZenKakuGothicNew-Medium", "Zen Kaku Gothic New|700": "ZenKakuGothicNew-Bold"}
@@ -47,7 +48,7 @@ def cut(src, cps, name, features, wght=None):
     s = subset.Subsetter(o); s.populate(unicodes=cps); s.subset(f); subset.save_font(f, str(OUT / name), o)
     return (OUT / name).stat().st_size // 1024
 
-chars = json.loads((P / "chars.json").read_text(encoding="utf-8"))
+chars = json.loads((P / f"chars{SUF}.json").read_text(encoding="utf-8")); chars.pop("_page", None)
 css = "/* tools/build_page_fonts.py が作る。手で直さない */\n"
 for key, file in FILES.items():
     fam, w = key.split("|"); ttf = source(file); have = set(TTFont(ttf).getBestCmap())
@@ -58,7 +59,7 @@ for key, file in FILES.items():
     both, ja = need["en"], need["ja"] - need["en"]   # 英語ページでも使う記号は別にして、英語ページで日本語のフォントを読まない
     for tag, cps in (("ja", ja), ("sym", both)):
         if not cps: continue
-        name = f"{file}-top-{tag}.woff2"; kb = cut(ttf, cps, name, ["*"]); print(name, len(cps), f"{kb}KB")
+        name = f"{file}-{TAG}-{tag}.woff2"; kb = cut(ttf, cps, name, ["*"]); print(name, len(cps), f"{kb}KB")
         css += f'@font-face{{font-family:"{fam}";font-style:normal;font-weight:{w};font-display:swap;src:url(fonts/{name}) format("woff2");unicode-range:{ranges(cps)}}}\n'
 # 英字：基本の英数字と記号だけにする（太さの変化はそのまま使える）
 base = (R / "assets" / "fonts.css").read_text(encoding="utf-8")
@@ -68,11 +69,11 @@ for fam in ("Figtree", "Fraunces"):
     faces = re.findall(r'@font-face\{font-family:"' + fam + r'";font-style:normal;font-weight:(\d+);font-display:swap;src:url\(fonts/([\w.-]+-latin-\d+\.woff2)\)', base)
     files = {f for _, f in faces}; 
     if len(files) != 1: raise SystemExit(f'{fam}: {faces}')
-    src = R / "assets" / "fonts" / files.pop(); have = set(TTFont(src).getBestCmap()); name = f"{fam}-top.woff2"
+    src = R / "assets" / "fonts" / files.pop(); have = set(TTFont(src).getBestCmap()); name = f"{fam}-{TAG}.woff2"
     print(name, f"{src.stat().st_size // 1024}KB →", f"{cut(src, LAT & have, name, ['*'], (min(int(w) for w, _ in faces), max(int(w) for w, _ in faces)))}KB")
     for w, _ in faces: css += f'@font-face{{font-family:"{fam}";font-style:normal;font-weight:{w};font-display:swap;src:url(fonts/{name}) format("woff2");unicode-range:{ranges(LAT & have)}}}\n'
 DST = P / "fonts"; DST.mkdir(parents=True, exist_ok=True)
-for old in DST.glob("*.woff2"): old.unlink()
+for old in DST.glob(f"*-{TAG}*.woff2"): old.unlink()
 for new in OUT.glob("*.woff2"): shutil.copy(new, DST / new.name)
 shutil.rmtree(OUT)
-(P / "fonts.css").write_text(css, encoding="utf-8", newline="\n")
+(P / f"fonts{SUF}.css").write_text(css, encoding="utf-8", newline="\n")
