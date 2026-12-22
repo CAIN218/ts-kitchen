@@ -99,7 +99,10 @@ def js_wp(j, kind):
         for k in ("cat", "page"):
             one(f"q.delete('{k}')", f"q.delete('tk_{k}')"); one(f"q.set('{k}'", f"q.set('tk_{k}'"); one(f"q.get('{k}')", f"q.get('tk_{k}')")
     j = rename_sel(j); j = rename_attr(j); j = re.sub(r"className='([^']*)'", lambda m: f"className='{rename_class(m.group(1))}'", j)
-    if sub_only: j = f"/* assets/wp/form.js */\n{(W / 'form.js').read_text(encoding='utf-8').strip()}\n" + j
+    # 制作のメモ（名前や日付の入ったコメント）は公開用から取る
+    clean = lambda s: re.sub(r"('(?:\\.|[^'\\\n])*'|\"(?:\\.|[^\"\\\n])*\")|/\*.*?\*/", lambda m: m.group(1) or "", s, flags=re.S)
+    j = clean(j); must("yuga" not in j, f"{kind}.js に制作のメモが残る")
+    if sub_only: j = f"/* assets/wp/form.js */\n{clean((W / 'form.js').read_text(encoding='utf-8')).strip()}\n" + j
     left = [w for w in ("デモです", "This is a demo", "pub-demo") if w in j]; must(not left, f"{kind}.js にデモのものが残る：{left}")
     return j
 
@@ -137,7 +140,7 @@ def cf7_form():
         out = []
         for l, x in src.items():
             m = re.search(pat, x, re.S); must(m, f"お問い合わせの文（{l}）：{pat}")
-            out.append(f'<span lang="{l}">' + re.sub(r'href="([^"]*)"', lambda h: f'href="{CONF["site"] + link(h.group(1), l, "media")}"', re.sub(r"<wbr[^>]*>", "", m.group(1))) + "</span>")
+            out.append(f'<span lang="{l}">' + re.sub(r'href="([^"]*)"', lambda h: f'href="{posixpath.join(CONF["site"] + "/", link(h.group(1), l, "media")) if "://" not in h.group(1) else h.group(1)}"', re.sub(r"<wbr[^>]*>", "", m.group(1))) + "</span>")
         t = "<br>".join(out); must(not re.search(r"[\[\]{}]", t), "ひな形で意味を持つ記号"); return t
     t = (W / "cf7-form.txt").read_text(encoding="utf-8")
     for k, v in {"KINDS": " ".join(f'"{x}"' for x in kinds().values()), "NOTE": pick(r'id="msg-note"><span[^>]*>(.*?)</span></p>'), "AGREE": pick(r'<p class="chk"><label><input type="checkbox"> <span[^>]*>(.*?)</span></label>'), "CAPTCHA": pick(r'<p class="f-note"><span[^>]*>([^<]*(?:<wbr[^>]*>[^<]*)*reCAPTCHA.*?)</span></p>')}.items(): t = t.replace("{{" + k + "}}", v)
@@ -168,12 +171,12 @@ def page(lang, key):
     b = re.sub(r"<!--.*?-->", "", b, flags=re.S)
     must("<script" not in b and not re.search(r"\son\w+=", b), "本文に script がある")
     b = re.sub(r'\bhref="([^"]*)"', lambda m: f'href="{link(m.group(1), lang, key)}"', b)
-    b = safe_text(rename_attr(b)); must(not re.search(r'href="[^"]*[?&](cat|page|p|s|m|name|year)=[^"]*"', re.sub(r'href="https?://(?!glutenfree\.co\.jp)[^"]*"', "", b)), "WordPress が別の意味で使う名前がリンクにある")
+    b = safe_text(rename_attr(b)); must(not re.search(r'href="[^"]*[?&](cat|page|p|s|m|name|year)=[^"]*"', re.sub(r'href="https?://(?!glutenfree\.co\.jp)[^"]*"', "", html.unescape(b))), "WordPress が別の意味で使う名前がリンクにある")
     left = re.findall(r'(?:href|src|srcset|data-\w+)="(?:\.\.?/|[a-z-]+/)[^"]*"|assets/|pub-demo|デモ', b); must(not left, f"{lang}/{key} に相対の行き先が残る：{left[:3]}")
     old = [w for w in OLD if w in b + title + desc]; must(not old, f"{lang}/{key} に古い言葉がある：{old}")
     body = (f"<!-- wp:html -->\n<!-- tsk:page={lang}/{key or 'home'} -->\n<!-- 手で直さない。元は GitHub の demo/（tools/build_wp_site.py で作る） -->\n"
             f'<div class="tsk-root">{b.strip()}\n</div>\n<!-- /wp:html -->\n')
-    url = lambda l: CONF["site"] + site_path(l, key); e = lambda s: html.escape(html.unescape(s), quote=True); og = "{{IMG:tsk-v2-ogp.jpg}}"
+    url = lambda l: CONF["site"] + site_path(l, key); e = lambda s: html.escape(html.unescape(s), quote=True); og = media("assets/wp/img/ogp.jpg")
     article = key.startswith("news/")
     meta = [f'<meta name="description" content="{e(desc)}">', f'<link rel="canonical" href="{url(lang)}">',
             *[f'<link rel="alternate" hreflang="{h}" href="{url(l)}">' for h, l in (("ja", "ja"), ("en", "en"), ("x-default", "ja"))],
@@ -226,8 +229,9 @@ def php(heads, vers):
 # ---------- まとめる ----------
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--media-base", default=CONF["media_base"]); ap.add_argument("--assets-base", default=CONF["assets_base"]); ap.add_argument("--cf7", default=CONF["cf7"]); ap.add_argument("--out"); o = ap.parse_args()
+    must(all(u.startswith("https://") for u in NEW.values()), "replaced には https:// からのアドレスを書く")
     for u in filter(None, (o.media_base, o.assets_base, *NEW.values())): must(re.fullmatch(r"(?:https://[\w.-]+/|/)?[\w./-]+", u), f"アドレスの形：{u}")
-    must(not o.out or (o.cf7 and re.fullmatch(r'\[contact-form-7 id="\w+" title="[^"\[\]\\]*"\]', o.cf7)), "新しく作ったフォームのショートコードを、wp_site.json の cf7 か --cf7 に入れる（今のフォーム 394 は使わない）")
+    must(not o.out or (o.cf7 and not re.search(r'id="(394|8a2859b)"', o.cf7) and re.fullmatch(r'\[contact-form-7 id="\w+" title="[^"\[\]\\]*"\]', o.cf7)), "新しく作ったフォームのショートコードを、wp_site.json の cf7 か --cf7 に入れる（今のフォーム 394 は使わない）")
     out = R / "wp-site"; must(bool(o.out) == bool(o.media_base), "--media-base と --out は一緒に使う"); shutil.rmtree(out, ignore_errors=True)
     T = out / "tsk"; [(out / d).mkdir(parents=True) for d in ("pages/ja", "pages/en", "snippet", "tsk/fonts", "tsk/fonts-all", "tsk/img", "media")]
     put = lambda f, s: f.write_text(s, encoding="utf-8", newline="\n")
@@ -246,7 +250,7 @@ def main():
     put(T / "fonts-rest.css", rest.replace("url(../fonts/", "url(fonts-all/"))
     for f in ("icon-48.png", "icon-192.png", "apple-touch-icon.png"): shutil.copyfile(W / "img" / f, T / "img" / f)
     # ページ
-    IMG["assets/wp/img/ogp.jpg"] = "tsk-v2-ogp.jpg"; heads = {}
+    heads = {}
     fname = lambda k: (k or "home").replace("/", "-") + ".html"
     for lang in ("ja", "en"):
         for key in PAGES: body, heads[f"{lang}/{key or 'home'}"] = page(lang, key); put(out / "pages" / lang / fname(key), body)
@@ -265,6 +269,7 @@ def main():
             s = re.sub(r"\{\{IMG:([\w.-]+)\}\}", lambda m: full.get(m.group(1), slash(o.media_base) + m.group(1)), f.read_text(encoding="utf-8")).replace("{{ASSETS}}", slash(o.assets_base)).replace("{{CF7}}", o.cf7); must("{{" not in s, f"{f.name} に印が残る")
             t = to / f.relative_to(out); t.parent.mkdir(parents=True, exist_ok=True); put(t, s)
         print("貼るだけの形：", to)
+        if any("date to be added on publication" in f.read_text(encoding="utf-8") for f in (to / "pages").rglob("*.html")): print("注意：プライバシーポリシーの制定日が、まだ仮の文のまま（公開の前に tools/privacy_content.json を直して作り直す）")
 
 def css_wp_free(s):
     """assets/wp/wp.css は、強さを自分で書いてあるので、余白だけ取る"""

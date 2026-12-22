@@ -1,4 +1,4 @@
-<p><label>お問い合わせの種類 / Type of inquiry [select* tk-type {{KINDS}}]</label></p>
+<p><label>お問い合わせの種類 / Type of inquiry [select* tk-type include_blank {{KINDS}}]</label></p>
 <p><label>企業名 / Company [text tk-company autocomplete:organization]</label></p>
 <p><label>お名前 / Name [text* your-name autocomplete:name]</label></p>
 <p><label>メールアドレス / Email [email* your-email autocomplete:email]</label></p>

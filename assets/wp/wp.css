@@ -23,7 +23,7 @@ html.js:not(#_#_) .tk-cf7{display:none!important}
 html:not(.js):not(#_#_) :is(.wc-steps,.wc3-body){display:none!important}
 html:not(#_#_) .tk-cf7 :is(label,input:not([type=checkbox],[type=submit]),select,textarea){display:block;width:100%;box-sizing:border-box;font:inherit}
 html:not(#_#_) .tk-cf7 :is(input:not([type=checkbox],[type=submit]),select,textarea){min-height:44px;margin:4px 0 16px;padding:8px 12px;border:1px solid #4a5567;background:#fdfaf4;color:#1c2b45}
-html:not(#_#_) .tk-cf7 [type=submit]{min-height:48px;padding:10px 32px;border:1px solid #1c2b45;border-radius:999px;background:#1c2b45;color:#fdfaf4;font:inherit;font-weight:700;cursor:pointer}
+html:not(#_#_#_#_#_#_) .tk-cf7 [type=submit]{min-height:48px;padding:10px 32px;border:1px solid #1c2b45;border-radius:999px!important;background:#1c2b45;color:#fdfaf4;font:inherit;font-weight:700;cursor:pointer}
 html:not(#_#_) .tk-cf7 p{margin:0 0 16px}
 html:not(#_#_) .tk-cf7 form.init .wpcf7-response-output{display:none}
 /* 送れなかった時の知らせ：入力もれの知らせと同じ見た目に */

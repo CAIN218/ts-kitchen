@@ -27,7 +27,7 @@ function tsk_site_page() {
 		return null;
 	}
 	$page = null;
-	if ( isset( $_GET['elementor-preview'] ) || is_customize_preview() ) { // 編集の画面では何もしない（編集に要る JS を外さないため）
+	if ( isset( $_GET['elementor-preview'] ) || is_customize_preview() || is_embed() ) { // 編集の画面と、埋め込み用の表示では何もしない（編集に要る JS を外さないため）
 		return null;
 	}
 	$post = is_page() ? get_queried_object() : null;
