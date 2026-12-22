@@ -358,6 +358,7 @@
   var done=false,go=function(){if(done)return;done=true;requestAnimationFrame(function(){r.classList.remove('fv-wait')})};
   var im=document.querySelector('.fvx-band img'),ps=[];if(im&&im.decode)ps.push(im.decode().catch(function(){}));if(document.fonts&&document.fonts.ready)ps.push(document.fonts.ready);
   Promise.all(ps).then(go);setTimeout(go,1200);
+  var pn=document.querySelector('.fv8-panel');pn.addEventListener('animationend',function(e){if(e.target===pn)r.classList.add('fv-done')});
   /* 2026-12-21（yuga「ちょっと動かしたらアニメーションが終わって、ご予約や上のタブを出してほしい」）：
      スクロール・スワイプ・ホイール・キー操作があったら、待ち時間を飛ばして帯とヘッダーをすぐ（約0.4秒で）出す。スクロールは止めない。
      写真の拡大は速めない（急に縮んで「がくん」と見えるため）。帯とヘッダーだけ2倍の速さにする */

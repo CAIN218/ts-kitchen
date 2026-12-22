@@ -2417,10 +2417,12 @@ html[data-warm="c"][data-fb][lang="en"] #stores .st-note:not(#_):not(#_):not(#_)
   html[data-warm="c"][data-fb][lang="ja"][data-fv="8"] .hero .fv8-panel h1:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) br{display:inline!important}
 }
 /* スマホのファーストビュー（yuga「最初から下の帯だけ見えている。上のバーと同じ瞬間に」「写真を大きく、下の帯はコンパクトに」）：
-   写真を画面いっぱいに敷き、帯はその上に重ねる。上のバーは上から、帯は下から、同じ時間・同じ速さで出る。横向きのスマホは別の組み方（上の max-height:500px）のまま */
+   写真を画面いっぱいに敷き、帯はその上に重ねる。上のバーは上から、帯は下から、同じ時間・同じ速さで出る。横向きのスマホは別の組み方のまま。
+   一度出たら（html.fv-done）動きを外す：画面を回した時に、帯が消えて出直さないように */
+html.fv-done[data-warm="c"][data-fb][data-fv="8"] .hero .fv8-panel:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){animation:none!important}
 @keyframes wc-fv8-rise{from{opacity:0;transform:translate3d(0,100%,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@media(max-width:559px),(max-width:767px) and (min-height:501px){
-  html[data-warm="c"][data-fb][data-fv="8"] .hero:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){height:100svh!important;min-height:440px;overflow:hidden}
+@media(max-width:767px) and (orientation:portrait){
+  html[data-warm="c"][data-fb][data-fv="8"] .hero:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){height:100svh!important;min-height:440px!important;overflow:hidden}
   html[data-warm="c"][data-fb][data-fv="8"] .hero .hero-in:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block!important;height:100%!important;min-height:0}
   html[data-warm="c"][data-fb][data-fv="8"] .hero .fvx-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:absolute!important;inset:0;height:auto!important;min-height:0}
   html[data-warm="c"][data-fb][data-fv="8"] .hero .fv8-panel:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:absolute!important;left:0!important;right:0!important;bottom:0!important;padding:12px var(--gutter) 8px!important}
@@ -2431,6 +2433,6 @@ html[data-warm="c"][data-fb][lang="en"] #stores .st-note:not(#_):not(#_):not(#_)
   html[data-warm="c"][data-fb][data-fv="8"] .hero .fv8-panel .row .btn:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){height:44px!important;min-height:44px!important;margin:10px 0 0!important}
   html[data-warm="c"][data-fb][data-fv="8"] .hero .fv8-panel .sub:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:12px!important;line-height:1.5!important;margin:4px 0 0!important}
 }
-@media (max-width:559px) and (prefers-reduced-motion:no-preference),(max-width:767px) and (min-height:501px) and (prefers-reduced-motion:no-preference){
+@media (max-width:767px) and (orientation:portrait) and (prefers-reduced-motion:no-preference){
   html.js[data-warm="c"][data-fb][data-fv="8"] .hero .fv8-panel:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){animation-name:wc-fv8-rise!important;animation-duration:.8s!important}
 }
