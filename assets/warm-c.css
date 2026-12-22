@@ -2281,7 +2281,8 @@ html[data-warm="c"] .cf7 .chk span[lang]:not(#_):not(#_):not(#_):not(#_):not(#_)
 /* トップの新しい案（new.html。2026-12-22 yuga）：スライドの店名は、丸い札をやめて写真になじむ明朝の白い文字に。読めるように下だけ少し暗くする */
 html[data-warm="c"][data-new] .wc-car .is-store::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(to top,rgba(28,43,69,.72),rgba(28,43,69,0));pointer-events:none}
 html[data-warm="c"][data-new] .wc-car figcaption:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){z-index:1;left:20px;bottom:14px;padding:0;background:none!important;border-radius:0!important;font-family:var(--f-head);font-size:20px;font-weight:500;line-height:1.4;letter-spacing:.06em;color:#fffaf2!important}
-html[data-warm="c"][data-new] .wc-car .car-s img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover}
+html[data-warm="c"][data-new] .wc-car .car-s:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){aspect-ratio:4/3!important;overflow:hidden}
+html[data-warm="c"][data-new] .wc-car .car-s img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover}
 /* お店で買える商品：かごの写真1枚 */
 html[data-warm="c"][data-new] .shop-top .shop-ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;margin:28px 0 32px}
 html[data-warm="c"][data-new] .shop-top .shop-ph img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:0!important}

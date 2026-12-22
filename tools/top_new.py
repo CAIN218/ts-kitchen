@@ -29,7 +29,7 @@ def apply(x, lang, up):
     for i, (src, w, h, ja, en, pos) in enumerate(SLIDES):
         name = T(ja, en)
         size = f' width="{w}" height="{h}"' if w else ''
-        st = f' style="object-position:{pos}"' if pos else ''
+        st = f' style="object-position:{pos}!important"' if pos else ''
         out += (f'<figure class="car-s{" is-store" if name else ""}" role="group" aria-roledescription="slide" aria-label="{i + 1} / {len(SLIDES)}">'
                 f'<img src="{up}{src}"{size}{st} alt="{name or T("料理の写真", "One of our dishes")}" loading="eager" decoding="async" data-car-img>'
                 + (f'<figcaption>{name}</figcaption>' if name else '') + '</figure>')
