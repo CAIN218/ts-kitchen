@@ -15,7 +15,7 @@ const ALL = ['', 'menu', 'products', 'about', 'consulting', 'media', 'news', 'ne
 const PAGES = arg('pages', '') ? arg('pages').split(',').map(p => p === 'top' ? '' : p) : ALL;
 const UP = '/wp-content/uploads/', TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 fs.mkdirSync(OUT, { recursive: true });
-if (!flag('no-build')) execFileSync(process.platform === 'win32' ? 'python' : 'python3', ['tools/build_wp_site.py', '--media-base', UP + '2027/01/', '--assets-base', UP + 'tsk/', '--out', path.relative(R, READY)], { cwd: R, stdio: 'inherit', env: { ...process.env, PYTHONUTF8: '1' } });
+if (!flag('no-build')) execFileSync(process.platform === 'win32' ? 'python' : 'python3', ['tools/build_wp_site.py', '--media-base', UP + '2027/01/', '--assets-base', UP + 'tsk/', '--out', path.relative(R, READY), '--cf7', '[contact-form-7 id="mock" title="mock"]'], { cwd: R, stdio: 'inherit', env: { ...process.env, PYTHONUTF8: '1' } });
 const heads = JSON.parse(fs.readFileSync(path.join(READY, 'heads.json'), 'utf8')), problems = [], note = (...a) => { problems.push(a.join(' ')); console.log('  ✗', ...a); };
 
 /* ── WordPress に似せたページ ── */
@@ -24,7 +24,7 @@ const CF7 = `<div class="wpcf7 no-js" id="wpcf7-f394-p4224-o1" lang="ja" dir="lt
 %F%<div class="wpcf7-response-output" aria-hidden="true"></div></form></div>
 <script>/* Contact Form 7 の動きのまね。?cf7= で結果を変える */(function(){var q=new URLSearchParams(location.search).get('cf7')||'mail_sent',n=0;window.cf7Sent=[];if(q==='none')return;
 document.addEventListener('change',function(e){if(!e.target.closest('.wpcf7'))return;setTimeout(function(){var t='tok'+(++n);document.querySelector('[name=_wpcf7_recaptcha_response]').value=t;document.dispatchEvent(new CustomEvent('wpcf7grecaptchaexecuted',{detail:{token:t}}))},80)});
-window.wpcf7={submit:function(f){/* 本物と同じく、送信中の印があると何もしない。通信が切れると印が残る */var s=f.wpcf7=f.wpcf7||{status:'init'};if(s.status==='submitting')return Promise.resolve();s.status='submitting';if(q==='offline'&&!cf7Sent.length){cf7Sent.push('切れた');return Promise.reject({code:'fetch_error'})}setTimeout(function(){s.status=q},150);var d={};new FormData(f).forEach(function(v,k){d[k]=v});cf7Sent.push(d);setTimeout(function(){f.closest('.wpcf7').dispatchEvent(new CustomEvent('wpcf7submit',{bubbles:true,detail:{apiResponse:{status:q==='offline'?'mail_sent':q,invalid_fields:q==='validation_failed'?[{field:'your-email',message:'メールアドレスの形式をご確認ください。'}]:[]}}}))},150)}}})()</script>`;
+window.wpcf7={submit:function(f){if(q==='hang')return;/* 本物と同じく、送信中の印があると何もしない。通信が切れると印が残る */var s=f.wpcf7=f.wpcf7||{status:'init'};if(s.status==='submitting')return Promise.resolve();s.status='submitting';if(q==='offline'&&!cf7Sent.length){cf7Sent.push('切れた');return Promise.reject({code:'fetch_error'})}var ms=q==='slow'?3000:150;setTimeout(function(){s.status=q},ms);var d={};new FormData(f).forEach(function(v,k){d[k]=v});cf7Sent.push(d);setTimeout(function(){f.closest('.wpcf7').dispatchEvent(new CustomEvent('wpcf7submit',{bubbles:true,detail:{apiResponse:{status:q==='offline'||q==='slow'?'mail_sent':q==='other_field'?'validation_failed':q,invalid_fields:q==='validation_failed'?[{field:'your-email',message:'CF7 の日本語の文'}]:q==='other_field'?[{field:'your-tel',message:'画面に無い項目'}]:[]}}}))},ms)}}})()</script>`;
 function cf7Form() {   // ひな形（assets/wp/cf7-form.txt）を、Contact Form 7 が出す形に
   return fs.readFileSync(path.join(READY, 'snippet/cf7-form.txt'), 'utf8').replace(/\[(\w+)(\*?) ?([\w-]*)([^\]]*)\]/g, (m, type, req, name, rest) => {
     const wrap = s => `<span class="wpcf7-form-control-wrap" data-name="${name}">${s}</span>`;
@@ -122,7 +122,7 @@ function compare(label, a, b, demo, wp) {
   await Promise.all(Array.from({ length: Math.min(jobs.length, +arg('jobs', 5)) }, async () => {
     let own = await chromium.launch(); for (let j; (j = jobs.shift());) for (let t = 0; ; t++) try { await look(j, own); break; } catch (e) { if (t || !/crash|closed/i.test(e.message)) { note(j.join(' '), 'とまった', e.message.split('\n')[0]); break; } await own.close().catch(() => 0); own = await chromium.launch(); }
     await own.close(); }));
-  if (!flag('skip-actions') && fs.existsSync(path.join(__dirname, 'wp_check_actions.js'))) await require('./wp_check_actions.js')({ demo, sites, url, H, watch, note, pixels, OUT, chromium, jobs: +arg('jobs', 5), WIDTHS, LANGS });
+  if (!flag('skip-actions')) await require('./wp_check_actions.js')({ demo, sites, url, H, watch, note, pixels, OUT, chromium, jobs: +arg('jobs', 5), WIDTHS, LANGS });
   await b.close(); servers.forEach(s => s.close());
   fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(problems, null, 1)); console.log(problems.length ? `問題 ${problems.length} 件` : `問題なし（見た目の比較 ${count} 組）`); process.exit(problems.length ? 1 : 0);
 })();

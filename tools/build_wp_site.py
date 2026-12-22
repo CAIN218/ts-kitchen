@@ -85,9 +85,12 @@ def js_wp(j, kind):
     one("d.querySelector('link[href*=\"assets/pub-demo/\"]')", "d.getElementById('tsk-css')")   # 予備のフォント（speed.js）は、まとめた CSS を手がかりに探す
     # お問い合わせ：送ったふりをやめて、Contact Form 7 で送る（assets/wp/form.js）
     a = "setTimeout(function(){c.remove();f.reset();var dn="; z = "body.appendChild(dn);step(3);dn.querySelector('h2').focus({preventScroll:true})},900)})"
+    # サーバー側の入力もれ：Contact Form 7 の文はフォーム1つにつき1つの言語なので、デモにある日英の文で知らせる
+    says = re.findall(r"tip\((?:el|cb),(L\('[^']*','[^']*'\))\)", j); must(len(says) == 4, "入力もれの文の数")
+    msg = f"el.type==='checkbox'?{says[3]}:el.tagName==='SELECT'?{says[0]}:!el.value.trim()?{says[1]}:el.type==='email'?{says[2]}:x.message"
     one(a, "tkSend(f,function(){c.remove();f.reset();var dn=")
     one(z, "body.appendChild(dn);step(3);dn.querySelector('h2').focus({preventScroll:true})},"
-        "function(fs){c.remove();step(1);clear();var bad=[];fs.forEach(function(x){var el=f.querySelector('[data-f=\"'+x.field+'\"]');if(el){tip(el,x.message);bad.push(el)}});(bad[0]||f.querySelector('.wc3-next')).focus()},"
+        "function(fs){c.remove();step(1);clear();var bad=[];fs.forEach(function(x){var el=f.querySelector('[data-f=\"'+x.field+'\"]');tip(el,{msg});bad.push(el)});bad[0].focus()},".replace("{msg}", msg) +
         "function(){b.disabled=false;b.classList.remove('sending');b.textContent=L('送信する','Send');var o=c.querySelector('.wpcf7-response-output');if(o)o.remove();"
         "o=d.createElement('div');o.className='wpcf7-response-output ng';o.setAttribute('role','alert');o.textContent=L('メッセージの送信に失敗しました。後でまたお試しください。','There was an error trying to send your message. Please try again later.');b.parentNode.appendChild(o);b.focus()})})")
     j, n = re.subn(r"\+'</p><p class=\"wc3-demo\">'\+L\('[^']*','[^']*'\)\+'</p>'", "+'</p>'", j); must(n == 1, "デモの文")
@@ -125,7 +128,20 @@ FIELDS = ["tk-type", "tk-company", "your-name", "your-email", "your-subject", "y
 def kinds():
     opts = lambda f: {k: html.unescape(re.sub(r"<[^>]+>", "", v)) for k, v in re.findall(r'<option value="(\w+)">(.*?)</option>', (D / f).read_text(encoding="utf-8"))}
     ja, en = opts("media/index.html"), opts("en/media/index.html"); out = {k: f"{ja[k]} / {en[k]}" for k in ja}
-    must(re.findall(r'"([^"]+)"', re.search(r"\[select\* tk-type ([^\]]*)\]", (W / "cf7-form.txt").read_text(encoding="utf-8")).group(1)) == list(out.values()), f"assets/wp/cf7-form.txt の種類が、ページと違う：{list(out.values())}"); return out
+    return out
+
+def cf7_form():
+    """Contact Form 7 のひな形。種類の言葉・注意書き・同意の文は、demo/ のお問い合わせのページから写す（日本語 / 英語）"""
+    src = {l: (D / f).read_text(encoding="utf-8") for l, f in (("ja", "media/index.html"), ("en", "en/media/index.html"))}
+    def pick(pat):
+        out = []
+        for l, x in src.items():
+            m = re.search(pat, x, re.S); must(m, f"お問い合わせの文（{l}）：{pat}")
+            out.append(f'<span lang="{l}">' + re.sub(r'href="([^"]*)"', lambda h: f'href="{CONF["site"] + link(h.group(1), l, "media")}"', re.sub(r"<wbr[^>]*>", "", m.group(1))) + "</span>")
+        t = "<br>".join(out); must(not re.search(r"[\[\]{}]", t), "ひな形で意味を持つ記号"); return t
+    t = (W / "cf7-form.txt").read_text(encoding="utf-8")
+    for k, v in {"KINDS": " ".join(f'"{x}"' for x in kinds().values()), "NOTE": pick(r'id="msg-note"><span[^>]*>(.*?)</span></p>'), "AGREE": pick(r'<p class="chk"><label><input type="checkbox"> <span[^>]*>(.*?)</span></label>'), "CAPTCHA": pick(r'<p class="f-note"><span[^>]*>([^<]*(?:<wbr[^>]*>[^<]*)*reCAPTCHA.*?)</span></p>')}.items(): t = t.replace("{{" + k + "}}", v)
+    must("{{" not in t, "ひな形に印が残る"); return t
 
 def contact(b):
     a, z = b.index("<!--CF7-->"), b.index("<!--/CF7-->"); f = sub(r' onsubmit="return false"', "", b[a:z]); names = iter(FIELDS)
@@ -152,7 +168,7 @@ def page(lang, key):
     b = re.sub(r"<!--.*?-->", "", b, flags=re.S)
     must("<script" not in b and not re.search(r"\son\w+=", b), "本文に script がある")
     b = re.sub(r'\bhref="([^"]*)"', lambda m: f'href="{link(m.group(1), lang, key)}"', b)
-    b = safe_text(rename_attr(b)).replace("{{CF7}}", CONF["cf7"] if key == "media" else "")
+    b = safe_text(rename_attr(b)); must(not re.search(r'href="[^"]*[?&](cat|page|p|s|m|name|year)=[^"]*"', re.sub(r'href="https?://(?!glutenfree\.co\.jp)[^"]*"', "", b)), "WordPress が別の意味で使う名前がリンクにある")
     left = re.findall(r'(?:href|src|srcset|data-\w+)="(?:\.\.?/|[a-z-]+/)[^"]*"|assets/|pub-demo|デモ', b); must(not left, f"{lang}/{key} に相対の行き先が残る：{left[:3]}")
     old = [w for w in OLD if w in b + title + desc]; must(not old, f"{lang}/{key} に古い言葉がある：{old}")
     body = (f"<!-- wp:html -->\n<!-- tsk:page={lang}/{key or 'home'} -->\n<!-- 手で直さない。元は GitHub の demo/（tools/build_wp_site.py で作る） -->\n"
@@ -185,13 +201,14 @@ SHOPS = [   # (id, 電話, 郵便番号, 市区, 番地 ja, en, [(曜日, 開く
 SHOP_IMG = {"harajuku": "assets/pub/img/harajuku-1448.webp", "roppongi": "assets/img/stores/roppongi.webp", "ueno": "assets/img/stores/ueno.webp"}
 
 def restaurants(x, lang):
-    i = int(lang == "en"); home = CONF["site"] + site_path(lang, ""); out = []
+    i = int(lang == "en"); home = CONF["site"] + site_path(lang, ""); same = CONF["site"] + site_path("ja", ""); out = []
     for k, tel, zip_, city, street, hours, seen in SHOPS:
         a = x.index(f'id="store-{k}"'); block = x[a:x.index("</article>", a)]; plain = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s.replace("</td><td>", " ")))
         want = [tel, zip_] + ([street[1], city[1]] if i else seen); lost = [w for w in want if w not in plain(block)]; must(not lost, f"構造化データとトップの文が違う（{lang}/{k}）：{lost}")
+        shown = set(re.findall(r"\d{1,2}:\d\d–\d{1,2}:\d\d", plain(block))); have = {f"{o.lstrip('0')}–{c.lstrip('0')}" for _, o, c, _, _ in hours}; must(shown == have, f"営業時間が違う（{lang}/{k}）：{shown ^ have}")
         spec = lambda d, o, c, f, u: {"@type": "OpeningHoursSpecification", "dayOfWeek": d, "opens": o, "closes": c, **({"validFrom": f} if f else {}), **({"validThrough": u} if u else {})}
         name = re.sub(r"<[^>]+>", "", re.search(r"<h3><span[^>]*>(.*?)</span>", block, re.S).group(1)); acts = re.findall(r'href="([^"]+)"', block[block.index('class="acts"'):])
-        out.append({"@type": "Restaurant", "@id": f"{home}#store-{k}", "name": f"Gluten Free T's Kitchen {name}", "url": f"{home}#store-{k}", "image": media(SHOP_IMG[k]), "telephone": "+81-" + tel[1:],
+        out.append({"@type": "Restaurant", "@id": f"{same}#store-{k}", "name": f"Gluten Free T's Kitchen {name}", "url": f"{home}#store-{k}", "image": media(SHOP_IMG[k]), "telephone": "+81-" + tel[1:],
                     "address": {"@type": "PostalAddress", "streetAddress": street[i], "addressLocality": city[i], "addressRegion": ("東京都", "Tokyo")[i], "postalCode": zip_, "addressCountry": "JP"},
                     "servesCuisine": ("グルテンフリー", "Gluten-free")[i], "hasMenu": f'{CONF["site"]}{site_path(lang, "menu")}#{k}', "acceptsReservations": next(h for h in acts if "tablecheck.com" in h),
                     "hasMap": next(h for h in acts if "maps." in h), "openingHoursSpecification": [spec(*h) for h in hours]})
@@ -208,7 +225,9 @@ def php(heads, vers):
 
 # ---------- まとめる ----------
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--media-base", default=CONF["media_base"]); ap.add_argument("--assets-base", default=CONF["assets_base"]); ap.add_argument("--out"); o = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--media-base", default=CONF["media_base"]); ap.add_argument("--assets-base", default=CONF["assets_base"]); ap.add_argument("--cf7", default=CONF["cf7"]); ap.add_argument("--out"); o = ap.parse_args()
+    for u in filter(None, (o.media_base, o.assets_base, *NEW.values())): must(re.fullmatch(r"(?:https://[\w.-]+/|/)?[\w./-]+", u), f"アドレスの形：{u}")
+    must(not o.out or (o.cf7 and re.fullmatch(r'\[contact-form-7 id="\w+" title="[^"\[\]\\]*"\]', o.cf7)), "新しく作ったフォームのショートコードを、wp_site.json の cf7 か --cf7 に入れる（今のフォーム 394 は使わない）")
     out = R / "wp-site"; must(bool(o.out) == bool(o.media_base), "--media-base と --out は一緒に使う"); shutil.rmtree(out, ignore_errors=True)
     T = out / "tsk"; [(out / d).mkdir(parents=True) for d in ("pages/ja", "pages/en", "snippet", "tsk/fonts", "tsk/fonts-all", "tsk/img", "media")]
     put = lambda f, s: f.write_text(s, encoding="utf-8", newline="\n")
@@ -233,7 +252,7 @@ def main():
         for key in PAGES: body, heads[f"{lang}/{key or 'home'}"] = page(lang, key); put(out / "pages" / lang / fname(key), body)
     for h in heads.values(): h["head"] = re.sub(r"\{\{V:([\w.]+)\}\}", lambda m: vers[m.group(1)], h["head"])
     put(out / "snippet/tsk-site.php", php(heads, vers))
-    shutil.copyfile(W / "cf7-form.txt", out / "snippet/cf7-form.txt")
+    put(out / "snippet/cf7-form.txt", cf7_form())
     man = {}; must(set(NEW) <= set(IMG), f"差し替えの元の写真が使われていない：{set(NEW) - set(IMG)}"); full = {IMG[k]: v for k, v in NEW.items() if "://" in v}
     for src, name in sorted(IMG.items(), key=lambda t: t[1]): b = (R / src).read_bytes(); (out / "media" / name).write_bytes(b); man[name] = {"from": src, "ver": bp.ver(b), "kb": round(len(b) / 1024)}
     put(out / "media.json", json.dumps(man, ensure_ascii=False, indent=1) + "\n")
@@ -243,7 +262,7 @@ def main():
         to = (R / o.out).resolve(); must(to != out and out not in to.parents and to not in out.parents, "--out は wp-site/ の外に")
         slash = lambda u: u.rstrip("/") + "/"
         for f in [*sorted((out / "pages").rglob("*.html")), out / "snippet/tsk-site.php", out / "snippet/cf7-form.txt", out / "heads.json"]:
-            s = re.sub(r"\{\{IMG:([\w.-]+)\}\}", lambda m: full.get(m.group(1), slash(o.media_base) + m.group(1)), f.read_text(encoding="utf-8")).replace("{{ASSETS}}", slash(o.assets_base)); must("{{" not in s, f"{f.name} に印が残る")
+            s = re.sub(r"\{\{IMG:([\w.-]+)\}\}", lambda m: full.get(m.group(1), slash(o.media_base) + m.group(1)), f.read_text(encoding="utf-8")).replace("{{ASSETS}}", slash(o.assets_base)).replace("{{CF7}}", o.cf7); must("{{" not in s, f"{f.name} に印が残る")
             t = to / f.relative_to(out); t.parent.mkdir(parents=True, exist_ok=True); put(t, s)
         print("貼るだけの形：", to)
 

@@ -27,6 +27,9 @@ function tsk_site_page() {
 		return null;
 	}
 	$page = null;
+	if ( isset( $_GET['elementor-preview'] ) || is_customize_preview() ) { // 編集の画面では何もしない（編集に要る JS を外さないため）
+		return null;
+	}
 	$post = is_page() ? get_queried_object() : null;
 	if ( $post instanceof WP_Post && ! post_password_required( $post ) && preg_match( '~<!-- tsk:page=([a-z0-9/-]+) -->~', $post->post_content, $m ) ) {
 		$all = tsk_site_pages();
