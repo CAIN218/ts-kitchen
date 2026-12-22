@@ -1,11 +1,7 @@
 {
- "harajuku-dish-ja": {
+ "harajuku-dish": {
   "w": 2000,
   "h": 1414
- },
- "harajuku-dish-en": {
-  "w": 1536,
-  "h": 1086
  },
  "roppongi-dish": {
   "w": 2000,
@@ -20,8 +16,8 @@
   "h": 1414
  },
  "harajuku-dessert": {
-  "w": 1038,
-  "h": 576
+  "w": 1986,
+  "h": 1112
  },
  "harajuku-drink": {
   "w": 1414,

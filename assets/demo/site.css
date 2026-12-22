@@ -49,3 +49,8 @@ main:focus{outline:none!important}
 @media(max-width:767px){.hd~~ .logo{min-height:44px;align-items:center}}
 /* スマホ：受賞の名前を 12px に（これより狭い画面は、行が増えるので今までの大きさのまま） */
 @media(min-width:375px) and (max-width:430px){.awards-band~~ .badges li>span{font-size:12px!important}}
+/* 店舗欄：住所の下に最寄り駅 */
+.st-sta~~{display:block;margin-top:4px}
+/* 幅の狭いスマホ：「フード・アクション・ニッポン」を1行に */
+@media(max-width:389px){[lang=ja] .awards-band~~ .badges li>span{letter-spacing:-.05em!important}}
+@media(min-width:1000px) and (max-width:1279px){[lang=ja] .awards-band~~ .badges li>span{font-size:12px!important;letter-spacing:0!important}}
