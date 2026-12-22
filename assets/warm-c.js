@@ -142,7 +142,7 @@
   var ev=['scroll','wheel','touchmove','keydown'],hurry=function(){
     ev.forEach(function(n){removeEventListener(n,hurry)});done=true;r.classList.remove('fv-wait');
     if(!document.getAnimations)return;
-    document.getAnimations().forEach(function(a){if(!/^wc-fv8-(up|down)$/.test(a.animationName||'')||a.playState==='finished')return;
+    document.getAnimations().forEach(function(a){if(!/^wc-fv8-(up|down|rise)$/.test(a.animationName||'')||a.playState==='finished')return;
       var t=a.effect.getTiming();if((a.currentTime||0)<t.delay)a.currentTime=t.delay;if(a.updatePlaybackRate)a.updatePlaybackRate(2)})};
   ev.forEach(function(n){addEventListener(n,hurry,{passive:true})})})();
 
