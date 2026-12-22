@@ -11,7 +11,7 @@ node tools/wp_check.js                        # 手元の「WordPress に似せ�
 
 | できるもの | 中身 | 入れる場所 |
 |---|---|---|
-| `wp-site/media/` | 写真75枚（`tsk-v2-…`。前に入れた `tsk-…` と名前が重ならないように） | メディア |
+| `wp-site/media/` | 写真74枚（`tsk-v2-…`。前に入れた `tsk-…` と名前が重ならないように） | メディア |
 | `wp-site/tsk/` | CSS 2つ・JS 2つ・フォント・アイコン | サーバーの `wp-content/uploads/tsk/`（フォルダごと） |
 | `wp-site/snippet/tsk-site.php` | `<html>` の印、title、head、読み込み | WPCode の PHP スニペット |
 | `wp-site/snippet/cf7-form.txt` | フォームのひな形 | Contact Form 7 |
