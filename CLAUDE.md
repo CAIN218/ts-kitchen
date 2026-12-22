@@ -36,7 +36,7 @@ codex exec --sandbox read-only "このリポジトリの現在のブランチを
 - **デザイン**：ブランドの紺 `#1c2b45` は固定。濃紺を基本に、温かさは写真・文字・余白で出す。**カードに頼らない／角丸の四角いUIは使わない／ボタンは pill**。ロゴと認証マークの丸は可。装飾の縦線や余計な横罫線、英語の機械的なラベル（大文字のeyebrow）、意味のない丸・線・アイコン、過剰なアニメーションは使わない。アクセントは金茶。📞📍の絵文字は使わない。
 - **デザインの作業は必ず `/frontend-design:frontend-design` スキルを使う**（使ったことも報告に書く）。「カードをやめて」のような依頼は、既存のデザインを保ったまま箱だけを置き換える。
 - **スマホを最優先**：375・390・430・768・1440 で確かめる。
-- **店舗**：3店舗（原宿・六本木・上野広小路）は常にすべて表示。予約は TableCheck の共通ページ。オンラインショップは実体ができるまで出さない。
+- **店舗**：3店舗（原宿・六本木・上野広小路）は常にすべて表示。予約は TableCheck の共通ページ（メニューで店舗を選んだ時と、原宿店のお知らせは、その店舗の予約ページ。2026-12-22 yuga 承認。まず確認用デモ `demo/` だけ）。オンラインショップは実体ができるまで出さない。
 - **WordPress**：トップは **4207（英語・/）と 4258（日本語コピー・/ja/home-ja/）の両方** を同じ内容に更新する。反映前に UpdraftPlus でバックアップ。ユーザー追加はしない。
 
 ## ビルドの順番
@@ -48,6 +48,7 @@ python3 tools/build_wp.py               # src/ → wp/ （WordPress に貼る断
 node tools/shots.js --pages index,menu --widths 375,390 --langs ja,en --out .shots/qa   # 撮影（Playwright）
 ```
 - トップの完成候補（`warm-c/demo.html` 日英）の公開用ファイル `assets/pub/` は、`build_products_demo.py` の中で自動で作られる（写真・文字が変わった時は Playwright と fonttools を使う）。仕組みと更新の手順は `docs/BUILD.md`、公開前の確認は `docs/RELEASE_CHECKLIST.md`。
+- **確認用のデモ `demo/`（日本語）・`demo/en/`（英語）** は、上の3つのあとに `python3 tools/build_demo.py` を1回動かして作る（`warm-c/` を材料に読むだけで、書き換えない）。新しい見た目と動きは `assets/demo/`、まとめたファイルは `assets/pub-demo/`、メニューの切り出しの位置は `tools/menu_layout.py`（変えたら `node tools/menu_check.js` で漏れを見る）。**お店に見せている `warm-c/` に影響する共通ファイル（`src/`、`assets/*.css`・`*.js`）を変える時は、実装前に yuga に報告する**（2026-12-22）。
 - 順番を逆にすると商品ページ・ナビの「商品」が消える。生成物（`warm-c/`、`wp/`）は手で直さず、元（`src/`、`assets/`、`tools/`）を直して作り直す。
 - Windows では `python3` が `python` / `py` の場合がある。
 

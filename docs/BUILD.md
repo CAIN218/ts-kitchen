@@ -42,3 +42,19 @@
 - 読み上げの内容・Tab の順番・ページ内検索が、変更前と同じか。script を切っても文章・予約ボタン・写真が見えるか。
 - 速度は公開デモを Lighthouse で3回測り、中央値で見る。**90点を下回った時だけ直す**（それ以上の点数は追わない。2026-12-22 yuga）。
   - スマホの点数は、最初の画面を「写真いっぱい → 1.4秒後に帯」にしてから下がって見える。Lighthouse は画面いっぱいの写真を背景とみなして LCP に数えず、後から出る帯の文字を測るため。**写真が出る時間そのもので判断する**（手前の画像の大きさ・`top.css`・フォントの量が増えていないか）。
+
+## 4. 全ページの確認用デモ（demo/。2026-12-22）
+お店に見せているページ（`warm-c/`）とは別のフォルダ。公開の場所は https://cain218.github.io/ts-kitchen/demo/
+1. いつもの順番で `warm-c/` を作る（`build_preview.py` → `build_products_demo.py` を2回）。
+2. `python3 tools/build_demo.py` を1回。日英20ページと `assets/pub-demo/`（CSS・JS・フォント）ができる。ページや文字が変わった時だけ、Playwright と fonttools でフォントを作り直す（約20秒）。見た目だけを直している間は `TK_FONTS=skip` を付けると早い。最後は必ず付けずに動かす。
+
+| 変えたいもの | 直す場所 |
+|---|---|
+| ヘッダー・フッター（B案）の項目と行き先 | `tools/build_demo.py` の `common` と `FT`、見た目は `assets/demo/site.css` |
+| メニューの画像 | 元の画像を `.menu-src/`（コミットしない）に置いて `node tools/menu_images.js` → `tools/menu_layout.py` の数字 → `node tools/menu_check.js` で漏れを見る |
+| お知らせのチラシ | 元の画像を差し替えたら `node tools/demo_images.js`（スマホ用の小さい版。新しい画像は中の一覧に名前を足す） |
+| メニューの切り替え・拡大 | `assets/demo/menu.js`、`menu.css` |
+| 会社概要・商品・お知らせ・お問い合わせ・規約 | `tools/build_demo.py` の `about_page` など、見た目は `assets/demo/pages.css` |
+
+- `assets/demo/*.css` の `~~` は、今までの指定より必ず優先させる印（組み立ての時に置き換わる）。
+- 店舗別の予約リンクに `rsv` のクラスを付けない。`src/script.js` が共通の予約ページに書き換えてしまう。

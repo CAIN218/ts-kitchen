@@ -108,15 +108,20 @@ def improve(x, lang, up, names):
     x = x[:a] + f
     return x.replace('aria-label="受賞・認証"', f'aria-label="{T("受賞・認証", "Awards and certification")}"', 1)
 
-def main():
+def pages(lang):
+    """今のトップ（index.html）から、案（new）と改善版（demo）の中身を作る。公開用にまとめる前のもの"""
     import phrase
-    for lang, d, up in (('ja', C, '../'), ('en', C / 'en', '../../')):
-        src = (d / 'index.html').read_text(encoding='utf-8')
-        new = apply(src, lang, up)
-        names = re.findall(r'<li><a href="products/#\w+">.*?<span lang="\w+">(.*?)</span></a></li>', re.search(r'<ul class="shop-list">.*?</ul>', src, re.S).group(0))
-        assert len(names) == 4
-        demo = improve(phrase.strip(new) if lang == 'ja' else new, lang, up, [phrase.strip(k) for k in names])
-        for file, x in (('new.html', new), ('demo.html', phrase.add(demo) if lang == 'ja' else demo)):
+    d, up = (C, '../') if lang == 'ja' else (C / 'en', '../../')
+    src = (d / 'index.html').read_text(encoding='utf-8')
+    new = apply(src, lang, up)
+    names = re.findall(r'<li><a href="products/#\w+">.*?<span lang="\w+">(.*?)</span></a></li>', re.search(r'<ul class="shop-list">.*?</ul>', src, re.S).group(0))
+    assert len(names) == 4
+    demo = improve(phrase.strip(new) if lang == 'ja' else new, lang, up, [phrase.strip(k) for k in names])
+    return new, phrase.add(demo) if lang == 'ja' else demo
+
+def main():
+    for lang, d in (('ja', C), ('en', C / 'en')):
+        for file, x in zip(('new.html', 'demo.html'), pages(lang)):
             x, c = re.subn(r'(<a href=")(en/|\.\./)("[^>]*hreflang=)', lambda m: m.group(1) + m.group(2) + file + m.group(3), x)
             assert c >= 1, 'lang link'
             (d / file).write_text(x, encoding='utf-8')

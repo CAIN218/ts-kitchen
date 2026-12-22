@@ -114,7 +114,7 @@ class Words:
         roots = [dict(re.findall(r'([\w-]+)="([^"]*)"', re.search(r"<html ([^>]*)>", p).group(1))) for p in pages]
         self.fixed = {k: {r.get(k) for r in roots} for k in ("data-warm", "data-stores", "data-acc", "data-new", "data-fb")}
         self.fixed.update({k: {v} for k, v in ROOT.items()})
-        self.fixed["data-page"] = set(re.findall(r'<body data-page="([^"]*)"', html))
+        self.fixed["data-page"] = set(re.findall(r'<body [^>]*?data-page="([^"]*)"', html))
 
     def possible(self, sel):
         """このセレクタが、このページで当たる可能性があるか。迷ったら残す"""
