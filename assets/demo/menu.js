@@ -60,8 +60,8 @@
     fine=false,pts={},g=null,run=0,frame=0,moving=false,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   /* s・x・y は指の動きそのままの値。画面に出す時に、限界を越えた分だけ重くする（soft・band）。un〜 はその逆 */
   function base(){var w=stage.clientWidth,h=stage.clientHeight,k=Math.min(w/W,h/H);return {k:k,w:W*k,h:H*k,sw:w,sh:h}}
-  function soft(n){return fine?Math.min(MAX,Math.max(1,n)):n<1?1-(1-n)*.4:n>MAX?MAX+(n-MAX)*.2:n}
-  function unsoft(n){return n<1?1-(1-n)/.4:n>MAX?MAX+(n-MAX)/.2:n}
+  function soft(n){return fine?Math.min(MAX,Math.max(1,n)):n<1?1-(1-n)*.4:n>MAX?MAX*(1.25-.25*MAX/n):n}
+  function unsoft(n){return n<1?1-(1-n)/.4:n>MAX?MAX*.25/Math.max(.01,1.25-n/MAX):n}
   function band(n,m,c){var o=Math.abs(n)-m,q=n<0?-1:1;return o<=0?n:fine?q*m:q*(m+c*(1-1/(o*.5/c+1)))}
   function unband(n,m,c){var o=Math.min(Math.abs(n)-m,c*.95);return o<=0?n:(n<0?-1:1)*(m+c/.5*(1/(1-o/c)-1))}
   /* 動かせる範囲。指の時は「全体を出した時の枠」より内側に入らない所まで＝枠の中のどこをピンチしても、離した時に動かない */
@@ -73,7 +73,7 @@
   function grab(){cancelAnimationFrame(run);if(!moving)return;moving=false;var t=/matrix(3d)?\((.+)\)/.exec(getComputedStyle(im).transform);if(!t)return;
     var m=t[2].split(',').map(Number),z=m[0],l=lim(z);s=unsoft(z);x=unband(t[1]?m[12]:m[4],l[0],l[2].sw);y=unband(t[1]?m[13]:m[5],l[1],l[2].sh);im.style.transition='none';draw()}
   /* 範囲の中におさめて止める */
-  function apply(anim){cancelAnimationFrame(run);cancelAnimationFrame(frame);var z=Math.min(MAX,Math.max(1,s)),l;if(z!==s){if(g&&g.d){var q=z/soft(s);x=g.lx-(g.lx-x)*q;y=g.ly-(g.ly-y)*q}s=z}l=lim(s);
+  function apply(anim){cancelAnimationFrame(run);cancelAnimationFrame(frame);var z=Math.min(MAX,Math.max(1,s)),l;if(z!==s){if(g){var q=z/soft(s);x=g.lx-(g.lx-x)*q;y=g.ly-(g.ly-y)*q}s=z}l=lim(s);
     x=Math.min(l[0],Math.max(-l[0],x));y=Math.min(l[1],Math.max(-l[1],y));if(s<1.01)x=y=0;
     moving=!!anim&&!calm;im.style.transition=moving?'transform .32s cubic-bezier(.2,.7,.2,1)':'none';draw();v.classList.toggle('zoomed',s>1.01);
     var fo=v.contains(d.activeElement)&&d.activeElement;bi.disabled=s>=MAX-.01;bo.disabled=bf.disabled=s<=1.01;if(fo&&fo.disabled)(fo===bi?bo:bi).focus()}
@@ -82,8 +82,8 @@
   function by(f){var c=mid();zoomAt(s*f,c[0],c[1],true)}
   function open(p,box,again){
     last=[p,box];opener=p.querySelector('.mn-open');at=scrollY;W=+p.dataset.w;H=+p.dataset.h;var name=p.querySelector('.mn-open').getAttribute('aria-label');v.setAttribute('aria-label',name);im.alt=name.replace(/を拡大する$| – enlarge$/,'');
-    var done=function(){hint.textContent=L('ピンチ・ダブルタップで拡大、ドラッグで移動','Pinch or double-tap to zoom, drag to move');clearTimeout(tm);tm=setTimeout(function(){v.classList.add('hint-off')},2600)};
-    hint.textContent=L('読み込み中…','Loading…');v.classList.remove('hint-off');im.onload=done;im.onerror=function(){hint.textContent=L('画像を表示できませんでした。','The image could not be loaded.')};
+    var done=function(){v.classList.add('ready');hint.textContent=L('ピンチ・ダブルタップで拡大、ドラッグで移動','Pinch or double-tap to zoom, drag to move');clearTimeout(tm);tm=setTimeout(function(){v.classList.add('hint-off')},2600)};
+    hint.textContent=L('読み込み中…','Loading…');v.classList.remove('hint-off','ready');im.onload=done;im.onerror=function(){hint.textContent=L('画像を表示できませんでした。','The image could not be loaded.')};
     im.src=p.dataset.img;v.hidden=false;r.classList.add('wz-open');s=1;x=y=0;pts={};g=null;fine=!!window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;v.classList.toggle('touch',!fine);fit();
     if(fine&&box){var b=base();s=Math.min(MAX,Math.max(1.6,Math.min(b.sw/(box[2]*b.k),b.sh/(box[3]*b.k))));x=-(box[0]+box[2]/2-W/2)*b.k*s;y=-(box[1]+box[3]/2-H/2)*b.k*s}
     apply(false);v.querySelector('.wz-close').focus();history.scrollRestoration='manual';if(!again)history.pushState({wz:1},'',location.href)}
@@ -103,22 +103,22 @@
   /* 指（マウス）の動き。指が増えたり減ったりするたびに、その時の位置から数え直す */
   var tap=null,held=false,trail=[],pinched=0;
   function hold(){var k=Object.keys(pts),c=stage.getBoundingClientRect(),ox=c.left+c.width/2,oy=c.top+c.height/2,a=pts[k[0]],q=pts[k[1]];trail=[];
-    if(!a)return null;if(!q)return {ox:ox,oy:oy,x:x,y:y,ax:a[0],ay:a[1]};
+    if(!a)return null;if(!q)return {ox:ox,oy:oy,x:x,y:y,ax:a[0],ay:a[1],lx:a[0]-ox,ly:a[1]-oy};
     var mx=(a[0]+q[0])/2-ox,my=(a[1]+q[1])/2-oy;return {ox:ox,oy:oy,x:x,y:y,s:s,d:Math.max(24,Math.hypot(a[0]-q[0],a[1]-q[1])),mx:mx,my:my,lx:mx,ly:my}}
   v.addEventListener('pointerdown',function(e){if(e.target.closest('button')||e.button>0)return;if(!Object.keys(pts).length)held=false;else held=true;
     try{v.setPointerCapture(e.pointerId)}catch(_){}grab();pts[e.pointerId]=[e.clientX,e.clientY,e.clientX,e.clientY];g=hold()});
-  v.addEventListener('pointermove',function(e){var p=pts[e.pointerId];if(!p||!g)return;p[0]=e.clientX;p[1]=e.clientY;if(Math.hypot(p[0]-p[2],p[1]-p[3])>8)held=true;
+  v.addEventListener('pointermove',function(e){var p=pts[e.pointerId];if(!p||!g)return;if(moving&&(g.d||s>1.01)){grab();g=hold()}p[0]=e.clientX;p[1]=e.clientY;if(Math.hypot(p[0]-p[2],p[1]-p[3])>8)held=true;
     var k=Object.keys(pts),a=pts[k[0]],q=pts[k[1]];
     if(q){var n=Math.max(24,Math.hypot(a[0]-q[0],a[1]-q[1]));g.lx=(a[0]+q[0])/2-g.ox;g.ly=(a[1]+q[1])/2-g.oy;s=g.s*n/g.d;var z=soft(s)/soft(g.s);x=g.lx-(g.mx-g.x)*z;y=g.ly-(g.my-g.y)*z;im.style.transition='none';later()}
-    else if(s>1.01){x=g.x+a[0]-g.ax;y=g.y+a[1]-g.ay;trail.push([e.timeStamp,a[0],a[1]]);if(trail.length>12)trail.shift();im.style.transition='none';later()}});
+    else if(s>1.01){x=g.x+a[0]-g.ax;y=g.y+a[1]-g.ay;g.lx=a[0]-g.ox;g.ly=a[1]-g.oy;if(fine){var m=lim(s);x=Math.min(m[0],Math.max(-m[0],x));y=Math.min(m[1],Math.max(-m[1],y));g=hold()}trail.push([e.timeStamp,a[0],a[1]]);if(trail.length>12)trail.shift();im.style.transition='none';later()}});
   function up(e){if(!pts[e.pointerId])return;var two=Object.keys(pts).length>1,now=e.timeStamp;delete pts[e.pointerId];
     if(Object.keys(pts).length){if(two){pinched=now;var o=g;g=hold();if(s<1||s>MAX){g=o;apply(true);g=hold()}}return}
     if(!held&&e.type==='pointerup'){if(tap&&now-tap[0]<320&&Math.hypot(e.clientX-tap[1],e.clientY-tap[2])<32){tap=null;zoomAt(s>1.01?1:2.5,e.clientX,e.clientY,true);return}tap=[now,e.clientX,e.clientY]}else tap=null;
     var t=trail.filter(function(q){return now-q[0]<90}),f=t[0],l=t[t.length-1];
-    if(!fine&&!calm&&s>1.01&&f&&l[0]-f[0]>12&&now-pinched>180)glide((l[1]-f[1])/(l[0]-f[0]),(l[2]-f[2])/(l[0]-f[0]));else apply(true);g=null}
+    if(e.type==='pointerup'&&!fine&&!calm&&s>1.01&&s<=MAX&&f&&l[0]-f[0]>12&&now-pinched>180)glide((l[1]-f[1])/(l[0]-f[0]),(l[2]-f[2])/(l[0]-f[0]));else apply(true);g=null}
   /* 指を離したあと、少しすべって止まる */
   function glide(vx,vy){cancelAnimationFrame(frame);frame=0;var t0=0;function go(t){var dt=t0?Math.min(32,t-t0):16,l=lim(s);t0=t;x+=vx*dt;y+=vy*dt;vx*=Math.exp(-dt/(Math.abs(x)>l[0]?40:260));vy*=Math.exp(-dt/(Math.abs(y)>l[1]?40:260));draw();
     if(Math.hypot(vx,vy)<.03||Math.abs(x)>l[0]+60||Math.abs(y)>l[1]+60)apply(true);else run=requestAnimationFrame(go)}run=requestAnimationFrame(go)}
   v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
-  addEventListener('resize',function(){if(!v.hidden){fit();g=null;apply(false)}else{var p=$('.mn-p:not([hidden])',mn).filter(function(q){return !q.parentNode.hidden})[0];if(p)watch(p)}});
+  addEventListener('resize',function(){if(!v.hidden){fit();g=null;apply(false);g=hold()}else{var p=$('.mn-p:not([hidden])',mn).filter(function(q){return !q.parentNode.hidden})[0];if(p)watch(p)}});
 })();
