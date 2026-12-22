@@ -45,7 +45,8 @@ python3 -m pip install -r tools/requirements.txt   # 初回だけ（日本語の
 python3 tools/build_preview.py          # src/ → base/ （日本語 base/、英語 base/en/。材料）
 python3 tools/build_products_demo.py    # 商品ページ。2回実行する（ナビに「商品」を入れるため）
 python3 tools/build_wp.py               # src/ → wp/ （WordPress に貼る断片）
-node tools/shots.js --pages index,menu --widths 375,390 --langs ja,en --out .shots/qa   # 撮影（Playwright）
+python3 tools/build_demo.py             # base/ → demo/ （確認用デモ）
+node tools/shots.js --site demo --pages index,menu --widths 375,390 --langs ja,en --out .shots/qa   # 撮影（Playwright）
 ```
 - トップの完成候補（`base/demo.html` 日英）の公開用ファイル `assets/pub/` は、`build_products_demo.py` の中で自動で作られる（写真・文字が変わった時は Playwright と fonttools を使う）。仕組みと更新の手順は `docs/BUILD.md`、公開前の確認は `docs/RELEASE_CHECKLIST.md`。
 - **確認用のデモ `demo/`（日本語）・`demo/en/`（英語）** は、上の3つのあとに `python3 tools/build_demo.py` を1回動かして作る（`base/` を材料に読むだけで、書き換えない）。新しい見た目と動きは `assets/demo/`、まとめたファイルは `assets/pub-demo/`、文章の直しは `tools/demo_text.py`。**お店（たかちゃん）に見せているページ `warm-c/`（英語 `warm-c/en/`）は、`python3 tools/share.py` で `demo/` と同じ内容にする。動かすのは yuga の OK が出た時だけ**（`demo/` を作り直しても `warm-c/` は変わらない。CSS・JS・メニュー画像も写しの `assets/pub-share/` を使う。2026-12-23）。写真（`assets/img/`・`src/images/`・`assets/pub/img/`）は両方で同じファイルを使うので、差し替える時は先に yuga に報告する。

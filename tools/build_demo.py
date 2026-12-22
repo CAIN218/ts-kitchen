@@ -1,6 +1,6 @@
 """確認用のデモ（demo/、英語 demo/en/）を作る。2026-12-22 yuga「下層ページ・共通UIの総合改善」。計画は docs/SUBPAGES_PLAN.md。
 - できあがった base/ を材料にして、共通のヘッダー・フッター（B案）と、ページごとの直しを当てる。base/ は書き換えない。お店に見せているページ（warm-c/）も変わらない（変えるのは tools/share.py だけ）
-- 新しい見た目と動きは assets/demo/ だけに書く（assets/warm-c.css などの共通のファイルは、お店に見せているページにも効くので触らない）
+- 新しい見た目と動きは assets/demo/ だけに書く（assets/warm-c.css などの共通のファイルは、base/ と本番用の材料にも効くので触らない）
 - 最後に、トップと同じやり方（tools/build_public.py）で CSS・JS・フォントをまとめる → assets/pub-demo/
 base/ を作り直した後に、これだけを1回動かす： python tools/build_demo.py（base/ には何も書かない）"""
 import json, os, posixpath, re, shutil, subprocess, sys
