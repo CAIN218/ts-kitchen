@@ -32,7 +32,7 @@ html.js~~ .mn :is(.mn-store,.mn-p)[hidden],html.js~~ .mn:not(.on) :is(.mn-store:
   .mn~~ .mn-open{margin:0 calc(var(--gutter)*-1)}
   .mn~~ .mn-flow{display:block!important;overflow:hidden;background:var(--bg)}
   .mn~~ .mn-flow span{box-sizing:border-box}
-  html.js~~ .mn .mn-flow:not(.more) .t.r{background-image:none!important}
+  html.js~~ .mn .mn-flow:not(.mn-near) .t.r{background-image:none!important}
   .mn~~ .t{display:block;flex:none;background-repeat:no-repeat}
   .mn~~ .w{display:flex;align-items:center;justify-content:center;padding:2px 12px}
   .mn~~ .w:first-child{padding-top:14px}

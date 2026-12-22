@@ -67,6 +67,13 @@ TAN = {"roppongi-dish": "#6d654e", "ueno-dish": "#6a614f"}
 def flow(name, rows, size):
     """切り出しの表 → HTML。1つの切り出し（.t）は、同じ画像を背景に置いて位置をずらしたもの"""
     W, H, cut, band = size["w"], size["h"], size["cut"], size["band"]
+    # 同じ料理が2回出たり、となりの料理の印・値段が入ったりしないように、切り出し同士の重なりを止める（端の数ピクセルは余白）
+    bs = []; walk = lambda i: bs.append(i[1:]) if i[0] == "b" else [walk(j) for j in i[2]]
+    for r in rows: [walk(i) for i in r[2]]
+    for k, (x, y, w, h) in enumerate(bs):
+        for x2, y2, w2, h2 in bs[:k]:
+            ox, oy = min(x + w, x2 + w2) - max(x, x2), min(y + h, y2 + h2) - max(y, y2)
+            must(ox <= 0 or oy <= 0 or min(ox, oy) <= 9, f"{name} の切り出しが重なっている {(x, y, w, h)} {(x2, y2, w2, h2)}")
     n = lambda v: f"{v:.3f}".rstrip("0").rstrip(".")
     def t(box, total):
         _, x, y, w, h = box; right = cut and x >= cut; must(not cut or right or x + w <= cut, f"{name} {box} が左右の境目をまたぐ"); must(x + w <= W and y + h <= H, f"{name} {box} が画像の外")
@@ -244,7 +251,8 @@ def main():
                 css_files[k] = "assets/demo/_" + Path(f).name; (R / css_files[k]).write_text((R / f).read_text(encoding="utf-8").replace("~~", STRONG), encoding="utf-8")
         try: css, stat = bp.css_for(css_files, w)
         finally:
-            for t in (R / "assets/demo").glob("_*.css"): t.unlink()
+            for t in css_files:
+                if t.startswith("assets/demo/_"): (R / t).unlink(missing_ok=True)   # 自分が置いた写しだけ消す
         js = js.encode("utf-8"); (P / f"{kind}.js").write_bytes(js); fc = P / f"fonts-{kind}.css"
         def emit():
             mine = bp.strip_comments(fc.read_text(encoding="utf-8")).replace("\n", "") if fc.exists() else ""; c = (mine + css).encode("utf-8"); (P / f"{kind}.css").write_bytes(c)
