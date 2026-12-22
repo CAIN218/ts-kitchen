@@ -35,3 +35,10 @@ html.js~~ .mn :is(.mn-store,.mn-p)[hidden],html.js~~ .mn:not(.on) :is(.mn-store:
 body[data-page=menu]~~>.fab span{white-space:nowrap}
 body[data-page=menu]~~ .page-hero .wrap{max-width:1296px!important}
 body[data-page=menu]~~ .page-hero .wrap>*{margin-left:0!important;max-width:none!important}
+/* メニュー画像の拡大：画像の大きさと位置は menu.js が決める。指で使う時は、広げた画像を画面いっぱいまで見せる（ボタンは上に重ねる） */
+.wc-zoom~~{overflow:hidden}
+.wc-zoom~~ .wz-stage img{inset:auto;object-fit:fill;max-height:none!important}
+.wc-zoom.touch~~{background:#1c2b45!important}
+.wc-zoom.touch~~ .wz-stage{overflow:visible}
+.wc-zoom.touch~~ :is(.wz-bar,.wz-close){background:rgba(28,43,69,.86)!important}
+.wc-zoom.touch.zoomed.ready~~ .wz-hint{opacity:0}
