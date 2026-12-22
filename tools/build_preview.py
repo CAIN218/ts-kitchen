@@ -31,7 +31,7 @@ def sub1(pat, rep, s, **kw):
     assert c == 1, pat
     return n
 
-WARM_V = '20261222e'
+WARM_V = '20261222f'
 WARM_NAME = {'a': ('白い食卓', 'Light'), 'b': ('黒板と赤い扉', 'Chalkboard'), 'c': ('紺の誌面', 'Navy')}
 def warm(x, look, name, lang, up, rel):
     """Warm Editorial のデモ用。文言は変えず、上乗せCSS・data属性・デモの切り替え（フッター最下部）だけを足す。
@@ -541,7 +541,14 @@ for name in PAGES:
                             + ''.join(f'<li><img src="{up}assets/img/food/{k}.webp" alt="" loading="lazy" decoding="async"></li>' for k in foods)
                             + '</ul></section>')
                     i0 = x.index('<section class="blk"><div class="wrap about">'); i1 = x.index('</div></section>', i0) + len('</div></section>')
-                    x = x[:i1] + '\n' + rail + x[i1:]
+                    # 2026-12-22（yuga「A+Bで一回作ってDEMOで触れるように。前のと比較できるように」）：
+                    # 今は A＋B＝料理は1枚だけ大きく（.wc-dish）、店舗の写真を大きく。前の載せ方（店舗の帯 .wc-car と料理10枚 .wc-food）も残し、
+                    # ?photo=old の時だけ見せる。決まったら、使わないほうと assets/photo-compare.js を消す
+                    dish = (f'<section class="wc-dish"><img src="{up}assets/img/food/karaage-l.webp" width="1125" height="1382" alt="" loading="lazy" decoding="async">'
+                            f'<a class="dish-go" href="menu/"><span lang="{lang}">{T("メニューを見る", "View menu")}</span></a></section>')
+                    x = x[:i1] + '\n' + dish + '\n' + rail + x[i1:]
+                    x = x.replace('</head>', '<script>if(/[?&]photo=old\\b/.test(location.search))document.documentElement.setAttribute("data-photo","old")</script></head>', 1)
+                    x = x.replace('</body>', f'<script src="{up}assets/photo-compare.js?v={WARM_V}"></script>\n</body>', 1)
                 if look == 'c' and name == 'menu':
                     # 2026-12-21（yuga「メニューの一番上の写真はなし」）：15回目に足した料理写真の帯をやめ、見出しのすぐ下にメニュー表を置く
                     # 16回目（yuga 2026-11-25「新しいほうを採用」）：上野広小路店の料理メニューは英語ページも2026年8月版（日本語と同じ画像）
