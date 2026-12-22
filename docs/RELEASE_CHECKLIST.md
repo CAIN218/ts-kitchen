@@ -9,7 +9,7 @@
 
 ### 1. 決めること
 - [ ] お店の答え：`docs/STORE_CHECKLIST.md` の A（8件）。B は、できれば公開の前に
-- [ ] iPhone の確認：`docs/IPHONE_CHECKLIST.md`
+- [x] iPhone の確認：`docs/IPHONE_CHECKLIST.md`（2026-12-23、デモで14項目すべてできた）
 - [ ] 公開日（プライバシーポリシーの制定日にも使う）
 
 ### 2. WordPress 用のデータを作る
