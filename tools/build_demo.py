@@ -185,10 +185,10 @@ CONS = {"ja": [
     ('Gluten-free is not a "special accommodation." It is a business strategy that ties directly to sales, foot traffic and your brand. It starts with the right knowledge and doing it properly.', 'Gluten-free is not a "special accommodation." It is a business strategy that ties directly to sales, foot traffic and your brand.'),
     ("Talk to the expert that embassies, ministries and major companies turn to.", None),
     ("We help companies earn certification, drawing on our own experience of international gluten-free certification and the expertise we have built running restaurants.", None),
-    ("Proven results from over 700 original recipes and product development (tempura mix, hot sauce and more)", "Proven results built up through original recipes and product development (tempura mix, hot sauce and more)"),
+    ("Proven results from over 700 original recipes and product development (tempura mix, hot sauce and more)", "Real-world data gathered through developing original recipes and products (tempura mix, hot sauce and more)"),
     ("Founder of Asia's first GIG-certified restaurant, now running three gluten-free restaurants in Tokyo. With a recipe book published in 2025 and more than ten years of R&amp;D and restaurant management behind us, we help companies build their gluten-free business.",
      "Founder of Asia's first GIG-certified restaurant, now running gluten-free restaurants in Tokyo. With more than ten years of R&amp;D and restaurant management behind us, we help companies build their gluten-free business."),
-    ("Distills independent research since 2015 and more than 700 recipes. A gluten-free professional explains, step by step, how to cook rice-flour dishes that balance flavor and nutrition.", "The findings of independent research, distilled into a single volume. A gluten-free professional explains, step by step, how to cook rice-flour dishes that balance flavor and nutrition."),
+    ("Distills independent research since 2015 and more than 700 recipes. A gluten-free professional explains, step by step, how to cook rice-flour dishes that balance flavor and nutrition.", "This book brings together the findings of Iino's independent research. A gluten-free professional explains, step by step, how to cook rice-flour dishes that balance flavor and nutrition."),
     ("Free 30-minute first consultation · Online consultations available · We usually reply within 2 business days", "Online consultations available · We usually reply within 2 business days"),
 ]}
 
