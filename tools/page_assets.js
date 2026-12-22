@@ -7,7 +7,7 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
 const CHARS_ONLY = process.argv.includes('--chars');
 /* 確認用デモ（tools/build_demo.py）から呼ぶ時：TK_DIR=出力先、TK_SET=組の名前、TK_PAGES=ja:ファイル;en:ファイル…（写真は作らず、文字の一覧だけ） */
 const R = path.resolve(__dirname, '..'), OUT = path.join(R, process.env.TK_DIR || 'assets/pub'), IMG = path.join(OUT, 'img');
-const PAGES = process.env.TK_PAGES ? process.env.TK_PAGES.split(';').map(s => s.split(':')) : [['ja', 'warm-c/demo.html'], ['en', 'warm-c/en/demo.html']], CHARS = process.env.TK_SET ? `chars-${process.env.TK_SET}.json` : 'chars.json';
+const PAGES = process.env.TK_PAGES ? process.env.TK_PAGES.split(';').map(s => s.split(':')) : [['ja', 'base/demo.html'], ['en', 'base/en/demo.html']], CHARS = process.env.TK_SET ? `chars-${process.env.TK_SET}.json` : 'chars.json';
 /* [元の画像, 作る幅, 画質] */
 const JOBS = [
   ['assets/img/fv/food-sp-1649.webp', [860, 1300], .8],

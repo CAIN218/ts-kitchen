@@ -1,14 +1,14 @@
 """確認用のデモ（demo/、英語 demo/en/）を作る。2026-12-22 yuga「下層ページ・共通UIの総合改善」。計画は docs/SUBPAGES_PLAN.md。
-- できあがった warm-c/ を材料にして、共通のヘッダー・フッター（B案）と、ページごとの直しを当てる。warm-c/（お店に見せているページ）は書き換えない
-- 新しい見た目と動きは assets/demo/ だけに書く（assets/warm-c.css などの共通のファイルは、お店に見せているページにも効くので触らない）
+- できあがった base/ を材料にして、共通のヘッダー・フッター（B案）と、ページごとの直しを当てる。base/ は書き換えない。お店に見せているページ（warm-c/）も変わらない（変えるのは tools/share.py だけ）
+- 新しい見た目と動きは assets/demo/ だけに書く（assets/warm-c.css などの共通のファイルは、base/ と本番用の材料にも効くので触らない）
 - 最後に、トップと同じやり方（tools/build_public.py）で CSS・JS・フォントをまとめる → assets/pub-demo/
-warm-c/ を作り直した後に、これだけを1回動かす： python tools/build_demo.py（warm-c/ には何も書かない）"""
+base/ を作り直した後に、これだけを1回動かす： python tools/build_demo.py（base/ には何も書かない）"""
 import json, os, posixpath, re, shutil, subprocess, sys
 from pathlib import Path
 import build_public as bp, demo_text, phrase, top_new
 
 R = Path(__file__).resolve().parent.parent
-C, D, P = R / "warm-c", R / "demo", R / "assets" / "pub-demo"
+C, D, P = R / "base", R / "demo", R / "assets" / "pub-demo"
 PAGES = ["menu", "products", "about", "consulting", "media", "news", "news/harajuku-all-day-dining", "news/harajuku-desserts", "privacy"]
 must = lambda ok, what: bp.must(ok, f"build_demo: {what}")
 
@@ -70,11 +70,10 @@ def common(x, lang, page, up):
 # ---------- メニュー ----------
 CAT = {"dish": ("お料理", "Dishes"), "dessert": ("デザート", "Desserts"), "drink": ("ドリンク", "Drinks"), "morning": ("モーニング", "Breakfast")}
 # (種類, 画像の名前 ja, en)。元の画像（本番のメディア https://glutenfree.co.jp/wp-content/uploads/ …）：
-#   2026-12-23 にお店の Canva の最新版と店ごとに照合（STORE_CHECKLIST の 3・4）。harajuku-dish（日英とも同じ1枚）・harajuku-dessert・roppongi-drink・ueno-morning は Canva から書き出したもの。
-#   残りは本番の画像のまま（Canva と同じ内容で、字がはっきりしている。ueno-drink だけは Canva の新しい版が作りかけに見えるので差し替えていない＝STORE_CHECKLIST の B）：
+#   2026-12-23 にお店の Canva の最新版と店ごとに照合（STORE_CHECKLIST の 3・4）。harajuku-dish（日英とも同じ1枚）・harajuku-dessert・roppongi-drink・ueno-drink・ueno-morning は Canva から書き出したもの。
+#   残りは本番の画像のまま（Canva と同じ内容で、字がはっきりしている）：
 #   harajuku-drink 2026/04/Black-White-Natural-Rustic-Coffee-Shop-Drinks-and-Desserts-Cafe-Menu.jpg、roppongi-dish・dessert src/images/menu-roppongi-1・2.jpg、
-#   ueno-dish 2026/08/1.png、ueno-dessert 2024/12/4b6c78a547aebb8004987e864114fa1b.jpg、
-#   ueno-drink 2024/03/240321_A4_drink_lunch_dinner_ol-scaled.jpg
+#   ueno-dish 2026/08/1.png、ueno-dessert 2024/12/4b6c78a547aebb8004987e864114fa1b.jpg
 MENU = {"harajuku": [("dish", "harajuku-dish", 0), ("dessert", "harajuku-dessert", 0), ("drink", "harajuku-drink", 0)],
         "roppongi": [("dish", "roppongi-dish", 0), ("dessert", "roppongi-dessert", 0), ("drink", "roppongi-drink", 0)],
         "ueno": [("dish", "ueno-dish", 0), ("dessert", "ueno-dessert", 0), ("drink", "ueno-drink", 0), ("morning", "ueno-morning", 0)]}

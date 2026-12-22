@@ -1,4 +1,4 @@
-"""お知らせ：トップの最新3件、一覧ページ（warm-c/news/）、個別ページ（warm-c/news/<id>/）の中身を日英で作る。build_products_demo.py から呼ぶ。
+"""お知らせ：トップの最新3件、一覧ページ（base/news/）、個別ページ（base/news/<id>/）の中身を日英で作る。build_products_demo.py から呼ぶ。
 内容は tools/news.json、見た目は assets/news.css、絞り込み・開閉・ページ切り替えは assets/news.js。JS が無い時は全件を開いた状態で読める。"""
 import datetime, json, pathlib, re
 from html import escape

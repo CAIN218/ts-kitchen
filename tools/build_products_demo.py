@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""商品ページのデモ（warm-c/products/・warm-c/en/products/）を作り、warm-c の各ページに入口とナビを足す（2回目：2026-11-25 作り直し）。
-- warm-c/media/ をひな形にし、<main> だけを差し替える。何度実行しても同じ結果になる
+"""商品ページのデモ（base/products/・base/en/products/）を作り、base の各ページに入口とナビを足す（2回目：2026-11-25 作り直し）。
+- base/media/ をひな形にし、<main> だけを差し替える。何度実行しても同じ結果になる
 - 画像は tools/build_products_images.py が assets/img/products/ に書き出したもの
 - 仮の文・数字には <span class="draft" data-draft>仮</span>（英語は Draft）。公開前に data-draft で一括検索して消す
 - FV は2案：?fv=a（既定・紺の舞台）／?fv=b（2商品分割）。選んだものは localStorage（wc-pdfv）に残し、html[data-pdfv] で切り替える
@@ -9,7 +9,7 @@ import re, json, pathlib, shutil
 import html as _html
 import phrase, news
 R = pathlib.Path(__file__).resolve().parent.parent
-C = R / "warm-c"
+C = R / "base"
 V = "20261222p"
 
 # 商品の文章（日本語はお店から届いたもの。書き換えない）
