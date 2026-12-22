@@ -2304,3 +2304,77 @@ html[data-warm="c"][data-new] .shop-band>.shop-sns:not(#_):not(#_):not(#_):not(#
   html[data-warm="c"][data-new] .shop-band .shop-ws p:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0 0 12px!important}
   html[data-warm="c"][data-new] body[data-page=index] main>.blk.cons-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--bg)!important}
 }
+/* 改善版（demo.html。2026-12-22 ChatGPT からのフィードバックを、今の作りと照らし合わせて選んだもの） */
+html[data-warm="c"][data-fb] .skip:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:fixed;left:16px;top:-80px;z-index:200;padding:12px 20px;background:#fffaf2;color:#1c2b45!important;font-weight:600}
+html[data-warm="c"][data-fb] .skip:focus:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){top:12px}
+html[data-warm="c"][data-fb] main:focus:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){outline:0}
+html[data-warm="c"][data-fb] [id^=store-]{scroll-margin-top:96px}
+/* ファーストビュー：PC は見出しを2行で大きく。スマホは写真と見出し・予約・メニューが最初の画面に収まるように、写真の高さを画面に合わせる */
+html[data-warm="c"][data-fb][data-fv="8"] .hero .fv8-panel .btn.line:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){border:1px solid var(--ink)!important;border-radius:999px!important;text-decoration:none!important;justify-content:center!important;font-weight:600}
+html[data-warm="c"][data-fb][data-fv="8"] .hero .fv8-panel .hero-sub:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"][data-fb][data-fv="8"] .hero .fv8-panel .sub:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:rgba(28,43,69,.88)!important}
+html[data-warm="c"][data-fb][data-fv="8"] .hero .fv8-panel .sub a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-block;padding:4px 0;color:inherit!important;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(28,43,69,.4)}
+@media(min-width:768px){
+  html[data-warm="c"][data-fb][data-fv="8"] .hero .fv8-panel .hero-sub:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:16px!important}
+  html[data-warm="c"][data-fb][data-fv="8"] .hero .fv8-panel .sub:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:14px!important}
+  html[data-warm="c"][data-fb][data-fv="8"] .hero .fv8-panel .btn.line:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){height:46px;min-height:46px!important;padding:0 26px!important;font-size:15px!important}
+}
+@media(min-width:1024px){
+  html[data-warm="c"][data-fb][data-fv="8"] .hero .fv8-panel h1:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:clamp(30px,2.9vw,42px)!important;line-height:1.45!important}
+  html[data-warm="c"][data-fb][lang="ja"][data-fv="8"] .hero .fv8-panel h1 br:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important}
+  html[data-warm="c"][data-fb][lang="ja"][data-fv="8"] .hero .fv8-panel h1 br:first-of-type:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline!important}
+  html[data-warm="c"][data-fb][lang="en"][data-fv="8"] .hero .fv8-panel h1:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:clamp(28px,2.6vw,38px)!important;line-height:1.25!important}
+}
+@media(max-width:767px){
+  html[data-warm="c"][data-fb][data-fv="8"] .hero:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){height:auto!important}
+  html[data-warm="c"][data-fb][data-fv="8"] .hero .hero-in:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex!important;flex-direction:column;height:auto!important;min-height:100svh}
+  html[data-warm="c"][data-fb][data-fv="8"] .hero .fvx-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){flex:1 1 auto;align-self:stretch;width:100%!important;height:auto!important;min-height:300px}
+  html[data-warm="c"][data-fb][data-fv="8"] .hero .fvx-band picture:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:absolute;inset:0;display:block;width:100%;height:100%!important}
+  html[data-warm="c"][data-fb][data-fv="8"] .hero .fv8-panel:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){flex:none;margin:0!important;align-self:stretch;width:100%!important;box-sizing:border-box;z-index:2;padding:18px var(--gutter) 18px!important;column-gap:10px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important;grid-template-areas:"h1 h1" "sub sub" "rsv line" "note note"!important}
+  html[data-warm="c"][data-fb][data-fv="8"] .hero .fv8-panel .hero-sub:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:14px!important}
+  html[data-warm="c"][data-fb][data-fv="8"] .hero .fv8-panel .row .btn.rsv:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:0 8px!important;font-size:15px!important}
+  html[data-warm="c"][data-fb][data-fv="8"] .hero .fv8-panel .row .btn.line:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){align-self:auto!important;justify-self:stretch!important;height:50px;min-height:50px!important;margin:14px 0 0!important;padding:0 8px!important;font-size:14px!important}
+  html[data-warm="c"][data-fb][data-fv="8"] .hero .fv8-panel .sub:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:13px!important;margin-top:8px!important}
+}
+/* アレルギー・材料：文字を1段大きく、濃く。質問の窓口をすぐ下に */
+html[data-warm="c"][data-fb] .wrap.about .pt p:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:16px!important;color:rgba(28,43,69,.88)!important}
+html[data-warm="c"][data-fb] .wrap.about .pt-go:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;min-height:44px;color:var(--ink)!important;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+/* スライドの操作 */
+html[data-warm="c"][data-fb] .wc-car .car-s a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:absolute;inset:0;display:block;color:inherit;-webkit-user-drag:none}
+html[data-warm="c"][data-fb] .wc-car .car-s a:focus-visible:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){outline:3px solid #fffaf2;outline-offset:-6px}
+html[data-warm="c"][data-fb] .wc-car .car-s figcaption:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){pointer-events:none}
+html[data-warm="c"][data-fb] .wc-car .car-bar{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px}
+html[data-warm="c"][data-fb] .wc-car .car-bar .car-dots:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0!important;gap:0}
+html[data-warm="c"][data-fb] .wc-car .car-bar .car-dot:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){height:44px;border-radius:0!important}
+html[data-warm="c"][data-fb] .wc-car .car-b:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
+html[data-warm="c"][data-fb] .wc-car .car-b:focus-visible:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){outline:2px solid var(--ink);outline-offset:-4px}
+@media(max-width:767px){html[data-warm="c"][data-fb] .wc-car .car-b:is(.is-prev,.is-next):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:none}}
+/* 店舗：お店ごとに 予約・電話・メニュー・地図 */
+html[data-warm="c"][data-fb][data-stores] #stores .card .closed:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:15px!important}
+html[data-warm="c"][data-fb] #stores .st-note:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;padding:4px 0;word-break:keep-all;overflow-wrap:anywhere;margin-top:6px;color:#9a2a1c!important;font-size:14px;font-weight:600;line-height:1.7;text-decoration:underline;text-underline-offset:4px}
+html[data-warm="c"][data-fb] #stores .acts a.r:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex!important;align-items:center;justify-content:center;flex:0 0 100%;min-height:48px;height:48px;margin:0 0 6px!important;padding:0 16px!important;border-radius:999px!important;font-size:15px;font-weight:700;text-decoration:none!important}
+@media(min-width:761px){
+  html[data-warm="c"][data-fb] #stores .acts:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){gap:0 22px!important}
+  html[data-warm="c"][data-fb] #stores .acts a:not(.r):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){align-items:center!important;min-height:44px}
+  html[data-warm="c"][data-fb] #stores .acts a[href^=tel]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){flex:0 0 100%}
+}
+@media(min-width:761px) and (max-width:1100px){html[data-warm="c"][data-fb] #stores .acts a.r:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){flex:0 0 220px}html[data-warm="c"][data-fb] #stores .acts a[href^=tel]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){flex:none}}
+@media(max-width:760px){
+  html[data-warm="c"][data-fb] #stores .card .acts:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:1.5fr 1fr 1fr!important;gap:0 8px!important}
+  html[data-warm="c"][data-fb] #stores .acts a.r:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-column:1/-1;margin-bottom:10px!important}
+  html[data-warm="c"][data-fb] #stores .acts a:not(.r):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:0 4px!important;font-size:14px;white-space:nowrap}
+}
+/* 地の色が同じ帯が続くところ（店舗→ケータリング）は、間を詰める */
+html[data-warm="c"][data-fb] body[data-page=index] main>#catering:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:16px!important}
+@media(min-width:768px){html[data-warm="c"][data-fb] body[data-page=index] main>#catering:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:24px!important}}
+html[data-warm="c"][data-fb] #catering .mail a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;min-height:44px;color:inherit!important;text-decoration:underline;text-underline-offset:4px}
+/* 商品名・コンサルティング・フッター */
+html[data-warm="c"][data-fb] .shop-top .shop-ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-bottom:14px}
+html[data-warm="c"][data-fb] .shop-top .shop-names:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0 0 26px!important;font-family:var(--f-head);font-size:16px;line-height:1.7}
+html[data-warm="c"][data-fb] .cons-band .cons-more:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;min-height:44px;margin:8px 0 0 24px;color:var(--ink)!important;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:767px){html[data-warm="c"][data-fb] .cons-band .cons-more:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex;justify-content:center;margin:8px 0 0}}
+html[data-warm="c"][data-fb] footer .ft-nav:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){gap:0 clamp(16px,1.9vw,26px)!important}
+html[data-warm="c"][data-fb] footer .ft-nav a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;min-height:44px;margin:0!important}
+/* PC のヘッダー：「店舗・営業時間」を足した分、SNS のアイコンを外す（フッターと公式SNSの章にある） */
+@media(min-width:1101px){html[data-warm="c"][data-fb] .hd .tools .sns:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important}}
+@media(min-width:1101px){html[data-warm="c"][data-fb] .hd-in .nav:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){gap:clamp(14px,1.7vw,26px)!important}html[data-warm="c"][data-fb] .hd-in .nav a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){white-space:nowrap}}
+@media(min-width:1101px) and (max-width:1239px){html[data-warm="c"][data-fb] .hd-in .nav:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){gap:14px!important;margin-left:20px!important}html[data-warm="c"][data-fb] .hd-in .nav a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:14px!important;letter-spacing:0!important}html[data-warm="c"][data-fb] .hd-in .logo:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) span{font-size:16px!important}html[data-warm="c"][data-fb] .hd-in .hd-rsv:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:0 18px!important}}
