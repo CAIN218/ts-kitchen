@@ -304,7 +304,7 @@
     function eager(){[].forEach.call(tr.querySelectorAll('img'),function(im){im.loading='eager'})}
     if(!ctl||!('IntersectionObserver' in window))eager();
     setup();Promise.all(pend).then(function(){var bad=orig.some(function(s){var im=s.querySelector('img');return im&&im.complete&&im.naturalWidth===0});if(bad)setup()});
-    addEventListener('resize',function(){measure();place(false)});
+    addEventListener('resize',function(){measure();place(false);if(ctl)upd()});
     /* ドラッグ・スワイプ */
     var sx=0,sy=0,dx=0,drag=false,lock=null;
     tr.addEventListener('pointerdown',function(e){dx=0;if(busy)return;drag=true;lock=null;sx=e.clientX;sy=e.clientY;pauseFor(8000)});

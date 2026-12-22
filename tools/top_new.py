@@ -80,6 +80,7 @@ def improve(x, lang, up, names):
         tel, mp = re.search(r'<div class="acts">(<a href="tel:.*?</a>)(<a .*?</a>)</div>', c, re.S).groups()
         return re.sub(r'<div class="acts">.*?</div>', lambda _: f'<div class="acts"><a class="r" href="{TC.format(lang=lang, slug=slug)}">{book}{vh}</a>{tel}<a href="menu/#{tab}">{menu}{vh}</a>{mp.replace("</a>", vh + "</a>")}</div>', c, count=1, flags=re.S)
     x = re.sub(r'<article class="card on">.*?</article>', card, x, flags=re.S); assert n[0] == 3
+    if lang == 'en': x = _sub(r'(?<=Champs-Élysées Harajuku, )4-28-14', '<span class="nb">4-28-14</span>', x)
     title = re.search(r'href="news/harajuku-all-day-dining/">.*?(<span class="nw-t".*?</span>)</a>', x, re.S).group(1).replace(' class="nw-t"', '')
     i = x.index('<div class="closed">'); j = x.index('</div>', i)
     x = x[:j] + f'<a class="st-note" data-until="2027-01-01" href="news/harajuku-all-day-dining/">{title}</a>' + x[j:]
