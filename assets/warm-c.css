@@ -857,9 +857,11 @@ html[data-warm="c"] .menu-btn:not(#_) span{width:24px!important;margin:0!importa
   html[data-warm="c"] .drawer:not(#_){position:fixed!important;left:0;right:0;top:var(--hd-h,64px);z-index:60;max-height:calc(100dvh - var(--hd-h,64px))!important;overflow-y:auto!important;overscroll-behavior:contain;
     transform:translateY(-12px);visibility:hidden;transition:transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s .22s!important}
   html[data-warm="c"] .drawer.open:not(#_){transform:none;visibility:visible;transition:transform .22s cubic-bezier(.2,.7,.2,1),visibility 0s!important}
-  /* 開いている間は裏のページを固定（warm-c.js が html に warm-c-lock を付け、body を今の位置のまま止める。iPhone でも動かない） */
-  html[data-warm="c"].warm-c-lock body{position:fixed!important;left:0;right:0;width:100%;overflow:hidden;padding-top:var(--hd-h,64px)}
-  html[data-warm="c"].warm-c-lock .hd:not(#_){position:fixed!important;top:0;left:0;right:0;z-index:70}
+  /* 開いている間は裏のページを動かさない（warm-c.js が html に warm-c-lock を付ける）。
+     2026-12-22：body を position:fixed にする方法はやめた。スクロール位置が一度 0 になり、iPhone ではページの下の方で開くと、アドレスバーが出入りして画面が跳ねる（yuga「下のほうでメニューバー開くとバグる」）。
+     位置は動かさず、スクロールだけ止める */
+  html[data-warm="c"].warm-c-lock:not(#_){overflow:hidden!important;scrollbar-gutter:stable}
+  html[data-warm="c"].warm-c-lock .hd:not(#_){z-index:70}
 }
 @media(prefers-reduced-motion:reduce){html[data-warm="c"] .drawer:not(#_){transition:none!important}}
 
@@ -2366,7 +2368,6 @@ html[data-warm="c"][data-fb] #stores .acts a.r:not(#_):not(#_):not(#_):not(#_):n
 /* 地の色が同じ帯が続くところ（店舗→ケータリング）は、間を詰める */
 html[data-warm="c"][data-fb] body[data-page=index] main>#catering:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:16px!important}
 @media(min-width:768px){html[data-warm="c"][data-fb] body[data-page=index] main>#catering:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:24px!important}}
-html[data-warm="c"][data-fb] #catering .mail a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;min-height:44px;color:inherit!important;text-decoration:underline;text-underline-offset:4px}
 /* 商品名・コンサルティング・フッター */
 html[data-warm="c"][data-fb] .shop-top .shop-ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-bottom:14px}
 html[data-warm="c"][data-fb] .shop-top .shop-names:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0 0 26px!important;font-family:var(--f-head);font-size:16px;line-height:1.7}

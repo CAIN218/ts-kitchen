@@ -44,17 +44,23 @@
     on=want();r.classList.toggle('wc-fab',on);
   }
 
-  /* ドロワーが開いている間、裏のページを止める（overflow:hidden だけでは iPhone で動くため、body を今の位置で固定し、閉じたら同じ位置に戻す） */
+  /* ドロワーが開いている間、裏のページを止める（位置は動かさない。CSS の overflow:hidden に加えて、iPhone 用に、メニューの外と、メニューが端まで来た時の指の動きを止める） */
   /* 開いている間は、下に半透明の紺の幕（タップで閉じる）を出し、main・footer・固定ボタンを inert にして Tab が裏へ抜けないようにする */
-  var dr=d.getElementById('drawer'),mb=d.getElementById('menuBtn'),y=0,sc=null;
+  var dr=d.getElementById('drawer'),mb=d.getElementById('menuBtn'),sc=null,ty=0;
   function behind(on){[].forEach.call(d.querySelectorAll('body>main,body>footer,body>.fab,body>.cta-float,body>.awards-band,body>section,.hd .logo,.hd .nav,.hd .tools>*:not(.menu-btn)'),function(el){on?el.setAttribute('inert',''):el.removeAttribute('inert')})}
   if(dr&&mb){sc=d.createElement('div');sc.className='wc-scrim';sc.setAttribute('aria-hidden','true');(d.querySelector('.hd')||d.body).appendChild(sc); /* ヘッダーごと暗くするので、ヘッダーの中に置く */
     sc.addEventListener('click',function(){if(dr.classList.contains('open')){dr.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.focus({preventScroll:true})}})}
+  function tstart(e){if(e.touches.length===1)ty=e.touches[0].clientY}
+  function tmove(e){
+    if(e.touches.length>1)return; /* 2本指の拡大は止めない */
+    var s=e.target.closest&&e.target.closest('.drawer')?dr:null,yy=e.touches[0].clientY,dy=yy-ty;ty=yy;
+    if(e.cancelable&&(!s||s.scrollHeight<=s.clientHeight||(dy>0&&s.scrollTop<=0)||(dy<0&&s.scrollTop+s.clientHeight>=s.scrollHeight-1)))e.preventDefault();
+  }
   if(dr&&'MutationObserver' in window){
     new MutationObserver(function(){
       var open=dr.classList.contains('open'),locked=r.classList.contains('warm-c-lock');
-      if(open&&!locked){y=window.scrollY;d.body.style.top=(-y)+'px';r.classList.add('warm-c-lock');behind(true)}
-      else if(!open&&locked){behind(false);r.classList.remove('warm-c-lock');d.body.style.top='';var sb=r.style.scrollBehavior;r.style.scrollBehavior='auto';window.scrollTo(0,y);r.style.scrollBehavior=sb}
+      if(open&&!locked){r.classList.add('warm-c-lock');behind(true);d.addEventListener('touchstart',tstart,{passive:true});d.addEventListener('touchmove',tmove,{passive:false})}
+      else if(!open&&locked){behind(false);r.classList.remove('warm-c-lock');d.removeEventListener('touchstart',tstart);d.removeEventListener('touchmove',tmove)}
     }).observe(dr,{attributes:true,attributeFilter:['class']});
   }
 
