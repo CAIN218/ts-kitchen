@@ -1,4 +1,4 @@
-/* メニューのページ（確認用デモ）。スマホは、お店の画像を料理ごとに切り出して縦に並べる。中身・値段・印は画像のまま（切り出しの位置は tools/menu_layout.py） */
+/* メニューのページ（確認用デモ）。お店のメニューの画像を、分けずに1枚のまま見せる（2026-12-22 yuga「最終改善」の3）。押すと拡大 */
 .mn~~{padding:8px 0 72px!important}
 .mn~~ .wrap{display:block!important}
 .mn~~ :is(.mn-stores,.mn-cats) a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none!important;white-space:nowrap;letter-spacing:0;-webkit-tap-highlight-color:transparent}
@@ -16,7 +16,6 @@ html.js~~ .mn .mn-h{position:absolute;width:1px;height:1px;margin:0!important;ov
 html.js~~ .mn :is(.mn-store,.mn-p)[hidden],html.js~~ .mn:not(.on) :is(.mn-store:not(#harajuku),.mn-p:not(#harajuku-dish)),html.js.mn-wait~~ .mn:not(.on) .mn-store{display:none!important}
 .mn~~ .mn-open{display:block;margin:4px 0 0;border-radius:0!important;background:none!important;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
 .mn~~ .mn-open img{display:block;width:100%!important;height:auto!important;max-width:none!important;margin:0!important;border-radius:0!important;box-shadow:none!important}
-.mn~~ :is(.mn-flow,.mn-half,.mn-full){display:none!important}
 .mn~~ .mn-cap{margin:10px 0 0!important;color:var(--ink-2)!important;font-size:13px!important;text-align:center!important;max-width:none!important}
 .mn~~ .menu-actions{display:flex!important;justify-content:center!important;margin:28px 0 0!important;max-width:none!important;padding:0!important;background:none!important}
 .mn~~ .menu-actions .btn{min-width:min(100%,320px);justify-content:center;text-align:center;white-space:nowrap}
@@ -30,25 +29,7 @@ html.js~~ .mn :is(.mn-store,.mn-p)[hidden],html.js~~ .mn:not(.on) :is(.mn-store:
   .mn~~ .mn-cats a{flex:0 1 auto;min-width:0;padding:0 clamp(8px,3.8vw,18px)!important;font-size:clamp(12.5px,3.6vw,14px)}
   .mn~~ .mn-cats a:first-child:nth-last-child(4),.mn~~ .mn-cats a:first-child:nth-last-child(4)~a{flex:1 1 auto;padding:0 clamp(5px,2vw,14px)!important}
   .mn~~ .mn-open{margin:0 calc(var(--gutter)*-1)}
-  .mn~~ .mn-flow{display:block!important;overflow:hidden;background:var(--bg)}
-  .mn~~ .mn-flow span{box-sizing:border-box}
-  html.js~~ .mn .mn-flow:not(.mn-near) .t.r{background-image:none!important}
-  .mn~~ .t{display:block;flex:none;background-repeat:no-repeat}
-  .mn~~ .w{display:flex;align-items:center;justify-content:center;padding:2px 12px}
-  .mn~~ .w:first-child{padding-top:14px}
-  .mn~~ .w.p1{padding-top:12px}.mn~~ .w.p2{padding-bottom:12px}.mn~~ .w.p3{padding-top:12px;padding-bottom:12px}
-  .mn~~ .w:not(.on)+.g{margin-top:10px}
-  .mn~~ .st{display:block}
-  .mn~~ .g{display:grid;border-top:1px dashed rgba(255,255,255,.42)}
-  .mn~~ .g2{grid-template-columns:1fr 1fr}
-  .mn~~ .c{display:flex;justify-content:center;align-items:flex-start;padding:10px 0;border-top:1px dashed rgba(255,255,255,.42);margin-top:-1px}
-  .mn~~ .g2 .c:nth-child(even){border-left:1px dashed rgba(255,255,255,.42)}
-  .mn~~ .g2 .c:last-child:nth-child(odd){grid-column:1/-1}
-  .mn~~ .g2 .c:last-child:nth-child(odd) .t{max-width:50%}
-  .mn~~ .light .t{filter:brightness(1.07)}
 }
-@media(min-width:768px){.mn~~ .two .mn-half{display:block!important;background:var(--bg)}.mn~~ .mn-open:not(.two) .mn-full{display:block!important}}
-@media(min-width:1101px){.mn~~ .mn-open .mn-full{display:block!important}.mn~~ .two .mn-half{display:none!important}}
 @media(min-width:768px){.mn~~ .mn-open.tall{max-width:860px;margin-left:auto;margin-right:auto}}
 /* 固定の予約ボタン：店名が入るので1行に収める */
 body[data-page=menu]~~>.fab span{white-space:nowrap}
