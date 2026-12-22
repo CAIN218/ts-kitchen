@@ -16,6 +16,7 @@ def main():
     if len(pages) != 20: raise SystemExit(f"share: demo/ が {len(pages)} ページ（20 のはず）。先に tools/build_demo.py")
     # 一時フォルダに作って確かめてから入れ替える（途中で失敗しても、今のページは消えない）
     T = R / ".share-new"; w, s = T / "warm-c", T / "pub-share"
+    if (T / "old").exists() and any((T / "old").iterdir()): raise SystemExit("share: 前回の入れ替えが途中で止まり、前の版が .share-new/old/ に残っている。warm-c/ と assets/pub-share/ に戻してから、もう一度")
     if T.exists(): shutil.rmtree(T)
     shutil.copytree(P, s, ignore=shutil.ignore_patterns("chars-*.json", "fonts-top.css", "fonts-sub.css"))
     shutil.copytree(R / "assets/img/menu", s / "menu", ignore=shutil.ignore_patterns("menu.json"))
