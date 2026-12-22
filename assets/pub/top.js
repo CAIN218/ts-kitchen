@@ -272,19 +272,18 @@
   function behind(on){[].forEach.call(d.querySelectorAll('body>main,body>footer,body>.fab,body>.cta-float,body>.awards-band,body>section,.hd .logo,.hd .nav,.hd .tools>*:not(.menu-btn)'),function(el){on?el.setAttribute('inert',''):el.removeAttribute('inert')})}
   if(dr&&mb){sc=d.createElement('div');sc.className='wc-scrim';sc.setAttribute('aria-hidden','true');(d.querySelector('.hd')||d.body).appendChild(sc); /* ヘッダーごと暗くするので、ヘッダーの中に置く */
     sc.addEventListener('click',function(){if(dr.classList.contains('open')){dr.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.focus({preventScroll:true})}})}
+  function tstart(e){if(e.touches.length===1)ty=e.touches[0].clientY}
+  function tmove(e){
+    if(e.touches.length>1)return; /* 2本指の拡大は止めない */
+    var s=e.target.closest&&e.target.closest('.drawer')?dr:null,yy=e.touches[0].clientY,dy=yy-ty;ty=yy;
+    if(e.cancelable&&(!s||s.scrollHeight<=s.clientHeight||(dy>0&&s.scrollTop<=0)||(dy<0&&s.scrollTop+s.clientHeight>=s.scrollHeight-1)))e.preventDefault();
+  }
   if(dr&&'MutationObserver' in window){
     new MutationObserver(function(){
       var open=dr.classList.contains('open'),locked=r.classList.contains('warm-c-lock');
-      if(open&&!locked){r.classList.add('warm-c-lock');behind(true)}
-      else if(!open&&locked){behind(false);r.classList.remove('warm-c-lock')}
+      if(open&&!locked){r.classList.add('warm-c-lock');behind(true);d.addEventListener('touchstart',tstart,{passive:true});d.addEventListener('touchmove',tmove,{passive:false})}
+      else if(!open&&locked){behind(false);r.classList.remove('warm-c-lock');d.removeEventListener('touchstart',tstart);d.removeEventListener('touchmove',tmove)}
     }).observe(dr,{attributes:true,attributeFilter:['class']});
-    d.addEventListener('touchstart',function(e){if(e.touches.length===1)ty=e.touches[0].clientY},{passive:true});
-    d.addEventListener('touchmove',function(e){
-      if(!r.classList.contains('warm-c-lock')||e.touches.length>1||!e.cancelable)return; /* 2本指の拡大は止めない */
-      var s=e.target.closest&&e.target.closest('.drawer'),dy=e.touches[0].clientY-ty;
-      while(s&&s!==dr&&s.scrollHeight<=s.clientHeight)s=s.parentElement;
-      if(!s||s.scrollHeight<=s.clientHeight||(dy>0&&s.scrollTop<=0)||(dy<0&&s.scrollTop+s.clientHeight>=s.scrollHeight-1))e.preventDefault();
-    },{passive:false});
   }
 
   /* 開いたまま PC の幅になったら閉じる（タブレットの回転など。閉じないと裏が操作できないまま残る） */
