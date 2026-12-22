@@ -1,10 +1,10 @@
 /* メニューの画像を軽い形式（webp）にする。中身・大きさは変えない。画像を差し替えた時だけ動かす：node tools/menu_images.js
-   元の画像は .menu-src/（git には入れない。本番のメディアから取ったもの。元の場所は tools/build_demo.py の MENU にある）
+   元の画像は .menu-src/（git には入れない。本番のメディアか、お店の Canva から取ったもの。元の場所は tools/build_demo.py の MENU にある）
    スマホなど小さい画面用に、幅 1200px の版（-1200）も作る（元が 1320px 以下の画像は作らない）。切り抜きや組み替えはしない */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const R = path.resolve(__dirname, '..'), SRC = path.join(R, '.menu-src'), OUT = path.join(R, 'assets/img/menu');
 /* 名前: 画質 */
-const JOBS = { 'harajuku-dish-ja': .84, 'harajuku-dish-en': .84, 'roppongi-dish': .84, 'roppongi-dessert': .82, 'ueno-dish': .84,
+const JOBS = { 'harajuku-dish': .84, 'roppongi-dish': .84, 'roppongi-dessert': .82, 'ueno-dish': .84,
   'harajuku-dessert': .86, 'harajuku-drink': .8, 'roppongi-drink': .74, 'ueno-dessert': .86, 'ueno-drink': .74, 'ueno-morning': .76 }, SMALL = 1200;
 (async () => {
   /* 元の画像がそろっているかを先に見て、全部できてから入れ替える（途中で失敗しても今の画像を消さない） */
