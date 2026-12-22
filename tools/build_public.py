@@ -15,8 +15,15 @@ JS = ["assets/speed.js", "src/script.js", "assets/renew.js", "assets/renew2.js",
 # <html> の印。別の案の指定（data-fv="1" など）を外す時に使う
 ROOT = {"data-mode": "renew14", "data-accent": "orange", "data-hero": "a", "data-bg": "b", "data-fv": "8"}
 
+# top.js が届かなかった時は、script の無い時と同じ表示にする（見出しとボタンは最初から見え、読まない写真の枠は出さない）
+FAIL = "document.documentElement.classList.remove('js','fv-wait')"
+
 # CSS の中の画像を、小さい版に置き換える（店舗一覧の小さな写真とロゴ）
 CSS_IMG = {"src/images/harajuku.jpg": "assets/pub/img/harajuku-480.webp", "src/images/logo.png": "assets/pub/img/logo-200.webp"}
+
+def must(ok, what="HTML の形が変わったので、置き換えの条件を見直す"):
+    """思った形でなければ、途中のものを出さずに止める（python -O でも効く）"""
+    if not ok: raise SystemExit(f"build_public: {what}")
 
 # ---------- CSS ----------
 def strip_comments(s):
@@ -45,7 +52,7 @@ def blocks(s):
                 j += 1
             yield head, s[i + 1:j - 1]; i = start = j; continue
         i += 1
-    assert not s[start:].strip(), s[start:][:80]
+    must(not s[start:].strip(), s[start:][:80])
 
 def split(s, sep=","):
     out, d, q, cur = [], 0, "", ""
@@ -102,7 +109,7 @@ def squeeze(s):
 def shrink(s, w, stat):
     out = ""
     for head, body in blocks(s):
-        if body is None: assert head.startswith("@charset"), head; continue
+        if body is None: must(head.startswith("@charset"), head); continue
         if head.startswith(("@media", "@supports")):
             inner = shrink(body, w, stat)
             if inner: out += squeeze(head) + "{" + inner + "}"
@@ -120,7 +127,7 @@ def css_for(files, w):
         def url(m):
             u = m.group(2)
             if re.match(r"(https?:|data:|#)", u): return m.group(0)
-            t = (f.parent / u.split("?")[0]).resolve(); k = t.relative_to(R).as_posix(); t = R / CSS_IMG.get(k, k); assert t.exists(), (f.name, u)
+            t = (f.parent / u.split("?")[0]).resolve(); k = t.relative_to(R).as_posix(); t = R / CSS_IMG.get(k, k); must(t.exists(), (f.name, u))
             return f'url("{Path(*[".."] * 2, *t.relative_to(R).parts).as_posix()}")'
         out += shrink(re.sub(r"url\(\s*([\"']?)([^\"')]+)\1\s*\)", url, s), w, stat)
     # 使わない動き（@keyframes）を外す
@@ -143,15 +150,15 @@ def html_for(x, up, man, css_tag, js_tag):
         nonlocal x
         x, c = re.subn(pat, lambda m: rep(m) if callable(rep) else rep, x, flags=re.S); return c
     # 読み込み：<head> の CSS と、後から CSS を足していた script を1つに。印は <html> に直接付ける
-    assert one(r'<link rel="stylesheet" href="[^"]*fonts\.css[^>]*>\s*<link rel="stylesheet" href="[^"]*src/style\.css[^>]*>\s*<script>.*?</script>\s*', css_tag) == 1
-    assert one(r'<link rel="stylesheet" href="(?!\.\./(?:\.\./)?assets/pub/)[^"]*\.css\?v=[^"]*">', "") == 4
-    assert one(r'<script>\(function\(\)\{var r=document\.documentElement,q=new URLSearchParams.*?</script>(?=</head>)', '<script>(function(){var c=document.documentElement.classList;c.add("js","fv-wait");/* 途中の場所を開いた時・戻ってきた時は、位置がずれないよう全部を先に配置する */var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!location.hash&&(!n||n.type==="navigate"))c.add("cv-later");setTimeout(function(){c.remove("fv-wait")},3000)})()</script>' + js_tag) == 1
-    assert one(r'\n?<script src="[^"]*src/script\.js[^"]*"></script>.*?(?=</body>)', "\n") == 1
+    must(one(r'<link rel="stylesheet" href="[^"]*fonts\.css[^>]*>\s*<link rel="stylesheet" href="[^"]*src/style\.css[^>]*>\s*<script>.*?</script>\s*', css_tag) == 1)
+    must(one(r'<link rel="stylesheet" href="(?!\.\./(?:\.\./)?assets/pub/)[^"]*\.css\?v=[^"]*">', "") == 4)
+    must(one(r'<script>\(function\(\)\{var r=document\.documentElement,q=new URLSearchParams.*?</script>(?=</head>)', '<script>(function(){var c=document.documentElement.classList;c.add("js","fv-wait");/* 途中の場所を開いた時・戻ってきた時は、位置がずれないよう全部を先に配置する */var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!location.hash&&(!n||n.type==="navigate"))c.add("cv-later");setTimeout(function(){c.remove("fv-wait")},3000)})()</script>' + js_tag) == 1)
+    must(one(r'\n?<script src="[^"]*src/script\.js[^"]*"></script>.*?(?=</body>)', "\n") == 1)
     x = x.replace("<html ", '<html class="lang-stable" ' + " ".join(f'{k}="{v}"' for k, v in ROOT.items()) + " ", 1)
     # 画面に出ない画像（別の案の写真、前の認証マーク）
-    assert one(r'<div class="fv-pics" aria-hidden="true">.*?</div>\s*', "") == 1
-    assert one(r'<img class="fvx fvx-har"[^>]*>\s*|<img class="fvx-mark"[^>]*>\s*', "") == 2
-    assert one(r'<img src="https://glutenfree\.co\.jp/wp-content/uploads/2021/08/GIG1-1024x1024\.png"[^>]*>', "") == 1
+    must(one(r'<div class="fv-pics" aria-hidden="true">.*?</div>\s*', "") == 1)
+    must(one(r'<img class="fvx fvx-har"[^>]*>\s*|<img class="fvx-mark"[^>]*>\s*', "") == 2)
+    must(one(r'<img src="https://glutenfree\.co\.jp/wp-content/uploads/2021/08/GIG1-1024x1024\.png"[^>]*>', "") == 1)
     # 画像の大きさの候補
     pub = up + "assets/pub/"
     def img(m):
@@ -168,19 +175,19 @@ def html_for(x, up, man, css_tag, js_tag):
             tag = tag.replace(f'src="{src}"', f'src="{cand[-1][1]}" srcset="{", ".join(f"{u} {w}w" for w, u in cand)}" sizes="{size}"')
         if "loading=" not in tag and "/logo-" not in tag: tag = tag.replace("<img ", '<img loading="lazy" decoding="async" ', 1)
         return tag
-    assert one(r"<img [^>]*>", img) > 10
+    must(one(r"<img [^>]*>", img) > 10)
     v = man["assets/img/fv/food-sp-1649.webp"]["v"]; fv = up + "assets/img/fv/food-sp-"
     new = f'srcset="{pub}{v[0][1]} {v[0][0]}w, {fv}1080.webp 1080w, {pub}{v[1][1]} {v[1][0]}w, {fv}1649.webp 1649w" sizes="max(100vw, 48vh)"'
-    assert one(r'srcset="[^"]*food-sp-1080\.webp 1080w[^"]*" sizes="[^"]*"', new) == 1
+    must(one(r'srcset="[^"]*food-sp-1080\.webp 1080w[^"]*" sizes="[^"]*"', new) == 1)
     # スライドの2枚目からは、近づいてから読む（speed.js）
     n = [0]
     def late(m):
         n[0] += 1
         return m.group(0) if n[0] <= 1 else re.sub(r' (src|srcset|sizes)="', r' data-\1="', m.group(0))
-    assert one(r"<img [^>]*data-car-img>", late) == 9
+    must(one(r"<img [^>]*data-car-img>", late) == 9)
     # 店舗一覧の小さな写真
     for n in ("roppongi", "ueno"):
-        assert one(rf"url\('{re.escape(up)}assets/img/stores/{n}\.webp'\)", f"url('{pub}img/{n}-480.webp')") == 1
+        must(one(rf"url\('{re.escape(up)}assets/img/stores/{n}\.webp'\)", f"url('{pub}img/{n}-480.webp')") == 1)
     return x
 
 def build(pages):
@@ -190,7 +197,8 @@ def build(pages):
     head = src[0][2][:src[0][2].index("</head>")]
     files = [re.sub(r"^(\.\./)+", "", u) for u in re.findall(r'<link rel="stylesheet" href="([^"?]+\.css)', head)]
     files = [f for f in files if f != "assets/fonts.css"] + ["assets/speed.css"]
-    w = Words([x for _, _, x in src], js.decode("utf-8"))
+    man = json.loads((P / "img.json").read_text(encoding="utf-8"))
+    w = Words([x for _, _, x in src] + [html_for(x, up, man, "", "") for _, up, x in src], js.decode("utf-8"))
     css, stat = css_for(files, w)
     # フォント：このページの文字は最初に、全体のフォント（予備）の一覧は表示のあとに top.js から足す。同じ範囲なら後に書いた方が優先されるので、予備の範囲からこのページの文字を抜く必要はなく、先に差し込む
     mine = strip_comments((P / "fonts.css").read_text(encoding="utf-8")).replace("\n", "")
@@ -201,7 +209,6 @@ def build(pages):
     js = js.replace(b"@@REST@@", b"fonts-rest.css?v=" + ver(rest).encode())
     css = (mine + css).encode("utf-8")
     (P / "top.css").write_bytes(css); (P / "top.js").write_bytes(js)
-    man = json.loads((P / "img.json").read_text(encoding="utf-8"))
     for f, up, x in src:
-        f.write_text(html_for(x, up, man, f'<link rel="stylesheet" href="{up}assets/pub/top.css?v={ver(css)}">', f'<script src="{up}assets/pub/top.js?v={ver(js)}" defer></script>'), encoding="utf-8")
+        f.write_text(html_for(x, up, man, f'<link rel="stylesheet" href="{up}assets/pub/top.css?v={ver(css)}">', f'<script src="{up}assets/pub/top.js?v={ver(js)}" defer onerror="{FAIL}"></script>'), encoding="utf-8")
     print("public", len(files), "css →", len(css) // 1024, "KB, selectors", stat, "js", len(js) // 1024, "KB")

@@ -6,7 +6,7 @@
         ページ内リンク・Tab・End・検索・印刷の時は、行き先がずれないよう先に全部済ませる */
   function parts(){return [].slice.call(d.querySelectorAll('main>:nth-child(n+4),footer'))}
   function all(){if(!r.classList.contains('cv-later'))return;r.classList.remove('cv-later');parts().forEach(function(e){e.style.contentVisibility=''})}
-  var idle=window.requestIdleCallback||function(f){return setTimeout(f,60)},begun=false;
+  var idle=window.requestIdleCallback?function(f){return requestIdleCallback(f,{timeout:300})}:function(f){return setTimeout(f,60)},begun=false;
   function begin(){if(begun)return;begun=true;ev.forEach(function(n){removeEventListener(n,begin,true)});var q=parts();
     (function next(){if(!r.classList.contains('cv-later'))return;var e=q.shift();if(!e){all();return}e.style.contentVisibility='visible';idle(next)})()}
   if(r.classList.contains('cv-later')){
@@ -18,6 +18,7 @@
   /* 2) スライドの写真：2枚目からは、スライドが画面に近づいてから読む（data-src → src）。warm-c.js が作る複製も一緒に */
   var car=d.querySelector('.wc-car.strip');
   function pics(){[].forEach.call(car.querySelectorAll('img[data-src]'),function(i){i.sizes=i.getAttribute('data-sizes');i.srcset=i.getAttribute('data-srcset');i.src=i.getAttribute('data-src');i.removeAttribute('data-src')})}
+  if(car)addEventListener('beforeprint',pics);
   if(car){if(!('IntersectionObserver' in window))pics();
     else{var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();pics()}},{rootMargin:'500px 0px'});io.observe(car)}}
   /* 3) このページの文字の一覧に無い文字のための予備フォント。最初の表示を止めないよう、読み込みが終わってから、まとめた CSS より前に差し込む */
@@ -449,8 +450,7 @@
   var els=[].slice.call(document.querySelectorAll('[data-hq]'));
   /* 改善版（data-fb）：画面に近づいてから、今の画像（幅320）では細かさが足りない時だけ原寸を読む。画面に出ないものは読まない */
   if(!document.documentElement.hasAttribute('data-fb')||!('IntersectionObserver' in window)){els.forEach(swap);return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
-    if(e.target.clientWidth*(window.devicePixelRatio||1)>320)swap(e.target)})},{rootMargin:'600px 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting||e.target.clientWidth*(window.devicePixelRatio||1)<=320)return;io.unobserve(e.target);swap(e.target)})},{rootMargin:'600px 0px'});
   els.forEach(function(el){io.observe(el)});
 })();
 
@@ -529,6 +529,8 @@
     function eager(){[].forEach.call(tr.querySelectorAll('img'),function(im){im.loading='eager'})}
     if(!ctl||!('IntersectionObserver' in window))eager();
     setup();Promise.all(pend).then(function(){var bad=orig.some(function(s){var im=s.querySelector('img');return im&&im.getAttribute('src')&&im.complete&&im.naturalWidth===0});if(bad)setup()});
+    /* data-ctl：写真は後から読むので、読めなかった写真はその時に外して並べ直す */
+    if(ctl){var et=0;tr.addEventListener('error',function(){clearTimeout(et);et=setTimeout(function(){clearTimeout(tmr);busy=false;setup()},120)},true)}
     addEventListener('resize',function(){measure();place(false);if(ctl)upd()});
     /* ドラッグ・スワイプ */
     var sx=0,sy=0,dx=0,drag=false,lock=null;

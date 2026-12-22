@@ -230,8 +230,7 @@
   var els=[].slice.call(document.querySelectorAll('[data-hq]'));
   /* 改善版（data-fb）：画面に近づいてから、今の画像（幅320）では細かさが足りない時だけ原寸を読む。画面に出ないものは読まない */
   if(!document.documentElement.hasAttribute('data-fb')||!('IntersectionObserver' in window)){els.forEach(swap);return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
-    if(e.target.clientWidth*(window.devicePixelRatio||1)>320)swap(e.target)})},{rootMargin:'600px 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting||e.target.clientWidth*(window.devicePixelRatio||1)<=320)return;io.unobserve(e.target);swap(e.target)})},{rootMargin:'600px 0px'});
   els.forEach(function(el){io.observe(el)});
 })();
 
@@ -310,6 +309,8 @@
     function eager(){[].forEach.call(tr.querySelectorAll('img'),function(im){im.loading='eager'})}
     if(!ctl||!('IntersectionObserver' in window))eager();
     setup();Promise.all(pend).then(function(){var bad=orig.some(function(s){var im=s.querySelector('img');return im&&im.getAttribute('src')&&im.complete&&im.naturalWidth===0});if(bad)setup()});
+    /* data-ctl：写真は後から読むので、読めなかった写真はその時に外して並べ直す */
+    if(ctl){var et=0;tr.addEventListener('error',function(){clearTimeout(et);et=setTimeout(function(){clearTimeout(tmr);busy=false;setup()},120)},true)}
     addEventListener('resize',function(){measure();place(false);if(ctl)upd()});
     /* ドラッグ・スワイプ */
     var sx=0,sy=0,dx=0,drag=false,lock=null;

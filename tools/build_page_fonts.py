@@ -2,7 +2,7 @@
 使い方：python tools/build_page_fonts.py <元のフォント（Zen*.ttf）のフォルダ>   先に node tools/page_assets.js で文字の一覧を作る
 必要なもの：pip install fonttools brotli（文章を大きく変えた時だけ。ふだんのビルドには要らない）
 ここに無い文字が後から増えても、assets/fonts/ の全体のフォントが自動で読まれるので表示は崩れない（少し遅くなるだけ）。"""
-import json, re, sys
+import json, re, sys, shutil, tempfile
 from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -10,8 +10,7 @@ from fontTools.varLib import instancer
 
 R = Path(__file__).resolve().parent.parent
 SRC, P = Path(sys.argv[1]), R / "assets" / "pub"
-OUT = P / "fonts"; OUT.mkdir(parents=True, exist_ok=True)
-for old in OUT.glob("*.woff2"): old.unlink()
+OUT = Path(tempfile.mkdtemp())   # 全部できてから assets/pub/fonts に入れ替える（途中で止まっても今のフォントは消えない）
 FILES = {"Zen Old Mincho|500": "ZenOldMincho-Medium", "Zen Old Mincho|700": "ZenOldMincho-Bold",
          "Zen Kaku Gothic New|400": "ZenKakuGothicNew-Regular", "Zen Kaku Gothic New|500": "ZenKakuGothicNew-Medium", "Zen Kaku Gothic New|700": "ZenKakuGothicNew-Bold"}
 
@@ -50,4 +49,8 @@ for fam in ("Figtree", "Fraunces"):
     src = R / "assets" / "fonts" / files.pop(); have = set(TTFont(src).getBestCmap()); name = f"{fam}-top.woff2"
     print(name, f"{src.stat().st_size // 1024}KB →", f"{cut(src, LAT & have, name, ['*'], (min(int(w) for w, _ in faces), max(int(w) for w, _ in faces)))}KB")
     for w, _ in faces: css += f'@font-face{{font-family:"{fam}";font-style:normal;font-weight:{w};font-display:swap;src:url(fonts/{name}) format("woff2");unicode-range:{ranges(LAT & have)}}}\n'
+DST = P / "fonts"; DST.mkdir(parents=True, exist_ok=True)
+for old in DST.glob("*.woff2"): old.unlink()
+for new in OUT.glob("*.woff2"): shutil.copy(new, DST / new.name)
+shutil.rmtree(OUT)
 (P / "fonts.css").write_text(css, encoding="utf-8", newline="\n")
