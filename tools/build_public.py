@@ -5,7 +5,7 @@
  - フォント：このページの文字だけのもの（assets/pub/fonts.css）を優先し、無い文字は全体のフォントから読む
  - 画像：assets/pub/img.json にある小さい版を srcset に足す。画面に出ない画像は外す
 ファイル名の後ろの ?v= は中身から決まるので、中身が変わった時だけ読み直される（長く保存させてよい）"""
-import hashlib, json, re
+import hashlib, json, os, re, subprocess, sys
 from pathlib import Path
 
 R = Path(__file__).resolve().parent.parent
@@ -24,6 +24,33 @@ CSS_IMG = {"src/images/harajuku.jpg": "assets/pub/img/harajuku-480.webp", "src/i
 def must(ok, what="HTML の形が変わったので、置き換えの条件を見直す"):
     """思った形でなければ、途中のものを出さずに止める（python -O でも効く）"""
     if not ok: raise SystemExit(f"build_public: {what}")
+
+def refresh(src, css_files, js):
+    """写真か文章が変わっていたら、小さい写真・文字の一覧・フォントを自動で作り直す（変わっていなければ何もしない）。
+    道具（node の playwright、fonttools）が無い時は止まる。TK_FONTS=skip を付けると飛ばせる（足りない文字は全体のフォントから出る）"""
+    man, cf = json.loads((P / "img.json").read_text(encoding="utf-8")), P / "chars.json"
+    old = json.loads(cf.read_text(encoding="utf-8"))
+    photos = [k for k, v in man.items() if v.get("hash") != ver((R / k).read_bytes())]
+    look = "".join(re.sub(r"\?v=[0-9a-z]+", "", x) for _, _, x in src) + "".join((R / f).read_text(encoding="utf-8") for f in css_files) + js
+    mark = ver(look.encode("utf-8"))
+    if not photos and old.get("_page") == mark: return
+    if os.environ.get("TK_FONTS") == "skip": print("public: 写真・文字の確認を飛ばした"); return
+    def run(*cmd, need):
+        try: subprocess.run(cmd, cwd=R, check=True)
+        except (OSError, subprocess.CalledProcessError) as e: raise SystemExit(f"build_public: {' '.join(map(str, cmd))} が動かない（{e}）。{need}")
+    print("public: ページが変わったので、使っている文字を調べ直す" + (f"。写真も作り直す: {photos}" if photos else ""))
+    try:
+        run("node", "tools/page_assets.js", *([] if photos else ["--chars"]), need="npm install --no-save playwright が要る")
+        new = json.loads(cf.read_text(encoding="utf-8"))
+        more = {f"{l} {k}": "".join(sorted(set(t) - set(old.get(l, {}).get(k, "")))) for l in ("ja", "en") for k, t in new[l].items()}
+        more = {k: t for k, t in more.items() if t}
+        if more or not (P / "fonts.css").exists():
+            print("public: 増えた文字", more)
+            run(sys.executable, "tools/build_page_fonts.py", need="pip install -r tools/requirements.txt が要る")
+        else: new = old   # 減っただけなら、今のフォントのままでよい
+    except BaseException:
+        cf.write_text(json.dumps(old, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n"); raise
+    cf.write_text(json.dumps({**new, "_page": mark}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 # ---------- CSS ----------
 def strip_comments(s):
@@ -152,7 +179,7 @@ def html_for(x, up, man, css_tag, js_tag):
     # 読み込み：<head> の CSS と、後から CSS を足していた script を1つに。印は <html> に直接付ける
     must(one(r'<link rel="stylesheet" href="[^"]*fonts\.css[^>]*>\s*<link rel="stylesheet" href="[^"]*src/style\.css[^>]*>\s*<script>.*?</script>\s*', css_tag) == 1)
     must(one(r'<link rel="stylesheet" href="(?!\.\./(?:\.\./)?assets/pub/)[^"]*\.css\?v=[^"]*">', "") == 4)
-    must(one(r'<script>\(function\(\)\{var r=document\.documentElement,q=new URLSearchParams.*?</script>(?=</head>)', '<script>(function(){var c=document.documentElement.classList;c.add("js","fv-wait");/* 途中の場所を開いた時・戻ってきた時は、位置がずれないよう全部を先に配置する */var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!location.hash&&(!n||n.type==="navigate"))c.add("cv-later");setTimeout(function(){c.remove("fv-wait")},3000)})()</script>' + js_tag) == 1)
+    must(one(r'<script>\(function\(\)\{var r=document\.documentElement,q=new URLSearchParams.*?</script>(?=</head>)', '<script>(function(){var c=document.documentElement.classList;c.add("js","fv-wait");/* 途中の場所を開いた時・戻ってきた時は、位置がずれないよう全部を先に配置する。Safari（overflow-anchor が無い）も：25以前は後回しにした所がページ内検索で見つからず、位置のずれも直してくれないため */var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(window.CSS&&CSS.supports("overflow-anchor","auto")&&!location.hash&&(!n||n.type==="navigate"))c.add("cv-later");setTimeout(function(){c.remove("fv-wait")},3000)})()</script>' + js_tag) == 1)
     must(one(r'\n?<script src="[^"]*src/script\.js[^"]*"></script>.*?(?=</body>)', "\n") == 1)
     x = x.replace("<html ", '<html class="lang-stable" ' + " ".join(f'{k}="{v}"' for k, v in ROOT.items()) + " ", 1)
     # 画面に出ない画像（別の案の写真、前の認証マーク）
@@ -183,7 +210,8 @@ def html_for(x, up, man, css_tag, js_tag):
     n = [0]
     def late(m):
         n[0] += 1
-        return m.group(0) if n[0] <= 1 else re.sub(r' (src|srcset|sizes)="', r' data-\1="', m.group(0))
+        if n[0] <= 1: return m.group(0)
+        return re.sub(r' (src|srcset|sizes)="', r' data-\1="', m.group(0)) + "<noscript>" + m.group(0).replace(" data-car-img", "") + "</noscript>"   # script の無い環境では普通の写真を出す
     must(one(r"<img [^>]*data-car-img>", late) == 9)
     # 店舗一覧の小さな写真
     for n in ("roppongi", "ueno"):
@@ -197,6 +225,7 @@ def build(pages):
     head = src[0][2][:src[0][2].index("</head>")]
     files = [re.sub(r"^(\.\./)+", "", u) for u in re.findall(r'<link rel="stylesheet" href="([^"?]+\.css)', head)]
     files = [f for f in files if f != "assets/fonts.css"] + ["assets/speed.css"]
+    refresh(src, files, js.decode("utf-8"))
     man = json.loads((P / "img.json").read_text(encoding="utf-8"))
     w = Words([x for _, _, x in src] + [html_for(x, up, man, "", "") for _, up, x in src], js.decode("utf-8"))
     css, stat = css_for(files, w)

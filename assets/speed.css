@@ -8,3 +8,9 @@ html.cv-later main>:nth-child(4){--cv-h:243px}html.cv-later main>:nth-child(5){-
 /* script が動かない環境：出てくる動きは script が始めるので、動かさずに最初から出しておく。後から読む写真の枠も出さない */
 html:not(.js):not(#_):not(#_):not(#_):not(#_) :is(.fv8-panel,.fv8-panel *,.hero *,header,header *){animation:none!important}
 html:not(.js):not(#_) .car-s:has(img[data-src]){display:none!important}
+/* script を切っている時は、スライドを指や Shift＋ホイールで横に送って全部見られるようにする（写真は noscript の中のもの） */
+@media (scripting:none){
+  html:not(.js):not(#_):not(#_) .car-s:has(img[data-src]){display:block!important}
+  html:not(.js):not(#_) .car-s img[data-src]{display:none!important}
+  html:not(.js):not(#_):not(#_) .wc-car .car-track{overflow-x:auto!important}
+}

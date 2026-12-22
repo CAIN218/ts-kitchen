@@ -47,6 +47,7 @@ python3 tools/build_products_demo.py    # 商品ページ。2回実行する（�
 python3 tools/build_wp.py               # src/ → wp/ （WordPress に貼る断片）
 node tools/shots.js --pages index,menu --widths 375,390 --langs ja,en --out .shots/qa   # 撮影（Playwright）
 ```
+- トップの完成候補（`warm-c/demo.html` 日英）の公開用ファイル `assets/pub/` は、`build_products_demo.py` の中で自動で作られる（写真・文字が変わった時は Playwright と fonttools を使う）。仕組みと更新の手順は `docs/BUILD.md`、公開前の確認は `docs/RELEASE_CHECKLIST.md`。
 - 順番を逆にすると商品ページ・ナビの「商品」が消える。生成物（`warm-c/`、`wp/`）は手で直さず、元（`src/`、`assets/`、`tools/`）を直して作り直す。
 - Windows では `python3` が `python` / `py` の場合がある。
 

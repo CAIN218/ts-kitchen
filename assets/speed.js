@@ -1,7 +1,8 @@
 /* 公開用だけ（tools/build_public.py が先頭に入れる） */
 (function(){
   var d=document,r=d.documentElement,ev=['pointerdown','touchstart','wheel','keydown','scroll'];
-  /* 1) speed.css で後回しにした章の配置。何か操作があったら、手の空いた時に1章ずつ済ませる。
+  /* 1) speed.css で後回しにした章の配置。最初の表示が終わったら、操作がなくても手の空いた時に1章ずつ済ませる
+        （読み上げソフトやページ内検索に、下の章も渡すため。待たせたままにしない）。操作があればすぐ始める。
         ページ内リンク・Tab・End・検索・印刷の時は、行き先がずれないよう先に全部済ませる */
   function parts(){return [].slice.call(d.querySelectorAll('main>:nth-child(n+4),footer'))}
   function all(){if(!r.classList.contains('cv-later'))return;r.classList.remove('cv-later');parts().forEach(function(e){e.style.contentVisibility=''})}
@@ -10,6 +11,7 @@
     (function next(){if(!r.classList.contains('cv-later'))return;var e=q.shift();if(!e){all();return}e.style.contentVisibility='visible';idle(next)})()}
   if(r.classList.contains('cv-later')){
     ev.forEach(function(n){addEventListener(n,begin,{capture:true,passive:true})});
+    if(d.readyState==='complete')setTimeout(begin,600);else addEventListener('load',function(){setTimeout(begin,600)});
     d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="#"]');if(a&&a.pathname===location.pathname)all()},true);
     d.addEventListener('keydown',function(e){if(e.key==='Tab'||e.key==='End'||((e.ctrlKey||e.metaKey)&&e.key==='f'))all()},true);
     ['hashchange','popstate','beforeprint'].forEach(function(n){addEventListener(n,all)});
