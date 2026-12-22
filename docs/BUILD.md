@@ -1,6 +1,6 @@
 # トップの公開用ビルド：仕組みと更新の手順
 
-対象は `warm-c/demo.html` と `warm-c/en/demo.html`（トップページの完成候補）。ほかのページは開発用のファイルをそのまま読む。
+対象は `base/demo.html` と `base/en/demo.html`（トップページの完成候補）。ほかのページは開発用のファイルをそのまま読む。
 
 ## 1. ふだんの更新（文章・写真・見た目を変える時）
 1. 元を直す：文章は `src/`・`tools/top_new.py`・`tools/news.json` など、見た目は `assets/*.css`、動きは `assets/*.js`。
@@ -12,7 +12,7 @@
    python tools/build_products_demo.py
    python tools/build_products_demo.py
    ```
-3. `assets/pub/` と `warm-c/` もいっしょにコミットする。**この2つは手で直さない。**
+3. `assets/pub/` と `base/` もいっしょにコミットする。**この2つは手で直さない。**
 
 公開用のファイルは、最後の命令の中で `tools/build_public.py` が自動で作る。別に動かす命令はない。
 
@@ -46,8 +46,8 @@
 ## 4. 全ページの確認用デモ（demo/。2026-12-22）
 
 > この `demo/` から WordPress に入れる一式を作るのは `tools/build_wp_site.py`（`docs/WP_SITE.md`）。
-お店に見せているページ（`warm-c/`）とは別のフォルダ。公開の場所は https://cain218.github.io/ts-kitchen/demo/
-1. いつもの順番で `warm-c/` を作る（`build_preview.py` → `build_products_demo.py` を2回）。
+お店に見せているページ（`warm-c/`。下の5）とは別のフォルダ。公開の場所は https://cain218.github.io/ts-kitchen/demo/
+1. いつもの順番で `base/` を作る（`build_preview.py` → `build_products_demo.py` を2回）。
 2. `python3 tools/build_demo.py` を1回。日英20ページと `assets/pub-demo/`（CSS・JS・フォント）ができる。ページや文字が変わった時だけ、Playwright と fonttools でフォントを作り直す（約20秒）。見た目だけを直している間は `TK_FONTS=skip` を付けると早い。最後は必ず付けずに動かす。
 
 | 変えたいもの | 直す場所 |
@@ -61,3 +61,9 @@
 
 - `assets/demo/*.css` の `~~` は、今までの指定より必ず優先させる印（組み立ての時に置き換わる）。
 - 店舗別の予約リンクに `rsv` のクラスを付けない。`src/script.js` が共通の予約ページに書き換えてしまう。
+
+## 5. お店に見せているページ（warm-c/。2026-12-23）
+公開の場所は https://cain218.github.io/ts-kitchen/warm-c/ （前と同じ）。`demo/` と同じ内容の写し。
+- **yuga の OK が出た時だけ** `python3 tools/share.py` を1回動かし、`warm-c/` と `assets/pub-share/` をいっしょにコミットする。動かすまでは、`demo/` を作り直しても変わらない。
+- 前に見せていた `demo.html`・`new.html` は、トップへ移るだけのページにしてある。
+- 前の `warm-c/`（組み立ての材料）は `base/` に移した。

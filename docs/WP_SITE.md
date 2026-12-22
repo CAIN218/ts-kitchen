@@ -7,7 +7,7 @@
 python tools/build_wp_site.py                 # wp-site/ を作る（GitHub には入れない。何度でも同じものができる）
 node tools/wp_check.js                        # 手元の「WordPress に似せたページ」で、demo/ と同じかを確かめる
 ```
-`demo/` を直した時は、いつもの順番（`docs/BUILD.md` の4）で `demo/` を作り直してから、この2つを動かす。`demo/`・`warm-c/`・`assets/pub*`・古い `wp/` には何も書かない。
+`demo/` を直した時は、いつもの順番（`docs/BUILD.md` の4）で `demo/` を作り直してから、この2つを動かす。`demo/`・`base/`・`warm-c/`・`assets/pub*`・古い `wp/` には何も書かない。
 
 | できるもの | 中身 | 入れる場所 |
 |---|---|---|
@@ -22,6 +22,13 @@ node tools/wp_check.js                        # 手元の「WordPress に似せ�
 python tools/build_wp_site.py --media-base https://glutenfree.co.jp/wp-content/uploads/2027/01/ --out .shots/wp-final
 ```
 `2027/01` は実際に入れた年月に。写真は同じ月にまとめて入れる。置き場所・ページのアドレス・フォームの番号は `tools/wp_site.json` で変える。
+
+### 写真を1枚だけ差し替える（入れたあと。例：原宿のデザートのメニュー）
+1. `assets/img/menu/` の写真を新しくして `demo/` を作り直す（いつもの順番）。
+2. `tools/wp_site.json` の `replaced` に、元のファイルと新しいアドレスを書く。**名前は必ず変える**（同じ名前だと WordPress が `-1` を付け、見る人の端末に古い写真も残る）。メニューは大きい写真と、名前に `-1200` が付く写真の2枚：
+   `"assets/img/menu/harajuku-dessert.webp": "https://glutenfree.co.jp/wp-content/uploads/2027/02/tsk-v2-menu-harajuku-dessert-2.webp"`
+3. 「貼るだけの形」を作り直す（`--media-base` は前と同じ）。`wp-site/media/` に新しい名前の写真ができるので、それだけをメディアに入れ、`menu` の日英2ページを貼り直す。トップなどほかのページに同じ写真が出ていれば、そのページも（出来上がりを前のものと比べると分かる）。
+4. yuga の OK をもらってから。
 
 ## 2. 入れる順番
 **スニペットを先に入れても、今の公開中のページには何も起きない**（本文に `tsk:page=…` の印があるページにだけ効く）。

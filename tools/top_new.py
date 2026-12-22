@@ -1,10 +1,10 @@
-"""トップの新しい案（warm-c/new.html・warm-c/en/new.html）を、できあがったトップページから作る。デモだけ。
+"""トップの新しい案（base/new.html・base/en/new.html）を、できあがったトップページから作る。デモだけ。
 2026-12-22 yuga：横に流れるスライドに店舗と料理の写真を混ぜ、店舗には店名を写真になじむ文字で入れる。
 「お店で買える商品」はかごの写真1枚にし、PC では公式SNSと同じ帯に並べる。
 いつものURL（warm-c/）はお店に見せている間は変えない。yuga の OK が出たら、apply() を index.html に当てる"""
 import re
 from pathlib import Path
-C = Path(__file__).resolve().parent.parent / 'warm-c'
+C = Path(__file__).resolve().parent.parent / 'base'
 WP = 'https://glutenfree.co.jp/wp-content/uploads/'
 # (画像, 幅, 高さ, 店名 ja, 店名 en, 写真の見せる位置)。料理は、直前の店の今のメニューにあるもの
 SLIDES = [

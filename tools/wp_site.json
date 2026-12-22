@@ -2,6 +2,7 @@
  "site": "https://glutenfree.co.jp",
  "assets_base": "https://glutenfree.co.jp/wp-content/uploads/tsk/",
  "media_base": null,
+ "replaced": {},
  "paths": {
   "ja": "/",
   "en": "/en/",

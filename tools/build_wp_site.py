@@ -1,5 +1,5 @@
 """完成候補（demo/ の日英20ページと assets/pub-demo/）から、WordPress に入れる一式を wp-site/ に作る。2026-12-23。手順は docs/WP_SITE.md。
-今の tools/build_wp.py と wp/ は、公開中の古いデザイン用なので触らない。demo/・warm-c/・assets/ にも何も書かない。
+今の tools/build_wp.py と wp/ は、公開中の古いデザイン用なので触らない。demo/・base/・warm-c/・assets/ にも何も書かない。
 
   python tools/build_wp_site.py                         置き換え前の印（{{IMG:…}}・{{ASSETS}}）のまま wp-site/ に作る
   python tools/build_wp_site.py --media-base <URL> --out <フォルダ>   写真を入れた後、そのアドレスを埋めた「貼るだけの形」を作る
@@ -32,12 +32,13 @@ ROOT = "(document.querySelector('.tsk-root')||document.body)"
 
 # ---------- 写真（メディアへ） ----------
 IMG = {}   # 元のファイル → メディアでの名前
+NEW = CONF["replaced"]   # 後から差し替えた写真：元のファイル → メディアに入れ直した後のアドレス（wp_site.json）
 def media(path):
     """assets/… か src/… の写真を {{IMG:tsk-v2-…}} に。v2 = 前に入れた tsk- の写真と名前が重ならないように"""
     f = R / path; must(f.is_file(), f"写真がない：{path}")
     if path not in IMG:
         group = {"menu": "menu-", "news": "news-"}.get(f.parent.name, "")
-        name = f"tsk-v2-{group}{f.stem}{f.suffix}"; must(name not in IMG.values(), f"写真の名前が重なる：{name}"); IMG[path] = name
+        name = NEW[path].rsplit("/", 1)[-1] if path in NEW else f"tsk-v2-{group}{f.stem}{f.suffix}"; must(re.fullmatch(r"tsk-[\w-]+" + re.escape(f.suffix), name), f"写真の名前：{name}"); must(name not in IMG.values(), f"写真の名前が重なる：{name}"); IMG[path] = name
     return "{{IMG:" + IMG[path] + "}}"
 
 # ---------- CSS ----------
@@ -233,7 +234,7 @@ def main():
     for h in heads.values(): h["head"] = re.sub(r"\{\{V:([\w.]+)\}\}", lambda m: vers[m.group(1)], h["head"])
     put(out / "snippet/tsk-site.php", php(heads, vers))
     shutil.copyfile(W / "cf7-form.txt", out / "snippet/cf7-form.txt")
-    man = {}
+    man = {}; must(set(NEW) <= set(IMG), f"差し替えの元の写真が使われていない：{set(NEW) - set(IMG)}"); full = {IMG[k]: v for k, v in NEW.items() if "://" in v}
     for src, name in sorted(IMG.items(), key=lambda t: t[1]): b = (R / src).read_bytes(); (out / "media" / name).write_bytes(b); man[name] = {"from": src, "ver": bp.ver(b), "kb": round(len(b) / 1024)}
     put(out / "media.json", json.dumps(man, ensure_ascii=False, indent=1) + "\n")
     put(out / "heads.json", json.dumps(heads, ensure_ascii=False, indent=1) + "\n")
@@ -242,7 +243,7 @@ def main():
         to = (R / o.out).resolve(); must(to != out and out not in to.parents and to not in out.parents, "--out は wp-site/ の外に")
         slash = lambda u: u.rstrip("/") + "/"
         for f in [*sorted((out / "pages").rglob("*.html")), out / "snippet/tsk-site.php", out / "snippet/cf7-form.txt", out / "heads.json"]:
-            s = re.sub(r"\{\{IMG:([\w.-]+)\}\}", lambda m: slash(o.media_base) + m.group(1), f.read_text(encoding="utf-8")).replace("{{ASSETS}}", slash(o.assets_base)); must("{{" not in s, f"{f.name} に印が残る")
+            s = re.sub(r"\{\{IMG:([\w.-]+)\}\}", lambda m: full.get(m.group(1), slash(o.media_base) + m.group(1)), f.read_text(encoding="utf-8")).replace("{{ASSETS}}", slash(o.assets_base)); must("{{" not in s, f"{f.name} に印が残る")
             t = to / f.relative_to(out); t.parent.mkdir(parents=True, exist_ok=True); put(t, s)
         print("貼るだけの形：", to)
 
