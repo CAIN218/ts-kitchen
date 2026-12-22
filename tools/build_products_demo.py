@@ -10,7 +10,7 @@ import html as _html
 import phrase, news
 R = pathlib.Path(__file__).resolve().parent.parent
 C = R / "warm-c"
-V = "20261222g"
+V = "20261222h"
 
 # 商品の文章（日本語はお店から届いたもの。書き換えない）
 CONTENT = json.loads((R / "tools" / "products_content.json").read_text(encoding="utf-8"))
@@ -301,7 +301,7 @@ def main():
         p.write_text(p.read_text(encoding="utf-8").replace("Iino Co., Ltd.", "Iino Corporation"), encoding="utf-8")
     for p in ja_pages():
         p.write_text(phrase.add(p.read_text(encoding="utf-8")), encoding="utf-8")
-    import photo_compare  # 写真の比較ページ（デモだけ。決まったら消す）
-    photo_compare.main(V)
+    import top_new  # トップの新しい案（new.html。デモだけ）
+    top_new.main()
 
 if __name__ == "__main__": main()

@@ -2278,41 +2278,28 @@ html[data-warm="c"] .cf7 .chk span[lang]:not(#_):not(#_):not(#_):not(#_):not(#_)
 @media(max-width:767px){html[data-warm="c"] body[data-page="media"] #contact{scroll-margin-top:92px}}@media(max-width:359px){html[data-warm="c"] body[data-page="media"] #contact{scroll-margin-top:124px}}
 /* 英語のスマホ：原宿店の「Weekday dinner」を1行に（2026-12-21） */
 @media(min-width:360px) and (max-width:767px){html[data-warm="c"][lang="en"] #stores .cards .card tr td:first-child:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:112px!important;padding-right:8px!important;white-space:nowrap!important}}
-/* 料理の写真（2026-12-22 yuga「Gluten のフォルダの写真を活用」）：トップの「私たちのレストランについて」のすぐ下。言葉はなし。
-   スマホは画面の端まで横に送る1列（指で送る。自動では動かさない）、PC は 5×2 に並べる。角は丸めない */
-html[data-warm="c"] .wc-food{padding:28px 0 56px}
-html[data-warm="c"] .wc-food .food-rail{list-style:none;margin:0;padding:0 var(--gutter,20px);display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gutter,20px);scrollbar-width:none;overscroll-behavior-x:contain}
-html[data-warm="c"] .wc-food .food-rail::-webkit-scrollbar{display:none}
-html[data-warm="c"] .wc-food .food-rail:focus-visible{outline:2px solid var(--acc,#C9963E);outline-offset:2px}
-html[data-warm="c"] .wc-food li{flex:0 0 62%;min-width:0;aspect-ratio:4/5;scroll-snap-align:start;margin:0}
-html[data-warm="c"] .wc-food img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
-@media(min-width:768px){
-  html[data-warm="c"] .wc-food{padding:16px 0 80px}
-  html[data-warm="c"] .wc-food .food-rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1296px;margin:0 auto;padding:0 var(--gutter,32px);overflow:visible}
-  html[data-warm="c"] .wc-food li{aspect-ratio:1/1}
+/* トップの新しい案（new.html。2026-12-22 yuga）：スライドの店名は、丸い札をやめて写真になじむ明朝の白い文字に。読めるように下だけ少し暗くする */
+html[data-warm="c"][data-new] .wc-car .is-store::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(to top,rgba(28,43,69,.72),rgba(28,43,69,0));pointer-events:none}
+html[data-warm="c"][data-new] .wc-car figcaption:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){z-index:1;left:20px;bottom:14px;padding:0;background:none!important;border-radius:0!important;font-family:var(--f-head);font-size:20px;font-weight:500;line-height:1.4;letter-spacing:.06em;color:#fffaf2!important}
+html[data-warm="c"][data-new] .wc-car .car-s img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover}
+/* お店で買える商品：かごの写真1枚 */
+html[data-warm="c"][data-new] .shop-top .shop-ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;margin:28px 0 32px}
+html[data-warm="c"][data-new] .shop-top .shop-ph img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:0!important}
+html[data-warm="c"][data-new] .shop-band>.shop-sns:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block!important;padding-top:var(--in)!important;padding-bottom:var(--in)!important}
+@media(min-width:768px) and (max-width:1023px){html[data-warm="c"][data-new] .shop-top .shop-ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:600px}}
+/* PC：商品と公式SNSを同じ帯に左右で並べる。次のコンサルティングの帯は、色が続かないように地の色にする */
+@media(min-width:1024px){
+  html[data-warm="c"][data-new] .shop-band{background:var(--kinari)}
+  html[data-warm="c"][data-new] .shop-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(48px,6vw,96px);max-width:none;padding:var(--in) max(var(--gutter),calc((100% - 1296px)/2 + var(--gutter)))}
+  html[data-warm="c"][data-new] .shop-band>.shop-top:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"][data-new] .shop-band>.shop-sns:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:0!important;margin:0!important;max-width:none!important;background:none!important}
+  html[data-warm="c"][data-new] .shop-band .shop-in:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:0;max-width:none}
+  html[data-warm="c"][data-new] .shop-band .sns-sec h2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:var(--h2)!important;margin:0 0 12px!important}
+  html[data-warm="c"][data-new] .shop-band .sns-list:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important;margin:0 0 28px!important}
+  html[data-warm="c"][data-new] .shop-band .sns-item:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding:12px 0!important}
+  html[data-warm="c"][data-new] .shop-band .ig:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  html[data-warm="c"][data-new] .shop-band .shop-act:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){align-items:flex-end}
+  html[data-warm="c"][data-new] .shop-band .shop-ws:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block}
+  html[data-warm="c"][data-new] .shop-band .shop-ws-go:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex}
+  html[data-warm="c"][data-new] .shop-band .shop-ws p:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:0 0 12px!important}
+  html[data-warm="c"][data-new] body[data-page=index] main>.blk.cons-band:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--bg)!important}
 }
-/* 写真の載せ方 A＋B（2026-12-22 yuga）：料理は1枚だけ大きく、店舗の写真は1店ずつ大きく。前の載せ方は ?photo=old（data-photo=old）で見られる */
-html[data-warm="c"][data-photo=old] .wc-dish:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"][data-photo=new] .wc-food:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"][data-photo=new] .wrap.about .about-ph.wc-car:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important}
-html[data-warm="c"] .wc-dish{max-width:1296px;margin:0 auto;padding:72px var(--gutter) 80px;text-align:center}
-html[data-warm="c"] .wc-dish img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 78%;border-radius:0!important}
-html[data-warm="c"] .wc-dish .dish-go:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:52px;min-width:220px;margin-top:32px;padding:8px 32px;border:1px solid var(--ink);border-radius:999px!important;color:var(--ink)!important;font-size:15px;font-weight:600;text-decoration:none!important}
-@media(hover:hover){html[data-warm="c"] .wc-dish .dish-go:hover:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--ink);color:#fffaf2!important}}
-@media(min-width:761px){
-  html[data-warm="c"][data-photo=new][data-stores] #stores .cards .card:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:minmax(0,46fr) minmax(0,54fr)!important;gap:0 clamp(28px,4vw,64px)!important;padding:32px 0!important}
-  html[data-warm="c"][data-photo=new][data-stores] #stores .cards .card .bd:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"h3" "addr" "tbl" "closed" "acts"!important;grid-template-rows:none!important;align-content:start}
-  html[data-warm="c"][data-photo=new][data-stores] #stores .cards .card .addr:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-bottom:16px!important}
-  html[data-warm="c"][data-photo=new][data-stores] #stores .cards .card .acts:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:12px!important}
-}
-@media(max-width:760px){
-  html[data-warm="c"] .wc-dish{padding:0 0 56px}
-  html[data-warm="c"] .wc-dish img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){aspect-ratio:4/5;object-position:50% 50%}
-  html[data-warm="c"] .wc-dish .dish-go:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:28px}
-  html[data-warm="c"][data-photo=new] section.blk:has(.wrap.about):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-bottom:40px!important}
-  html[data-warm="c"][data-photo=new][data-stores] #stores .cards .card:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"ph" "h3" "addr" "tbl" "closed" "acts"!important;grid-template-rows:none!important}
-  html[data-warm="c"][data-photo=new][data-stores] #stores .cards .card .ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:100%!important;height:auto!important;aspect-ratio:4/3!important;margin:0 0 18px!important}
-}
-/* デモだけ：新しい／前の の切り替え（assets/photo-compare.js） */
-html .photo-cmp:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:flex;padding:3px;background:#1c2b45;border-radius:999px!important}
-html .photo-cmp a:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px!important;color:#fffaf2!important;font-size:14px;font-weight:600;text-decoration:none}
-html .photo-cmp a[aria-current]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:#fffaf2!important;color:#1c2b45!important}
-html .photo-cmp a:focus-visible:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){outline:2px solid #c8963c;outline-offset:2px}
