@@ -2292,24 +2292,24 @@ html[data-warm="c"] .wc-food img{display:block;width:100%;height:100%;object-fit
   html[data-warm="c"] .wc-food li{aspect-ratio:1/1}
 }
 /* 写真の載せ方 A＋B（2026-12-22 yuga）：料理は1枚だけ大きく、店舗の写真は1店ずつ大きく。前の載せ方は ?photo=old（data-photo=old）で見られる */
-html[data-warm="c"][data-photo=old] .wc-dish:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"]:not([data-photo=old]) .wc-food:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"]:not([data-photo=old]) .wrap.about .about-ph.wc-car:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important}
+html[data-warm="c"][data-photo=old] .wc-dish:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"][data-photo=new] .wc-food:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html[data-warm="c"][data-photo=new] .wrap.about .about-ph.wc-car:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important}
 html[data-warm="c"] .wc-dish{max-width:1296px;margin:0 auto;padding:72px var(--gutter) 80px;text-align:center}
 html[data-warm="c"] .wc-dish img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 78%;border-radius:0!important}
 html[data-warm="c"] .wc-dish .dish-go:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:52px;min-width:220px;margin-top:32px;padding:8px 32px;border:1px solid var(--ink);border-radius:999px!important;color:var(--ink)!important;font-size:15px;font-weight:600;text-decoration:none!important}
 @media(hover:hover){html[data-warm="c"] .wc-dish .dish-go:hover:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:var(--ink);color:#fffaf2!important}}
 @media(min-width:761px){
-  html[data-warm="c"]:not([data-photo=old])[data-stores] #stores .cards .card:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:minmax(0,46fr) minmax(0,54fr)!important;gap:0 clamp(28px,4vw,64px)!important;padding:32px 0!important}
-  html[data-warm="c"]:not([data-photo=old])[data-stores] #stores .cards .card .bd:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"h3" "addr" "tbl" "closed" "acts"!important;grid-template-rows:none!important;align-content:start}
-  html[data-warm="c"]:not([data-photo=old])[data-stores] #stores .cards .card .addr:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-bottom:16px!important}
-  html[data-warm="c"]:not([data-photo=old])[data-stores] #stores .cards .card .acts:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:12px!important}
+  html[data-warm="c"][data-photo=new][data-stores] #stores .cards .card:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:minmax(0,46fr) minmax(0,54fr)!important;gap:0 clamp(28px,4vw,64px)!important;padding:32px 0!important}
+  html[data-warm="c"][data-photo=new][data-stores] #stores .cards .card .bd:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"h3" "addr" "tbl" "closed" "acts"!important;grid-template-rows:none!important;align-content:start}
+  html[data-warm="c"][data-photo=new][data-stores] #stores .cards .card .addr:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-bottom:16px!important}
+  html[data-warm="c"][data-photo=new][data-stores] #stores .cards .card .acts:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:12px!important}
 }
 @media(max-width:760px){
   html[data-warm="c"] .wc-dish{padding:0 0 56px}
   html[data-warm="c"] .wc-dish img:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){aspect-ratio:4/5;object-position:50% 50%}
   html[data-warm="c"] .wc-dish .dish-go:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:28px}
-  html[data-warm="c"]:not([data-photo=old]) section.blk:has(.wrap.about):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-bottom:40px!important}
-  html[data-warm="c"]:not([data-photo=old])[data-stores] #stores .cards .card:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"ph" "h3" "addr" "tbl" "closed" "acts"!important;grid-template-rows:none!important}
-  html[data-warm="c"]:not([data-photo=old])[data-stores] #stores .cards .card .ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:100%!important;height:auto!important;aspect-ratio:4/3!important;margin:0 0 18px!important}
+  html[data-warm="c"][data-photo=new] section.blk:has(.wrap.about):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-bottom:40px!important}
+  html[data-warm="c"][data-photo=new][data-stores] #stores .cards .card:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"ph" "h3" "addr" "tbl" "closed" "acts"!important;grid-template-rows:none!important}
+  html[data-warm="c"][data-photo=new][data-stores] #stores .cards .card .ph:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:100%!important;height:auto!important;aspect-ratio:4/3!important;margin:0 0 18px!important}
 }
 /* デモだけ：新しい／前の の切り替え（assets/photo-compare.js） */
 html .photo-cmp:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:flex;padding:3px;background:#1c2b45;border-radius:999px!important}

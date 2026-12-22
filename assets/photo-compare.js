@@ -1,7 +1,7 @@
 /* デモだけ：写真の載せ方を見比べる切り替え（2026-12-22 yuga「前のと比較できるように」）。決まったら消す。WordPress には持っていかない
-   ?photo=new / ?photo=old で開いた時だけ、左下に「新しい／前の」を出す。切り替えても、見ていた場所のまま */
+   compare.html だけで読み込む（tools/photo_compare.py）。左下に「新しい／前の」を出す。切り替えても、見ていた場所のまま */
 (function(){
-  var m=/[?&]photo=(new|old)\b/.exec(location.search);if(!m)return;
+  var m=/[?&]photo=(new|old)\b/.exec(location.search)||['','new'];
   var d=document,en=d.documentElement.lang==='en',KEY='tsk-photo-pos';
   function secs(){return [].filter.call(d.querySelectorAll('main>section,body>section,main>.hero'),function(e){return e.offsetHeight>0})}
   function save(){
