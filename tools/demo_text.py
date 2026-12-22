@@ -27,6 +27,7 @@ _CONS = [("Current-state assessment &amp;", "Business review &amp;"), ("sales im
 EN = {
     "": _CONS + [
         ("（L.O. ", " (last order "), ("）</td>", ")</td>"),
+        ("Other allergies</span></b>", "Other food allergies</span></b>"),
         (">Ask us</span></a>", ">Ask about catering</span></a>"),
         ("businesses who would", "businesses that would"),
         ("Available at Our Restaurants", "Available at our restaurants"), ("Follow Us", "Follow us"), ("View All", "View all"),
@@ -39,7 +40,7 @@ EN = {
         ('alt="オーナー兼シェフ 飯野孝子"', 'alt="Takako Iino, Owner &amp; Chef"'), ('alt="The Japan Times 2021年6月の記事"', 'alt="June 2021 article in The Japan Times"'),
     ],
     "consulting": _CONS + [
-        ("inbound strategy", "inbound tourism strategy"), ("A direct answer to inbound demand", "A direct answer to inbound tourism demand"),
+        ("inbound strategy", "inbound tourism strategy"), ("A direct answer to inbound demand", "Meet the needs of international visitors"),
         ('alt="飯野孝子 / Takako Iino"', 'alt="Takako Iino, Owner &amp; Chef"'),
     ],
     "news": [("What's New", "News")],

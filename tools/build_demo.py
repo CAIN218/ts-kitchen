@@ -91,7 +91,7 @@ def menu_page(x, lang, up):
             f = f_en if i and f_en else f_ja; s = man[f]; cat = CAT[c][i]; v = lambda n: "?v=" + bp.ver((R / f"assets/img/menu/{n}.webp").read_bytes())
             alt = T(f"{store}の{cat}のメニュー", f"{cat} menu, {store}"); url = f"{img}{f}.webp{v(f)}"
             small = f"{f}-1200"; sets = (f"{img}{small}.webp{v(small)} 1200w, " if (R / f"assets/img/menu/{small}.webp").exists() else "") + f'{url} {s["w"]}w'; sizes = "(max-width:767px) 100vw, " + ("min(860px,100vw)" if s["h"] > s["w"] else "min(1296px,100vw)")
-            first = first or f'<link rel="preload" as="image" fetchpriority="high" imagesrcset="{sets}" imagesizes="{sizes}">'
+            first = first or (sets, sizes)
             cats += f'<a role="tab" id="tab-{k}-{c}" href="#{k}-{c}" aria-controls="{k}-{c}" aria-selected="{str(m == 0).lower()}">{cat}</a>'
             ps += (f'<div class="mn-p" id="{k}-{c}" role="tabpanel" aria-labelledby="tab-{k}-{c}" data-img="{url}" data-w="{s["w"]}" data-h="{s["h"]}">'
                    f'<a class="mn-open{" tall" if s["h"] > s["w"] else ""}" href="{url}" aria-label="{alt}{T("を拡大する", " – enlarge")}">'
@@ -106,7 +106,7 @@ def menu_page(x, lang, up):
     x = sub(r'<section class="blk menu-sec">.*?</main>', new, x)
     x = sub(r'<div class="lightbox" id="lightbox" hidden>.*?</div>\s*<script>\s*\(function\(\)\{\s*var U=.*?</script>', "", x)
     # 最初に見える原宿店の料理だけ、先に読み始める
-    pre = f"<script>/^#(harajuku-(?!dish)|roppongi|ueno)/.test(location.hash)||document.write('{first}')</script>"
+    pre = f"<script>/^#(harajuku-(?!dish)|roppongi|ueno)/.test(location.hash)||(function(l){{l.rel='preload';l.as='image';l.fetchPriority='high';l.imageSizes='{first[1]}';l.imageSrcset='{first[0]}';document.head.appendChild(l)}})(document.createElement('link'))</script>"
     # 最初に見せない店舗・種類は、動きの script が届くまで隠しておく（画像を全部読みに行かないように）
     wait = "<script>/^#(harajuku-(?!dish)|roppongi|ueno)/.test(location.hash)&&document.documentElement.classList.add('mn-wait')</script>"
     return x.replace("</head>", f"{wait}{pre}</head>", 1)

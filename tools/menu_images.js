@@ -7,7 +7,9 @@ const R = path.resolve(__dirname, '..'), SRC = path.join(R, '.menu-src'), OUT = 
 const JOBS = { 'harajuku-dish-ja': .84, 'harajuku-dish-en': .84, 'roppongi-dish': .84, 'roppongi-dessert': .82, 'ueno-dish': .84,
   'harajuku-dessert': .86, 'harajuku-drink': .8, 'roppongi-drink': .74, 'ueno-dessert': .86, 'ueno-drink': .74, 'ueno-morning': .76 }, SMALL = 1200;
 (async () => {
-  fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
+  /* 元の画像がそろっているかを先に見て、全部できてから入れ替える（途中で失敗しても今の画像を消さない） */
+  const lack = Object.keys(JOBS).filter(n => !(fs.existsSync(SRC) ? fs.readdirSync(SRC) : []).some(x => path.parse(x).name === n)); if (lack.length) { console.error('.menu-src/ にない: ' + lack.join(', ')); process.exit(1); }
+  const done = [];
   const b = await chromium.launch(), p = await b.newPage(), man = {};
   for (const n in JOBS) {
     const f = fs.readdirSync(SRC).find(x => path.parse(x).name === n), buf = fs.readFileSync(path.join(SRC, f));
@@ -18,7 +20,8 @@ const JOBS = { 'harajuku-dish-ja': .84, 'harajuku-dish-en': .84, 'roppongi-dish'
       return { w: m.width, h: m.height, f: [await make(m.width), ...(m.width > S * 1.1 ? [await make(S)] : [])] };
     }, [`data:image/${f.endsWith('png') ? 'png' : 'jpeg'};base64,${buf.toString('base64')}`, JOBS[n], SMALL]);
     man[n] = { w: r.w, h: r.h };
-    console.log(n, r.w + 'x' + r.h, Math.round(buf.length / 1024) + 'KB →', r.f.map((d, i) => { const o = Buffer.from(d, 'base64'); fs.writeFileSync(path.join(OUT, n + ['', '-' + SMALL][i] + '.webp'), o); return Math.round(o.length / 1024) + 'KB'; }).join(' / '));
+    console.log(n, r.w + 'x' + r.h, Math.round(buf.length / 1024) + 'KB →', r.f.map((d, i) => { const o = Buffer.from(d, 'base64'); done.push([n + ['', '-' + SMALL][i] + '.webp', o]); return Math.round(o.length / 1024) + 'KB'; }).join(' / '));
   }
+  fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true }); for (const [n, o] of done) fs.writeFileSync(path.join(OUT, n), o);
   fs.writeFileSync(path.join(OUT, 'menu.json'), JSON.stringify(man, null, 1) + '\n'); await b.close();
 })();
