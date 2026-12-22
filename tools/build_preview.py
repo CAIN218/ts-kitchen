@@ -31,7 +31,7 @@ def sub1(pat, rep, s, **kw):
     assert c == 1, pat
     return n
 
-WARM_V = '20261222f'
+WARM_V = '20261222g'
 WARM_NAME = {'a': ('白い食卓', 'Light'), 'b': ('黒板と赤い扉', 'Chalkboard'), 'c': ('紺の誌面', 'Navy')}
 def warm(x, look, name, lang, up, rel):
     """Warm Editorial のデモ用。文言は変えず、上乗せCSS・data属性・デモの切り替え（フッター最下部）だけを足す。
@@ -510,11 +510,11 @@ for name in PAGES:
                     # 18回目（yuga「私たちのレストランについての写真を、カルーセルのように店舗の写真を何枚も見られるように」）
                     T = (lambda j, e: j if lang == 'ja' else e)
                     WP = 'https://glutenfree.co.jp/wp-content/uploads/'
-                    # 2026-12-22（yuga「Gluten のフォルダの写真を活用」）：六本木・上野広小路は、届いた写真（同じ場面で鮮明なもの）に替えた
+                    dk1 = re.search(r"url\('(" + re.escape(WP) + r"2021/08/DK1-[^']+)'\)", x).group(1)
                     slides = [
                         (f'{up}src/images/harajuku.jpg', 1448, 1086, T('原宿店', 'Harajuku'), ''),
-                        (f'{up}assets/img/stores/roppongi.webp', 1567, 1045, T('六本木店', 'Roppongi'), ''),
-                        (f'{up}assets/img/stores/ueno.webp', 1477, 1108, T('上野広小路店', 'Ueno-Hirokoji'), ''),
+                        (dk1, 0, 0, T('六本木店', 'Roppongi'), ''),
+                        (WP + '2025/10/S__104693771-1024x574.jpg', 1024, 574, T('上野広小路店', 'Ueno-Hirokoji'), WP + '2025/10/S__104693771.jpg'),
                         (f'{up}assets/img/stores/entrance.jpg', 1600, 1131, '', ''),
                     ]
                     def slide(i, sl):
@@ -530,25 +530,6 @@ for name in PAGES:
                            f'<div class="car-dots"></div></div>')
                     x, n = re.subn(r'<div class="about-ph r3"><img class="a1" [^>]*></div>', lambda m: car, x, count=1)
                     assert n == 1, 'index: about-ph carousel'
-                    # 店舗一覧の写真も同じもの（六本木・上野広小路）
-                    x, n = re.subn(r"style=\"background-image:url\('" + re.escape(WP) + r"2021/08/DK1-[^']+'\)\"", f"style=\"background-image:url('{up}assets/img/stores/roppongi.webp')\"", x)
-                    assert n == 1, 'index: roppongi card'
-                    x, n = re.subn(r"style=\"background-image:url\('" + re.escape(WP) + r"2025/10/S__104693771-1024x574\.jpg'\)\"(?: data-hq=\"[^\"]*\")?", f"style=\"background-image:url('{up}assets/img/stores/ueno.webp')\"", x)
-                    assert n == 1, 'index: ueno card'
-                    # 料理の写真（届いた写真から10枚）。言葉は足さず、写真だけを並べる。スマホは横に送る1列、PC は 5×2
-                    foods = ['karaage', 'hamburg', 'mazesoba', 'pizza', 'gnocchi', 'okonomiyaki', 'gyoza', 'ramen', 'pancake', 'cake']
-                    rail = (f'<section class="wc-food" aria-label="{T("料理の写真", "Our dishes")}"><ul class="food-rail" tabindex="0">'
-                            + ''.join(f'<li><img src="{up}assets/img/food/{k}.webp" alt="" loading="lazy" decoding="async"></li>' for k in foods)
-                            + '</ul></section>')
-                    i0 = x.index('<section class="blk"><div class="wrap about">'); i1 = x.index('</div></section>', i0) + len('</div></section>')
-                    # 2026-12-22（yuga「A+Bで一回作ってDEMOで触れるように。前のと比較できるように」）：
-                    # 今は A＋B＝料理は1枚だけ大きく（.wc-dish）、店舗の写真を大きく。前の載せ方（店舗の帯 .wc-car と料理10枚 .wc-food）も残し、
-                    # ?photo=old の時だけ見せる。決まったら、使わないほうと assets/photo-compare.js を消す
-                    dish = (f'<section class="wc-dish"><img src="{up}assets/img/food/karaage-l.webp" width="1125" height="1382" alt="" loading="lazy" decoding="async">'
-                            f'<a class="dish-go" href="menu/"><span lang="{lang}">{T("メニューを見る", "View menu")}</span></a></section>')
-                    x = x[:i1] + '\n' + dish + '\n' + rail + x[i1:]
-                    x = x.replace('</head>', '<script>if(/[?&]photo=old\\b/.test(location.search))document.documentElement.setAttribute("data-photo","old")</script></head>', 1)
-                    x = x.replace('</body>', f'<script src="{up}assets/photo-compare.js?v={WARM_V}"></script>\n</body>', 1)
                 if look == 'c' and name == 'menu':
                     # 2026-12-21（yuga「メニューの一番上の写真はなし」）：15回目に足した料理写真の帯をやめ、見出しのすぐ下にメニュー表を置く
                     # 16回目（yuga 2026-11-25「新しいほうを採用」）：上野広小路店の料理メニューは英語ページも2026年8月版（日本語と同じ画像）
