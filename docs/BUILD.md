@@ -50,8 +50,9 @@
 
 | 変えたいもの | 直す場所 |
 |---|---|
-| ヘッダー・フッター（B案）の項目と行き先 | `tools/build_demo.py` の `common` と `FT`、見た目は `assets/demo/site.css` |
-| メニューの画像 | 元の画像を `.menu-src/`（コミットしない）に置いて `node tools/menu_images.js` → `tools/menu_layout.py` の数字 → `node tools/menu_check.js` で漏れを見る |
+| ヘッダー・フッターの項目・順番・行き先 | `tools/build_demo.py` の `common` と `FT`（フッター）・`NAV`（PC）・`DRAWER`（スマホ）、見た目は `assets/demo/site.css` |
+| メニューの画像 | 元の画像を `.menu-src/`（コミットしない）に置いて `node tools/menu_images.js`（分けずに1枚のまま。スマホ用の幅1200pxの版も作る） |
+| 文章の直し（デモだけ） | `tools/demo_text.py`（変更前後と理由は `docs/TEXT_REVIEW.md`）。コンサルの8か所は `build_demo.py` の `CONS` |
 | お知らせのチラシ | 元の画像を差し替えたら `node tools/demo_images.js`（スマホ用の小さい版。新しい画像は中の一覧に名前を足す） |
 | メニューの切り替え・拡大 | `assets/demo/menu.js`、`menu.css` |
 | 会社概要・商品・お知らせ・お問い合わせ・規約 | `tools/build_demo.py` の `about_page` など、見た目は `assets/demo/pages.css` |

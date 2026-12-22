@@ -48,7 +48,7 @@ python3 tools/build_wp.py               # src/ → wp/ （WordPress に貼る断
 node tools/shots.js --pages index,menu --widths 375,390 --langs ja,en --out .shots/qa   # 撮影（Playwright）
 ```
 - トップの完成候補（`warm-c/demo.html` 日英）の公開用ファイル `assets/pub/` は、`build_products_demo.py` の中で自動で作られる（写真・文字が変わった時は Playwright と fonttools を使う）。仕組みと更新の手順は `docs/BUILD.md`、公開前の確認は `docs/RELEASE_CHECKLIST.md`。
-- **確認用のデモ `demo/`（日本語）・`demo/en/`（英語）** は、上の3つのあとに `python3 tools/build_demo.py` を1回動かして作る（`warm-c/` を材料に読むだけで、書き換えない）。新しい見た目と動きは `assets/demo/`、まとめたファイルは `assets/pub-demo/`、メニューの切り出しの位置は `tools/menu_layout.py`（変えたら `node tools/menu_check.js` で漏れを見る）。**お店に見せている `warm-c/` に影響する共通ファイル（`src/`、`assets/*.css`・`*.js`）を変える時は、実装前に yuga に報告する**（2026-12-22）。
+- **確認用のデモ `demo/`（日本語）・`demo/en/`（英語）** は、上の3つのあとに `python3 tools/build_demo.py` を1回動かして作る（`warm-c/` を材料に読むだけで、書き換えない）。新しい見た目と動きは `assets/demo/`、まとめたファイルは `assets/pub-demo/`、文章の直しは `tools/demo_text.py`。**お店に見せている `warm-c/` に影響する共通ファイル（`src/`、`assets/*.css`・`*.js`）を変える時は、実装前に yuga に報告する**（2026-12-22）。
 - 順番を逆にすると商品ページ・ナビの「商品」が消える。生成物（`warm-c/`、`wp/`）は手で直さず、元（`src/`、`assets/`、`tools/`）を直して作り直す。
 - Windows では `python3` が `python` / `py` の場合がある。
 
