@@ -87,7 +87,8 @@ def improve(x, lang, up, names):
     x = _sub(r"url\('" + re.escape(WP) + r"2021/08/DK1-[^']+'\)", f"url('{up}assets/img/stores/roppongi.webp')", x)
     x = _sub(r"url\('" + re.escape(WP) + r"2025/10/S__104693771[^']*'\)\"(?: data-hq=\"[^\"]*\")?", f"url('{up}assets/img/stores/ueno.webp')\"", x)
     x = _sub(r'<p class="mail">61@glutenfree\.co\.jp</p>', '<p class="mail"><a href="mailto:61@glutenfree.co.jp">61@glutenfree.co.jp</a></p>', x)
-    x = _sub(r'(?<=</a>)<div class="shop-act">', f'<p class="shop-names">{T("、", ", ").join(f'<span class="nb">{k}</span>' for k in names)}</p><div class="shop-act">', x)
+    goods = T('、', ', ').join('<span class="nb">' + k + '</span>' for k in names)
+    x = _sub(r'(?<=</a>)<div class="shop-act">', f'<p class="shop-names">{goods}</p><div class="shop-act">', x)
     x = _sub(r'(?<=</a>)</div></div></section>\n</main>', f'<a class="cons-more" href="consulting/">{sp("サービス内容を見る", "See our services")}</a></div></div></section>\n</main>', x)
     k = [0]
     def ig(m): k[0] += 1; return T(f'aria-label="Instagramの投稿 {k[0]}"', f'aria-label="Instagram post {k[0]}"')

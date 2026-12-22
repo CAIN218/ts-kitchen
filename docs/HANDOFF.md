@@ -86,7 +86,7 @@ WordPress には何もしないこと。以後の作業は CLAUDE.md の流れ�
 - アクセスログ：ロリポップのログ（Analog / raw logs、90日）。10/23〜11/22 は1日 約1,631ページ、実人間は約200人/日と推定。ChatGPT からの流入が約1万、findmeglutenfree 約3千。
 - お店は Google Search Console を使っていない。
 - GA4：2026-11-23 から稼働。測定ID `G-L74K3W5D19`（公開ID）、プロパティ glutenfree.co.jp、Google アカウントは yuga の3つ目の Chrome アカウント。WPCode の PHP スニペット 4260（wp_head、ログイン中の編集者は除外）。同意バナーなし（yuga OK）。お店のスタッフを GA の管理者に追加するのは後日。
-- お店：Gluten Free T's Kitchen（株式会社飯野）。原宿店（NEW）・六本木店・上野広小路店。予約は TableCheck の共通ページ（店舗別URLは無い）。
+- お店：Gluten Free T's Kitchen（株式会社飯野）。原宿店（NEW）・六本木店・上野広小路店。予約は TableCheck の共通ページ（店舗別のページもある：原宿 `glutenfree-harajuku`／六本木 `glutenfree`／上野広小路 `glutenfree-uenohirokoji`。2026-12-22 確認）。
 
 ## 2-2. 本番の WordPress ページ（ID）
 | ページ | ID | URL |
@@ -276,3 +276,5 @@ researcher・brand-strategist・art-director・ux-designer・ui-designer・conte
 - 2026-12-22（yuga「A+Bで一回作ってDEMOで触れるように。前のと比較できるように」。ほかのレストラン10件の載せ方を見て案を出した）：トップの写真は A＋B を試作中＝料理は1枚だけ大きく（唐揚げ。六本木店のメニュー「ケイジャンスパイス唐揚げ」と合う）、店舗の写真を1店ずつ大きく、横に流れる店舗写真は外す。?photo=new / ?photo=old で開くと左下に「新しい／前の」の切り替えが出る（assets/photo-compare.js。デモだけ）。**決まったら、使わないほうのHTML・CSS・画像、photo-compare.js、head の data-photo の script を消す。WordPress には持っていかない。**
 - 2026-12-22（yuga「/warm-c/ は今たかちゃんに見せてるから最初のに戻して」）：いつものURL（warm-c/）のトップは、写真を入れる前（PR #130）の表示に戻した。写真の比較は **warm-c/compare.html**（英語は en/compare.html。`tools/photo_compare.py` が作る）だけ。**お店に見せている間は、試すものを warm-c/ に直接入れず、別ページに作る。**
 - 2026-12-22（yuga「この写真をTOPのお店で買える商品の写真に。PC版は同じ帯にSNSも合体。DEMOはやめて最初のスライド式に、店舗と料理の写真をごちゃまぜで。店舗は店名を、大きいバッジではなく雰囲気に合わせた文字で」）：A＋B と比較ページ（compare.html）は廃止。新しい案は **warm-c/new.html**（英語 en/new.html。`tools/top_new.py` の apply() が作る）。いつもの warm-c/ はお店に見せているので、yuga の OK が出てから apply() を index.html に当て、CSS の `[data-new]` を外す。スライドは店舗3枚＋料理6枚（各店の写真のあとに、その店の今のメニューにある料理を2枚。2026-12-22 にメニュー画像で確認）。かごの写真には値札（唐揚げ粉 ¥1,380・たこ焼き粉 890YEN・天ぷら粉 600YEN）が写っている。
+- 2026-12-22（yuga「ChatGPT からのフィードバックで DEMO 作ってみて」）：**warm-c/demo.html**（英語 en/demo.html。`tools/top_new.py` の improve()、CSS は `[data-fb]`、JS は `data-ctl`）。new.html に足したもの：PCナビとフッターに 店舗・営業時間 など、スマホの最初の画面に予約・メニューのボタン（2026-11 の「スマホの最初の画面は写真だけ」と違うので yuga の判断待ち）、店舗別の予約・メニュー、原宿店の行に1月1日の案内（1月1日に自動で消える）、スライドの前後・停止・リンク、文字の大きさと濃さ、本文へ移動。追加した言葉は「本文へ移動」「サービス内容を見る / See our services」。採用しなかったもの：最寄り駅・ケータリングの条件・YouTube の代表動画（お店に確認が要る）、構造化データ・OGP・canonical（公開の時に入れる）。**公開前チェック：noindex を外す、canonical・hreflang・OGP・Restaurant の構造化データ、店舗別予約リンクの GA4 計測、英語ページの読み上げ名。**
+- 2026-12-22：スライドで今の点をもう一度押すと止まる不具合（前からあったもの）を warm-c.js で直した。

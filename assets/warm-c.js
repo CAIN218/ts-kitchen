@@ -284,9 +284,11 @@
     function x(i){return base-(i+n)*(sw+GAP)}
     function place(anim){tr.style.transition=anim&&!reduce?'transform .9s cubic-bezier(.65,0,.35,1)':'none';tr.style.transform='translate3d('+x(cur)+'px,0,0)'}
     function upd(){var k=((cur%n)+n)%n;[].forEach.call(dots.children,function(b,j){if(j===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
-      if(ctl)orig.forEach(function(s,j){var a=s.querySelector('a');if(a)a.tabIndex=j>=k&&j<k+per()?0:-1})}
-    function go(i){if(!n)return;cur=i;busy=true;place(true);upd();if(reduce)done()}
-    function done(){busy=false;if(cur<0||cur>=n){cur=((cur%n)+n)%n;place(false);void tr.offsetWidth}}
+      if(ctl)orig.forEach(function(s,j){var a=s.querySelector('a');if(a)a.tabIndex=j>=k&&j<k+per()?0:-1});
+      if(ctl){var f=d.activeElement;if(f&&f.tagName==='A'&&f.tabIndex<0&&tr.contains(f)){var fa=orig[k].querySelector('a');if(fa)fa.focus({preventScroll:true})}}}
+    /* 同じ写真へは動かさない。動きの終わりの合図が来ない時（途中で幅が変わった時など）も、必ず次へ進めるように戻す */
+    var tmr=0;function go(i){if(!n||i===cur)return;cur=i;busy=true;place(true);upd();clearTimeout(tmr);if(reduce)done();else tmr=setTimeout(done,1100)}
+    function done(){clearTimeout(tmr);busy=false;if(cur<0||cur>=n){cur=((cur%n)+n)%n;place(false);void tr.offsetWidth}}
     tr.addEventListener('transitionend',function(e){if(e.target===tr)done()});
     function setup(){
       orig=orig.filter(function(s){var im=s.querySelector('img');return s.isConnected&&!(im&&im.complete&&im.naturalWidth===0)});
