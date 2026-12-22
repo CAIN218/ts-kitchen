@@ -1,0 +1,8 @@
+<p><label>お問い合わせの種類 / Type of inquiry [select* tk-type "取材のお問い合わせ / Media inquiry" "コンサルティングのご相談 / Consulting" "ケータリング・お弁当 / Catering & Bento" "卸売・お取り扱い / Wholesale" "その他 / Other"]</label></p>
+<p><label>企業名 / Company [text tk-company autocomplete:organization]</label></p>
+<p><label>お名前 / Name [text* your-name autocomplete:name]</label></p>
+<p><label>メールアドレス / Email [email* your-email autocomplete:email]</label></p>
+<p><label>件名 / Subject [text your-subject]</label></p>
+<p><label>メッセージ / Message [textarea* your-message]</label></p>
+<p>[acceptance tk-agree] プライバシーポリシーに同意する / I agree to the Privacy Policy [/acceptance]</p>
+<p>[submit "送信する / Send"]</p>

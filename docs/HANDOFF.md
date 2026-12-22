@@ -204,6 +204,7 @@ yuga かお店に確認が要るもの。勝手に直さない。
 - 2026-12-21（yuga）：「5万人」・L.O.（原宿21:00、他20:30）・メニュー画像は正しい。問い合わせのメールはすべて 61@glutenfree.co.jp。店舗写真は Canva のものを使う。日英は分ける。公開はすべての作業が終わってから。
 - 2026-12-21：スマホの日本語の改行は `tools/phrase.py`（BudouX）がビルド時に文節の印を入れて決める。`word-break:auto-phrase` は iPhone の Safari で効かないため。
 - 2026-12-21 調査：GIG＝団体名。飲食店向けの認証は旧名 GFFS、2020年8月から "Validated Gluten-Free Safe Spot"。GFCO は商品向けの別の認証。今の表記「GIG認証（Gluten Free Safe Spot）」でよい。
+- 2026-12-23：WordPress に入れる一式を作る道具 `tools/build_wp_site.py` と検査 `tools/wp_check.js` を作成（`docs/WP_SITE.md`）。パソコンの中だけの作業で、公開中のサイトには何も入れていない。本物の WordPress では未確認。
 
 ## 専門家9人（`.claude/agents/`）
 researcher・brand-strategist・art-director・ux-designer・ui-designer・content・frontend-engineer・design-critic・qa。必要なときだけ呼ぶ。小さな修正は総括1人で。critic と QA は Critical / High / Medium / Low で指摘し、Critical・High が残るうちはデモに出さない。モデルは art-director・frontend-engineer・design-critic が Opus、それ以外は Sonnet。

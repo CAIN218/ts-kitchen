@@ -44,6 +44,8 @@
   - スマホの点数は、最初の画面を「写真いっぱい → 1.4秒後に帯」にしてから下がって見える。Lighthouse は画面いっぱいの写真を背景とみなして LCP に数えず、後から出る帯の文字を測るため。**写真が出る時間そのもので判断する**（手前の画像の大きさ・`top.css`・フォントの量が増えていないか）。
 
 ## 4. 全ページの確認用デモ（demo/。2026-12-22）
+
+> この `demo/` から WordPress に入れる一式を作るのは `tools/build_wp_site.py`（`docs/WP_SITE.md`）。
 お店に見せているページ（`warm-c/`）とは別のフォルダ。公開の場所は https://cain218.github.io/ts-kitchen/demo/
 1. いつもの順番で `warm-c/` を作る（`build_preview.py` → `build_products_demo.py` を2回）。
 2. `python3 tools/build_demo.py` を1回。日英20ページと `assets/pub-demo/`（CSS・JS・フォント）ができる。ページや文字が変わった時だけ、Playwright と fonttools でフォントを作り直す（約20秒）。見た目だけを直している間は `TK_FONTS=skip` を付けると早い。最後は必ず付けずに動かす。
