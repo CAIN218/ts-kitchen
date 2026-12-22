@@ -5,6 +5,7 @@
 import re
 from pathlib import Path
 C = Path(__file__).resolve().parent.parent / 'warm-c'
+WP = 'https://glutenfree.co.jp/wp-content/uploads/'
 # (画像, 幅, 高さ, 店名 ja, 店名 en, 写真の見せる位置)。料理は、直前の店の今のメニューにあるもの
 SLIDES = [
     ('src/images/harajuku.jpg', 1448, 1086, '原宿店', 'Harajuku', ''),
@@ -42,9 +43,74 @@ def apply(x, lang, up):
     x = x[:i] + '<div class="shop-band">' + x[i:m.end()].rstrip() + '</div>\n' + x[m.end():]
     return x.replace('<html ', '<html data-new="1" ', 1)
 
+# ---- 改善版（demo.html。2026-12-22 yuga「ChatGPT からのフィードバックでデモを作ってみて」）。採用が決まったら apply() とまとめる ----
+TC = 'https://www.tablecheck.com/{lang}/{slug}/reserve/landing'
+# (id, 予約ページの名前, メニューのタブ, 店名 ja, 店名 en)。六本木店は共通ページと同じ名前（2026-12-22 に日英6ページを開いて確認）
+SHOPS = [('store-harajuku', 'glutenfree-harajuku', 'harajuku', '原宿店', 'Harajuku'),
+         ('store-roppongi', 'glutenfree', 'roppongi', '六本木店', 'Roppongi'),
+         ('store-ueno', 'glutenfree-uenohirokoji', 'ueno', '上野広小路店', 'Ueno-Hirokoji')]
+
+def improve(x, lang, up, names):
+    T = lambda j, e: j if lang == 'ja' else e
+    sp = lambda j, e: f'<span lang="{lang}">{T(j, e)}</span>'
+    hours, menu, book = sp('店舗・営業時間', 'Locations &amp; Hours'), sp('メニュー', 'Menu'), sp('予約する', 'Book a table')
+    x = x.replace('<html ', '<html data-fb="1" ', 1)
+    x = _sub(r'(?<=<body data-page="index">)', f'\n<a class="skip" href="#top">{T("本文へ移動", "Skip to content")}</a>', x)
+    x = x.replace('<main id="top">', '<main id="top" tabindex="-1">', 1)
+    x = _sub(r'(?<=<a class="menu-link" href="menu/">)' + re.escape(menu) + '</a>', f'{menu}</a>\n      <a href="#stores">{hours}</a>', x)
+    # ファーストビュー：8名以上の連絡先（店舗の電話番号）へ
+    m = re.search(r'<div class="sub">(<span lang="\w+">.*?</span>)</div>', x); x = x.replace(m.group(0), f'<div class="sub"><a href="#stores">{m.group(1)}</a></div>', 1)
+    # 材料のご注意のすぐ下に、質問の窓口
+    m = re.search(r'<div class="points">.*?</div>\n    </div>', x, re.S); assert m
+    x = x.replace(m.group(0), m.group(0)[:-len('</div>\n    </div>')] + f'<a class="pt-go" href="media/#contact">{sp("お問い合わせ", "Contact")}</a></div>\n    </div>', 1)
+    # スライド：写真を押すと、店舗の情報・その店のメニューへ。前後・停止のボタンは warm-c.js（data-ctl の時だけ）
+    n = [0]
+    def slide(m):
+        i = n[0]; n[0] += 1; sid, _, tab, ja, en = SHOPS[i // 3]; name = T(ja, en); f = m.group(0).replace('loading="eager"', 'loading="lazy"')
+        if i % 3 == 0:
+            return re.sub(r'(<img [^>]*>)<figcaption>(.*?)</figcaption>', lambda k: f'<a href="#{sid}">{k.group(1)}<figcaption>{k.group(2)}</figcaption></a>', f).replace(f'alt="{name}"', f'alt="{T(name + "の店内。店舗情報へ", name + " interior. Go to location details")}"').replace('<figcaption>', '<figcaption aria-hidden="true">')
+        return re.sub(r'(<img [^>]*>)', lambda k: f'<a href="menu/#{tab}">{k.group(1)}</a>', f).replace(f'alt="{T("料理の写真", "One of our dishes")}"', f'alt="{T(name + "の料理。メニューへ", "A dish from " + name + ". Go to the menu")}"')
+    x = re.sub(r'<figure class="car-s.*?</figure>', slide, x, flags=re.S); assert n[0] == len(SLIDES)
+    x = x.replace('class="about-ph r3 wc-car strip"', 'class="about-ph r3 wc-car strip" data-ctl', 1)
+    # 店舗：店舗別の予約・メニューを各店の行に。共通の予約ボタンは、同じ場所に4つ並ばないように外す（ヘッダーと固定ボタンは共通のまま）
+    n = [0]
+    def card(m):
+        sid, slug, tab, ja, en = SHOPS[n[0]]; n[0] += 1; vh = f'<span class="vh">{T("（" + ja + "）", " – " + en)}</span>'; c = m.group(0)
+        c = c.replace('<article class="card on">', f'<article class="card on" id="{sid}">', 1)
+        tel, mp = re.search(r'<div class="acts">(<a href="tel:.*?</a>)(<a .*?</a>)</div>', c, re.S).groups()
+        return re.sub(r'<div class="acts">.*?</div>', lambda _: f'<div class="acts"><a class="r" href="{TC.format(lang=lang, slug=slug)}">{book}{vh}</a>{tel}<a href="menu/#{tab}">{menu}{vh}</a>{mp.replace("</a>", vh + "</a>")}</div>', c, count=1, flags=re.S)
+    x = re.sub(r'<article class="card on">.*?</article>', card, x, flags=re.S); assert n[0] == 3
+    if lang == 'en': x = _sub(r'(?<=Champs-Élysées Harajuku, )4-28-14', '<span class="nb">4-28-14</span>', x)
+    title = re.search(r'href="news/harajuku-all-day-dining/">.*?(<span class="nw-t".*?</span>)</a>', x, re.S).group(1).replace(' class="nw-t"', '')
+    i = x.index('<div class="closed">'); j = x.index('</div>', i)
+    x = x[:j] + f'<a class="st-note" data-until="2027-01-01" href="news/harajuku-all-day-dining/">{title}</a>' + x[j:]
+    x = _sub(r'\s*<p class="stores-rsv">.*?</p>', '', x)
+    x = _sub(r"url\('" + re.escape(WP) + r"2021/08/DK1-[^']+'\)", f"url('{up}assets/img/stores/roppongi.webp')", x)
+    x = _sub(r"url\('" + re.escape(WP) + r"2025/10/S__104693771[^']*'\)\"(?: data-hq=\"[^\"]*\")?", f"url('{up}assets/img/stores/ueno.webp')\"", x)
+    x = _sub(r'<p class="mail">61@glutenfree\.co\.jp</p>', '<p class="mail"><a href="mailto:61@glutenfree.co.jp">61@glutenfree.co.jp</a></p>', x)
+    goods = T('、', ', ').join('<span class="nb">' + k + '</span>' for k in names)
+    x = _sub(r'(?<=</a>)<div class="shop-act">', f'<p class="shop-names">{goods}</p><div class="shop-act">', x)
+    x = _sub(r'(?<=</a>)</div></div></section>\n</main>', f'<a class="cons-more" href="consulting/">{sp("サービス内容を見る", "See our services")}</a></div></div></section>\n</main>', x)
+    k = [0]
+    def ig(m): k[0] += 1; return T(f'aria-label="Instagramの投稿 {k[0]}"', f'aria-label="Instagram post {k[0]}"')
+    a = x.index('<div class="ig">'); b = x.index('</section>', a); x = x[:a] + re.sub(r'aria-label="Instagram"', ig, x[a:b]) + x[b:]
+    # フッター：来店する人が探すものを足す（言葉はスマホのメニューと同じ）
+    a = x.index('<nav class="ft-nav"'); f = x[a:]
+    f = f.replace(f'<a href="products/">', f'<a href="#stores">{hours}</a><a href="products/">', 1)
+    f = f.replace('<a href="about/">', f'<a href="#catering">{sp("ケータリング・お弁当", "Catering &amp; Bento")}</a><a href="news/">{sp("お知らせ", "News")}</a><a href="about/">', 1)
+    f = f.replace('aria-label="サイト内リンク / Site links"', f'aria-label="{T("サイト内リンク", "Site links")}"', 1)
+    x = x[:a] + f
+    return x.replace('aria-label="受賞・認証"', f'aria-label="{T("受賞・認証", "Awards and certification")}"', 1)
+
 def main():
+    import phrase
     for lang, d, up in (('ja', C, '../'), ('en', C / 'en', '../../')):
-        x = apply((d / 'index.html').read_text(encoding='utf-8'), lang, up)
-        x, c = re.subn(r'(<a href=")(en/|\.\./)("[^>]*hreflang=)', lambda m: m.group(1) + m.group(2) + 'new.html' + m.group(3), x)
-        assert c >= 1, 'new: lang link'
-        (d / 'new.html').write_text(x, encoding='utf-8')
+        src = (d / 'index.html').read_text(encoding='utf-8')
+        new = apply(src, lang, up)
+        names = re.findall(r'<li><a href="products/#\w+">.*?<span lang="\w+">(.*?)</span></a></li>', re.search(r'<ul class="shop-list">.*?</ul>', src, re.S).group(0))
+        assert len(names) == 4
+        demo = improve(phrase.strip(new) if lang == 'ja' else new, lang, up, [phrase.strip(k) for k in names])
+        for file, x in (('new.html', new), ('demo.html', phrase.add(demo) if lang == 'ja' else demo)):
+            x, c = re.subn(r'(<a href=")(en/|\.\./)("[^>]*hreflang=)', lambda m: m.group(1) + m.group(2) + file + m.group(3), x)
+            assert c >= 1, 'lang link'
+            (d / file).write_text(x, encoding='utf-8')
