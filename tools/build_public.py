@@ -214,7 +214,8 @@ def html_for(x, up, man, css_tag, js_tag):
         return tag
     must(one(r"<img [^>]*>", img) > 10)
     v = man["assets/img/fv/food-sp-1649.webp"]["v"]; fv = up + "assets/img/fv/food-sp-"
-    new = f'srcset="{pub}{v[0][1]} {v[0][0]}w, {fv}1080.webp 1080w, {pub}{v[1][1]} {v[1][0]}w, {fv}1649.webp 1649w" sizes="max(100vw, 48vh)"'
+    # スマホは写真が画面いっぱい（幅は画面の高さの約65%）。少しだけ小さめに伝えて、細かさ9割以上のまま軽い方を選ばせる
+    new = f'srcset="{pub}{v[0][1]} {v[0][0]}w, {fv}1080.webp 1080w, {pub}{v[1][1]} {v[1][0]}w, {fv}1649.webp 1649w" sizes="max(100vw, 58vh)"'
     must(one(r'srcset="[^"]*food-sp-1080\.webp 1080w[^"]*" sizes="[^"]*"', new) == 1)
     # スライドの2枚目からは、近づいてから読む（speed.js）
     n = [0]

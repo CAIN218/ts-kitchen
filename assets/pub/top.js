@@ -358,13 +358,14 @@
   var done=false,go=function(){if(done)return;done=true;requestAnimationFrame(function(){r.classList.remove('fv-wait')})};
   var im=document.querySelector('.fvx-band img'),ps=[];if(im&&im.decode)ps.push(im.decode().catch(function(){}));if(document.fonts&&document.fonts.ready)ps.push(document.fonts.ready);
   Promise.all(ps).then(go);setTimeout(go,1200);
+  var pn=document.querySelector('.fv8-panel');pn.addEventListener('animationend',function(e){if(e.target===pn)r.classList.add('fv-done')});
   /* 2026-12-21（yuga「ちょっと動かしたらアニメーションが終わって、ご予約や上のタブを出してほしい」）：
      スクロール・スワイプ・ホイール・キー操作があったら、待ち時間を飛ばして帯とヘッダーをすぐ（約0.4秒で）出す。スクロールは止めない。
      写真の拡大は速めない（急に縮んで「がくん」と見えるため）。帯とヘッダーだけ2倍の速さにする */
   var ev=['scroll','wheel','touchmove','keydown'],hurry=function(){
     ev.forEach(function(n){removeEventListener(n,hurry)});done=true;r.classList.remove('fv-wait');
     if(!document.getAnimations)return;
-    document.getAnimations().forEach(function(a){if(!/^wc-fv8-(up|down)$/.test(a.animationName||'')||a.playState==='finished')return;
+    document.getAnimations().forEach(function(a){if(!/^wc-fv8-(up|down|rise)$/.test(a.animationName||'')||a.playState==='finished')return;
       var t=a.effect.getTiming();if((a.currentTime||0)<t.delay)a.currentTime=t.delay;if(a.updatePlaybackRate)a.updatePlaybackRate(2)})};
   ev.forEach(function(n){addEventListener(n,hurry,{passive:true})})})();
 
