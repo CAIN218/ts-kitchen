@@ -53,6 +53,8 @@
   function slots(sel){var els=[].slice.call(d.querySelectorAll(sel));
     if(els.length&&els.every(function(e){return e.hasAttribute('lang')}))return [els];/* 日英が別の要素のとき（トップの見出し）はひと組 */
     return els.map(function(e){return [e]})}
+  /* 改善版（data-fb）は日本語と英語が別のページで、その場で切り替わらないので、測ってそろえる必要がない（表示のたびに測ると遅く、見出しの下に余白が残ることもあった） */
+  if(r.hasAttribute('data-fb')&&r.hasAttribute('data-lang-fixed')){r.classList.add('lang-stable');return}
   function run(){
     var all=[],cur=r.getAttribute('data-lang')||'ja',oth=cur==='ja'?'en':'ja';
     CTRL.forEach(function(s){slots(s).forEach(function(g){all.push({g:g,w:1})})});

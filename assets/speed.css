@@ -1,0 +1,10 @@
+/* 公開用だけ（tools/build_public.py が最後に足す）：画面の下にある章は、近づいてから配置する（最初の表示を速くするため。見た目は同じ）。
+   html.cv-later は <head> の script が付け、speed.js が外す。中の数字は、章の高さの見込み（スクロールバーの長さが動かないように）。文章が大きく変わったら測り直す。
+   お知らせと「私たちのレストランについて」は画面のすぐ下で、後者のスライドは幅を測るので、後回しにしない */
+html.cv-later main>:nth-child(n+4),html.cv-later footer{content-visibility:auto;contain-intrinsic-height:auto var(--cv-h,800px)}
+html.cv-later main>:nth-child(4){--cv-h:243px}html.cv-later main>:nth-child(5){--cv-h:1474px}html.cv-later main>:nth-child(6){--cv-h:688px}html.cv-later main>:nth-child(7){--cv-h:1501px}html.cv-later main>:nth-child(8){--cv-h:734px}html.cv-later footer{--cv-h:794px}
+@media(min-width:768px){html.cv-later main>:nth-child(4){--cv-h:136px}html.cv-later main>:nth-child(5){--cv-h:1494px}html.cv-later main>:nth-child(6){--cv-h:868px}html.cv-later main>:nth-child(7){--cv-h:1514px}html.cv-later main>:nth-child(8){--cv-h:493px}html.cv-later footer{--cv-h:548px}}
+@media(min-width:1101px){html.cv-later main>:nth-child(4){--cv-h:80px}html.cv-later main>:nth-child(5){--cv-h:927px}html.cv-later main>:nth-child(6){--cv-h:600px}html.cv-later main>:nth-child(7){--cv-h:829px}html.cv-later main>:nth-child(8){--cv-h:480px}html.cv-later footer{--cv-h:362px}}
+/* script が動かない環境：出てくる動きは script が始めるので、動かさずに最初から出しておく。後から読む写真の枠も出さない */
+html:not(.js):not(#_):not(#_):not(#_):not(#_) :is(.fv8-panel,.fv8-panel *,.hero *,header,header *){animation:none!important}
+html:not(.js):not(#_) .car-s:has(img[data-src]){display:none!important}

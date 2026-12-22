@@ -119,3 +119,6 @@ def main():
             x, c = re.subn(r'(<a href=")(en/|\.\./)("[^>]*hreflang=)', lambda m: m.group(1) + m.group(2) + file + m.group(3), x)
             assert c >= 1, 'lang link'
             (d / file).write_text(x, encoding='utf-8')
+    # 公開用（まとめた CSS・JS、小さい画像）にするのは改善版だけ。new.html と index.html は開発用のまま
+    import build_public
+    build_public.build([(C / 'demo.html', '../'), (C / 'en' / 'demo.html', '../../')])

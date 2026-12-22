@@ -1,0 +1,226 @@
+{
+ "assets/img/fv/food-sp-1649.webp": {
+  "w": 1649,
+  "h": 2560,
+  "v": [
+   [
+    860,
+    "img/food-sp-860.webp"
+   ],
+   [
+    1300,
+    "img/food-sp-1300.webp"
+   ]
+  ]
+ },
+ "src/images/harajuku.jpg": {
+  "w": 1448,
+  "h": 1086,
+  "v": [
+   [
+    480,
+    "img/harajuku-480.webp"
+   ],
+   [
+    640,
+    "img/harajuku-640.webp"
+   ],
+   [
+    960,
+    "img/harajuku-960.webp"
+   ],
+   [
+    1448,
+    "img/harajuku-1448.webp"
+   ]
+  ]
+ },
+ "assets/img/stores/roppongi.webp": {
+  "w": 1567,
+  "h": 1045,
+  "v": [
+   [
+    480,
+    "img/roppongi-480.webp"
+   ],
+   [
+    640,
+    "img/roppongi-640.webp"
+   ],
+   [
+    960,
+    "img/roppongi-960.webp"
+   ]
+  ]
+ },
+ "assets/img/stores/ueno.webp": {
+  "w": 1477,
+  "h": 1108,
+  "v": [
+   [
+    480,
+    "img/ueno-480.webp"
+   ],
+   [
+    640,
+    "img/ueno-640.webp"
+   ],
+   [
+    960,
+    "img/ueno-960.webp"
+   ]
+  ]
+ },
+ "assets/img/food/mazesoba.webp": {
+  "w": 1000,
+  "h": 1331,
+  "v": [
+   [
+    640,
+    "img/mazesoba-640.webp"
+   ]
+  ]
+ },
+ "assets/img/food/croquette.webp": {
+  "w": 1000,
+  "h": 750,
+  "v": [
+   [
+    640,
+    "img/croquette-640.webp"
+   ]
+  ]
+ },
+ "assets/img/food/karaage.webp": {
+  "w": 1000,
+  "h": 1228,
+  "v": [
+   [
+    640,
+    "img/karaage-640.webp"
+   ]
+  ]
+ },
+ "assets/img/food/okonomiyaki.webp": {
+  "w": 1000,
+  "h": 647,
+  "v": [
+   [
+    640,
+    "img/okonomiyaki-640.webp"
+   ]
+  ]
+ },
+ "assets/img/food/orange-chicken.webp": {
+  "w": 1000,
+  "h": 658,
+  "v": [
+   [
+    640,
+    "img/orange-chicken-640.webp"
+   ]
+  ]
+ },
+ "assets/img/food/crispy-noodle.webp": {
+  "w": 1000,
+  "h": 652,
+  "v": [
+   [
+    640,
+    "img/crispy-noodle-640.webp"
+   ]
+  ]
+ },
+ "src/images/bento.jpg": {
+  "w": 1200,
+  "h": 800,
+  "v": [
+   [
+    800,
+    "img/bento-800.webp"
+   ],
+   [
+    1200,
+    "img/bento-1200.webp"
+   ]
+  ]
+ },
+ "assets/img/products/shop-basket.webp": {
+  "w": 1477,
+  "h": 1108,
+  "v": [
+   [
+    800,
+    "img/shop-basket-800.webp"
+   ],
+   [
+    1200,
+    "img/shop-basket-1200.webp"
+   ]
+  ]
+ },
+ "src/images/owner.jpg": {
+  "w": 538,
+  "h": 807,
+  "v": [
+   [
+    538,
+    "img/owner-538.webp"
+   ]
+  ]
+ },
+ "src/images/award-gig.png": {
+  "w": 320,
+  "h": 320,
+  "v": [
+   [
+    224,
+    "img/award-gig-224.webp"
+   ]
+  ]
+ },
+ "src/images/award-gf-product-of-the-year.png": {
+  "w": 320,
+  "h": 289,
+  "v": [
+   [
+    224,
+    "img/award-gf-product-of-the-year-224.webp"
+   ]
+  ]
+ },
+ "src/images/award-food-action-nippon.png": {
+  "w": 273,
+  "h": 320,
+  "v": [
+   [
+    224,
+    "img/award-food-action-nippon-224.webp"
+   ]
+  ]
+ },
+ "src/images/award-tripadvisor.png": {
+  "w": 152,
+  "h": 124,
+  "v": [
+   [
+    152,
+    "img/award-tripadvisor-152.webp"
+   ]
+  ]
+ },
+ "src/images/logo.png": {
+  "w": 200,
+  "h": 200,
+  "v": [
+   [
+    104,
+    "img/logo-104.webp"
+   ],
+   [
+    200,
+    "img/logo-200.webp"
+   ]
+  ]
+ }
+}
