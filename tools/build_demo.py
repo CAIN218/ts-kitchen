@@ -71,7 +71,7 @@ def common(x, lang, page, up):
 CAT = {"dish": ("お料理", "Dishes"), "dessert": ("デザート", "Desserts"), "drink": ("ドリンク", "Drinks"), "morning": ("モーニング", "Breakfast")}
 # (種類, 画像の名前 ja, en)。元の画像（本番のメディア https://glutenfree.co.jp/wp-content/uploads/ …）：
 #   2026-12-23 にお店の Canva の最新版と店ごとに照合（STORE_CHECKLIST の 3・4）。harajuku-dish（日英とも同じ1枚）・harajuku-dessert・roppongi-drink・ueno-morning は Canva から書き出したもの。
-#   残りは Canva と同じ内容なので、字がはっきりしている本番の画像のまま：
+#   残りは本番の画像のまま（Canva と同じ内容で、字がはっきりしている。ueno-drink だけは Canva の新しい版が作りかけに見えるので差し替えていない＝STORE_CHECKLIST の B）：
 #   harajuku-drink 2026/04/Black-White-Natural-Rustic-Coffee-Shop-Drinks-and-Desserts-Cafe-Menu.jpg、roppongi-dish・dessert src/images/menu-roppongi-1・2.jpg、
 #   ueno-dish 2026/08/1.png、ueno-dessert 2024/12/4b6c78a547aebb8004987e864114fa1b.jpg、
 #   ueno-drink 2024/03/240321_A4_drink_lunch_dinner_ol-scaled.jpg
