@@ -286,3 +286,5 @@ researcher・brand-strategist・art-director・ux-designer・ui-designer・conte
   - 写真を変えた時：`node tools/page_assets.js`（小さい版と、使っている文字の一覧を作る）。文章を変えた時：同じ命令のあと `python tools/build_page_fonts.py 元のTTFのフォルダ`（fonttools と brotli が要る）。作り直さなくても、無い文字は予備の書体から出るので崩れない（少し遅くなるだけ）。
   - `index.html`・`new.html`・ほかのページは今まで通り。WordPress 用に作る時は、この方式を使う。
 - 店舗に確認することは `docs/STORE_CHECKLIST.md` にまとめた。確認が取れるまで推測で変えない。
+- 2026-12-22（速度の結果。公開デモを Lighthouse で各3回、中央値）：demo.html スマホ 68→99点（LCP 6.2→2.3秒、TBT 273→3ms、CLS 0、約3.4MB→538KB）、PC 92→100点（LCP 1.8→0.8秒）、英語スマホ 99点。同じ PC の中で前後を交互に測った値：72→92点、LCP 8.1→2.7秒。Best Practices 96 は favicon が無いため（公開の時に入れる）。
+- 前からある小さな問題（Codex、未対応）：メニュー画像の拡大画面で、等倍の時に Tab キーの移動が止まる（使えないボタンも移動先に入っているため）。WordPress に長く保存させる時は、写真・フォントを同じ名前で差し替えない（名前を変える）。
