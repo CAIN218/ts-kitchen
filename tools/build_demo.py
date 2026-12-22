@@ -5,7 +5,7 @@
 warm-c/ を作り直した後に、これだけを1回動かす： python tools/build_demo.py（warm-c/ には何も書かない）"""
 import json, os, re, shutil, subprocess, sys
 from pathlib import Path
-import build_public as bp, menu_layout as ml, top_new
+import build_public as bp, menu_layout as ml, phrase, top_new
 
 R = Path(__file__).resolve().parent.parent
 C, D, P = R / "warm-c", R / "demo", R / "assets" / "pub-demo"
@@ -169,6 +169,37 @@ def about_page(x, lang, up):
     m = re.search(r"<li>((?:企業コンサルティング|[^<]*[Cc]onsulting[^<]*))</li>", x); must(m, "事業内容のコンサルティング")
     return x.replace(m.group(0), f'<li><a href="{up}consulting/">{m.group(1)}</a></li>', 1)
 
+# コンサルの文章の重複を減らす（2026-12-22 yuga 承認。理由は docs/CONSULTING_TEXT_PLAN.md）。(今の文章, 変更後)。None は消す。今の文章が変わっていたら止まる
+CONS = {"ja": [
+    ("初回30分は無料 ・ オンライン相談OK", "オンライン相談OK"),
+    ("グルテンフリーは「特別な配慮」ではなく、売上・集客・ブランドに直結するビジネス戦略です。正しい知識を持ち、正しく取り組むことが、すべての出発点になります。", "グルテンフリーは「特別な配慮」ではなく、売上・集客・ブランドに直結するビジネス戦略です。"),
+    ("大使館・省庁・大手企業が選ぶ専門家に、貴社も相談できます。", None),
+    ("国際的なグルテンフリー認証の取得経験と、実際の店舗運営で培った専門知識を活かし、企業の認証取得をサポートします。", None),
+    ("700以上のオリジナルレシピと商品開発（天ぷら粉・ホットソース等）の実証データ", "オリジナルレシピや商品開発（天ぷら粉・ホットソース等）を通じて蓄積した実証データ"),
+    ("アジア初のGIG認証レストランを創業し、東京都内でグルテンフリー専門店3店舗を運営。2025年レシピ本出版、10年以上にわたる研究開発と店舗経営の実績を活かし、企業のグルテンフリー事業を支援しています。",
+     "アジア初のGIG認証レストランを創業し、東京都内でグルテンフリー専門店を運営。10年以上にわたる研究開発と店舗経営の実績を活かし、企業のグルテンフリー事業を支援しています。"),
+    ("2015年からの独自研究と700以上のレシピ開発を凝縮。グルテンフリーのプロが、おいしさと栄養を両立した米粉料理を体系的に解説。", "独自研究の成果を一冊に凝縮。グルテンフリーのプロが、おいしさと栄養を両立した米粉料理を体系的に解説。"),
+    ("初回無料相談30分 ・ オンライン相談対応 ・ 返信は通常2営業日以内", "オンライン相談対応 ・ 返信は通常2営業日以内"),
+], "en": [
+    ("First 30 minutes free · Online consultations available", "Online consultations available"),
+    ('Gluten-free is not a "special accommodation." It is a business strategy that ties directly to sales, foot traffic and your brand. It starts with the right knowledge and doing it properly.', 'Gluten-free is not a "special accommodation." It is a business strategy that ties directly to sales, foot traffic and your brand.'),
+    ("Talk to the expert that embassies, ministries and major companies turn to.", None),
+    ("We help companies earn certification, drawing on our own experience of international gluten-free certification and the expertise we have built running restaurants.", None),
+    ("Proven results from over 700 original recipes and product development (tempura mix, hot sauce and more)", "Proven results built up through original recipes and product development (tempura mix, hot sauce and more)"),
+    ("Founder of Asia's first GIG-certified restaurant, now running three gluten-free restaurants in Tokyo. With a recipe book published in 2025 and more than ten years of R&amp;D and restaurant management behind us, we help companies build their gluten-free business.",
+     "Founder of Asia's first GIG-certified restaurant, now running gluten-free restaurants in Tokyo. With more than ten years of R&amp;D and restaurant management behind us, we help companies build their gluten-free business."),
+    ("Distills independent research since 2015 and more than 700 recipes. A gluten-free professional explains, step by step, how to cook rice-flour dishes that balance flavor and nutrition.", "The findings of independent research, distilled into a single volume. A gluten-free professional explains, step by step, how to cook rice-flour dishes that balance flavor and nutrition."),
+    ("Free 30-minute first consultation · Online consultations available · We usually reply within 2 business days", "Online consultations available · We usually reply within 2 business days"),
+]}
+
+def consulting_page(x, lang):
+    x = x.replace("\r\n", "\n")
+    for old, new in CONS[lang]:
+        pat = r'<span lang="' + lang + r'">' + r"(?:<wbr data-p>)?".join(re.escape(c) for c in old) + "</span>"
+        if new is None: pat = r"[ \t]*<(p|b)(?: class=\"body-lg\")?>" + pat + r"</\1>\s?"
+        x = sub(pat, "" if new is None else phrase.add(f'<body><span lang="{lang}">{new}</span>')[6:] if lang == "ja" else f'<span lang="{lang}">{new}</span>', x)
+    return x
+
 # ---------- まとめる ----------
 JS = {"top": bp.JS + ["assets/demo/site.js"], "sub": ["assets/speed.js", "src/script.js", "assets/renew.js", "assets/renew2.js", "assets/renew4.js", "assets/renew5.js", "assets/renew6.js", "assets/renew14.js", "assets/warm-c.js", "assets/news.js", "assets/demo/menu.js", "assets/demo/site.js"]}
 STRONG = ":not(" + "#_" * 16 + ")"   # assets/demo/*.css の「~~」。今までの指定（:not(#_) を重ねたもの）より必ず優先させる
@@ -234,6 +265,7 @@ def main():
             elif page == "media": x = media_page(x, lang, up)
             elif page == "products": x = products_page(x, lang, up)
             elif page == "about": x = about_page(x, lang, up)
+            elif page == "consulting": x = consulting_page(x, lang)
             f = out / page / "index.html"; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(x, encoding="utf-8")
             groups["top" if not page else "sub"].append((f, lang, root + up, x))
     rest = bp.strip_comments((R / "assets/fonts.css").read_text(encoding="utf-8")).replace("url(fonts/", "url(../fonts/").replace("\n", "").encode("utf-8")

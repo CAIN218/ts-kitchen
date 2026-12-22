@@ -25,7 +25,7 @@ html.js~~ .mn :is(.mn-store,.mn-p)[hidden],html.js~~ .mn:not(.on) :is(.mn-store:
 .mn~~ .mn-note p{margin:0 0 12px!important;max-width:none!important;color:var(--ink)!important;font-size:15px!important;line-height:1.9!important}
 .mn~~ .mn-err{margin:12px 0 0!important;padding:0!important;color:var(--ink)!important;font-size:15px!important}
 .mn~~ .mn-err button{min-height:44px;margin-left:8px;padding:0 20px;border:1px solid var(--ink);border-radius:999px!important;background:none;color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
-@media(max-width:767.98px){
+@media not all and (min-width:768px){
   .mn~~ .mn-cats{position:sticky;top:var(--hd-h,64px);z-index:5;flex-wrap:nowrap;gap:6px;margin:0 calc(var(--gutter)*-1)!important;padding:10px var(--gutter) 8px!important;background:var(--paper)}
   .mn~~ .mn-cats a{flex:0 1 auto;min-width:0;padding:0 clamp(8px,3.8vw,18px)!important;font-size:clamp(12.5px,3.6vw,14px)}
   .mn~~ .mn-cats a:first-child:nth-last-child(4),.mn~~ .mn-cats a:first-child:nth-last-child(4)~a{flex:1 1 auto;padding:0 clamp(5px,2vw,14px)!important}
@@ -47,8 +47,8 @@ html.js~~ .mn :is(.mn-store,.mn-p)[hidden],html.js~~ .mn:not(.on) :is(.mn-store:
   .mn~~ .g2 .c:last-child:nth-child(odd) .t{max-width:50%}
   .mn~~ .light .t{filter:brightness(1.07)}
 }
-@media(min-width:768px) and (max-width:1100.98px){.mn~~ .two .mn-half{display:block!important;background:var(--bg)}.mn~~ .mn-open:not(.two) .mn-full{display:block!important}}
-@media(min-width:1101px){.mn~~ .mn-open .mn-full{display:block!important}}
+@media(min-width:768px){.mn~~ .two .mn-half{display:block!important;background:var(--bg)}.mn~~ .mn-open:not(.two) .mn-full{display:block!important}}
+@media(min-width:1101px){.mn~~ .mn-open .mn-full{display:block!important}.mn~~ .two .mn-half{display:none!important}}
 @media(min-width:768px){.mn~~ .mn-open.tall{max-width:860px;margin-left:auto;margin-right:auto}}
 /* 固定の予約ボタン：店名が入るので1行に収める */
 body[data-page=menu]~~>.fab span{white-space:nowrap}
