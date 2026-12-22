@@ -2284,7 +2284,7 @@ html[data-warm="c"] .wc-food{padding:28px 0 56px}
 html[data-warm="c"] .wc-food .food-rail{list-style:none;margin:0;padding:0 var(--gutter,20px);display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gutter,20px);scrollbar-width:none;overscroll-behavior-x:contain}
 html[data-warm="c"] .wc-food .food-rail::-webkit-scrollbar{display:none}
 html[data-warm="c"] .wc-food .food-rail:focus-visible{outline:2px solid var(--acc,#C9963E);outline-offset:2px}
-html[data-warm="c"] .wc-food li{flex:0 0 62%;aspect-ratio:4/5;scroll-snap-align:start;margin:0}
+html[data-warm="c"] .wc-food li{flex:0 0 62%;min-width:0;aspect-ratio:4/5;scroll-snap-align:start;margin:0}
 html[data-warm="c"] .wc-food img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
 @media(min-width:768px){
   html[data-warm="c"] .wc-food{padding:16px 0 80px}
