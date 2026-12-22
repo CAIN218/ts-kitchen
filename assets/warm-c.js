@@ -222,11 +222,16 @@
 
 /* 18回目：写真の原寸への差し替え（data-hq）。原寸が読めた時だけ入れ替え、読めなければ今の画像のまま */
 (function(){
-  [].forEach.call(document.querySelectorAll('[data-hq]'),function(el){
+  function swap(el){
     var u=el.getAttribute('data-hq'),t=new Image();t.decoding='async';
     t.onload=function(){if(el.tagName==='IMG'){el.removeAttribute('srcset');el.src=u}else el.style.backgroundImage='url("'+u+'")'};
     t.src=u;
-  });
+  }
+  var els=[].slice.call(document.querySelectorAll('[data-hq]'));
+  /* 改善版（data-fb）：画面に近づいてから、今の画像（幅320）では細かさが足りない時だけ原寸を読む。画面に出ないものは読まない */
+  if(!document.documentElement.hasAttribute('data-fb')||!('IntersectionObserver' in window)){els.forEach(swap);return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting||e.target.clientWidth*(window.devicePixelRatio||1)<=320)return;io.unobserve(e.target);swap(e.target)})},{rootMargin:'600px 0px'});
+  els.forEach(function(el){io.observe(el)});
 })();
 
 /* 「私たちのレストランについて」の店舗写真カルーセル（18回目、20回目に作り直し）
@@ -291,7 +296,7 @@
     function done(){clearTimeout(tmr);busy=false;if(cur<0||cur>=n){cur=((cur%n)+n)%n;place(false);void tr.offsetWidth}}
     tr.addEventListener('transitionend',function(e){if(e.target===tr)done()});
     function setup(){
-      orig=orig.filter(function(s){var im=s.querySelector('img');return s.isConnected&&!(im&&im.complete&&im.naturalWidth===0)});
+      orig=orig.filter(function(s){var im=s.querySelector('img');return s.isConnected&&!(im&&im.getAttribute('src')&&im.complete&&im.naturalWidth===0)});
       [].forEach.call(tr.querySelectorAll('.car-s'),function(s){s.remove()});n=orig.length;if(!n)return;
       var pre=d.createDocumentFragment(),post=d.createDocumentFragment();
       orig.forEach(function(s){var a=s.cloneNode(true),b=s.cloneNode(true);[a,b].forEach(function(c){c.setAttribute('aria-hidden','true');if(ctl)[].forEach.call(c.querySelectorAll('a'),function(a){a.tabIndex=-1});else c.setAttribute('inert','');c.removeAttribute('role');c.removeAttribute('aria-label')});pre.appendChild(a);post.appendChild(b)});
@@ -303,7 +308,9 @@
     var pend=orig.map(function(s){var im=s.querySelector('img');if(!im||im.complete)return Promise.resolve();return new Promise(function(r){im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true});setTimeout(r,4000)})});
     function eager(){[].forEach.call(tr.querySelectorAll('img'),function(im){im.loading='eager'})}
     if(!ctl||!('IntersectionObserver' in window))eager();
-    setup();Promise.all(pend).then(function(){var bad=orig.some(function(s){var im=s.querySelector('img');return im&&im.complete&&im.naturalWidth===0});if(bad)setup()});
+    setup();Promise.all(pend).then(function(){var bad=orig.some(function(s){var im=s.querySelector('img');return im&&im.getAttribute('src')&&im.complete&&im.naturalWidth===0});if(bad)setup()});
+    /* data-ctl：写真は後から読むので、読めなかった写真はその時に外して並べ直す */
+    if(ctl){var et=0;tr.addEventListener('error',function(){clearTimeout(et);et=setTimeout(function(){clearTimeout(tmr);busy=false;setup()},120)},true)}
     addEventListener('resize',function(){measure();place(false);if(ctl)upd()});
     /* ドラッグ・スワイプ */
     var sx=0,sy=0,dx=0,drag=false,lock=null;
@@ -312,7 +319,7 @@
       if(lock){tr.style.transition='none';tr.style.transform='translate3d('+(x(cur)+dx)+'px,0,0)'}});
     function end(){if(!drag)return;drag=false;if(lock&&Math.abs(dx)>40){var k=Math.max(1,Math.round(Math.abs(dx)/(sw+GAP)));go(cur+(dx<0?k:-k))}else if(lock)place(true)}
     addEventListener('pointerup',end);addEventListener('pointercancel',end);
-    tr.addEventListener('click',function(e){if(Math.abs(dx)>6){e.preventDefault();e.stopPropagation()}},true);
+    tr.addEventListener('click',function(e){if(Math.abs(dx)>6&&e.detail){e.preventDefault();e.stopPropagation()}},true);
     tr.addEventListener('dragstart',function(e){e.preventDefault()});
     car.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();pauseFor(8000);if(!busy)go(cur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();pauseFor(8000);if(!busy)go(cur-1)}});
     var hold=false,seen=false,resume=0;function pauseFor(ms){resume=Date.now()+ms}
