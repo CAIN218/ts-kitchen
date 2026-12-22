@@ -684,10 +684,11 @@
     if(past)scrollTo({top:toTop(),behavior:'instant'});
     if(focus){var f=d.getElementById(focus);if(f)f.focus({preventScroll:true})}}
   function onTab(e){var a=e.target.closest('[role=tab]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();go(a.getAttribute('href').slice(1),a.id)}
-  function onKey(e){var a=e.target.closest('[role=tab]'),k=e.key;if(!a)return;if(k===' '){e.preventDefault();a.click();return}
+  function onKey(e){var a=e.target.closest('[role=tab]'),k=e.key;if(!a||e.altKey||e.ctrlKey||e.metaKey)return;if(k===' '){e.preventDefault();a.click();return}
     if(!/^(ArrowLeft|ArrowRight|Home|End)$/.test(k))return;e.preventDefault();
     var ts=$('[role=tab]',a.parentNode),i=ts.indexOf(a),n=k==='Home'?0:k==='End'?ts.length-1:(i+(k==='ArrowRight'?1:ts.length-1))%ts.length;go(ts[n].getAttribute('href').slice(1),ts[n].id)}
   $('[role=tablist]',mn).forEach(function(b){b.addEventListener('click',onTab);b.addEventListener('keydown',onKey)});
+  if(history.state&&history.state.wz)history.replaceState(null,'');   // 拡大したまま読み直した時の印を消す
   show(parse(location.hash)||parse('#'+stores[0].id));mn.classList.add('on');
   /* 戻る・進む。別の場所（ヘッダーのメニューなど）から店舗を選んだ時は、店舗の並びまで動く */
   addEventListener('popstate',function(){if(closeZoom(true))return;if(back){back();back=null;return}if(history.state&&history.state.wz&&last){open(last[0],last[1],true);return}if(/^#(notice|top)$/.test(location.hash))return;var t=parse(location.hash)||parse('#'+stores[0].id);if(t)show(t)});

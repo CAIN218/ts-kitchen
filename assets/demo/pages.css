@@ -18,7 +18,7 @@
 .pv-in~~ h2[id]{scroll-margin-top:calc(var(--hd-h,64px) + 20px)}
 @media(min-width:1101px){
   .wrap:has(>.pv-toc)~~{display:grid!important;grid-template-columns:minmax(0,44em) 260px;justify-content:space-between;align-items:start}
-  .pv-toc~~{grid-column:2;grid-row:1;position:sticky;top:calc(var(--hd-h,76px) + 24px);margin:0}
+  .pv-toc~~{grid-column:2;grid-row:1;position:sticky;top:calc(var(--hd-h,76px) + 24px);margin:0;max-height:calc(100vh - var(--hd-h,76px) - 48px);overflow:auto}
   .pv-toc~~ a{min-height:38px}
   .wrap:has(>.pv-toc)~~>.pv-in{grid-column:1;grid-row:1}
 }
