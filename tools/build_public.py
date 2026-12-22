@@ -31,13 +31,14 @@ def refresh(src, css_files, js):
     def load(f):
         try: return json.loads((P / f).read_text(encoding="utf-8"))
         except (OSError, ValueError): return {}
+    def made(f): return (P / f).exists() and (P / f).stat().st_size > 500   # 途中で切れた空のファイルも作り直す
     man, old, cf = load("img.json"), load("chars.json"), P / "chars.json"
     # 元の写真・小さい版のどれかが無い、中身が違う、または JOBS（作る大きさの一覧）が変わった
     jobs = ver(re.search(r"const JOBS = \[.*?\n\];", (R / "tools/page_assets.js").read_text(encoding="utf-8"), re.S).group(0).encode("utf-8"))
-    photos = [k for k, v in man.items() if not (R / k).exists() or v.get("hash") != ver((R / k).read_bytes()) or not all((P / f).exists() for _, f in v["v"])]
+    photos = [k for k, v in man.items() if not (R / k).exists() or v.get("hash") != ver((R / k).read_bytes()) or not all(made(f) for _, f in v["v"])]
     if not man or old.get("_jobs") != jobs: photos = photos or ["写真の一覧"]
     css = (P / "fonts.css").read_text(encoding="utf-8") if (P / "fonts.css").exists() else ""
-    faces = re.findall(r"url\((fonts/[^)]+)\)", css); ready = bool(faces) and all((P / f).exists() for f in faces)
+    faces = re.findall(r"url\((fonts/[^)]+)\)", css); ready = bool(faces) and all(made(f) for f in faces)
     look = "".join(re.sub(r"\?v=[0-9a-z]+", "", x) for _, _, x in src) + "".join((R / f).read_text(encoding="utf-8") for f in css_files) + js
     mark = ver(look.encode("utf-8"))
     skip = os.environ.get("TK_FONTS") == "skip"
@@ -57,7 +58,8 @@ def refresh(src, css_files, js):
             run(sys.executable, "tools/build_page_fonts.py", need="pip install -r tools/requirements.txt が要る")
         else: new = old   # 減っただけなら、今のフォントのままでよい
     except BaseException:
-        if old: cf.write_text(json.dumps(old, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n"); raise
+        if old: cf.write_text(json.dumps(old, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+        raise
     cf.write_text(json.dumps({**new, "_page": mark, "_jobs": jobs}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 # ---------- CSS ----------
