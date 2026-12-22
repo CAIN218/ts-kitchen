@@ -691,7 +691,7 @@
   if(history.state&&history.state.wz)history.replaceState(null,'');   // 拡大したまま読み直した時の印を消す
   show(parse(location.hash)||parse('#'+stores[0].id));mn.classList.add('on');
   /* 戻る・進む。別の場所（ヘッダーのメニューなど）から店舗を選んだ時は、店舗の並びまで動く */
-  addEventListener('popstate',function(){if(!v.hidden){var z=parse(location.hash)||parse('#'+stores[0].id),mv=z.s.id+(z.i?z.p.id.slice(z.s.id.length):'')!==cur;closeZoom(true,mv);if(mv)show(z);return}if(back){back();back=null;return}if(history.state&&history.state.wz&&last){open(last[0],last[1],true);return}if(/^#(notice|top)$/.test(location.hash))return;var t=parse(location.hash)||parse('#'+stores[0].id);if(t)show(t)});
+  addEventListener('popstate',function(){if(!v.hidden){var z=parse(location.hash)||parse('#'+stores[0].id),mv=z.s.id+(z.i?z.p.id.slice(z.s.id.length):'')!==cur;closeZoom(true,mv);if(mv)show(z);return}if(back){back();back=null;return}if(history.state&&history.state.wz&&last){var g=/^#(notice|top)$/.test(location.hash)?null:parse(location.hash)||parse('#'+stores[0].id),q=g?g.p:last[0];if(g)show(g);open(q,q===last[0]?last[1]:null,true);return}if(/^#(notice|top)$/.test(location.hash))return;var t=parse(location.hash)||parse('#'+stores[0].id);if(t)show(t)});
   addEventListener('hashchange',function(){if(parse(location.hash)&&clicked){scrollTo({top:toTop(),behavior:'instant'})}clicked=false});
   var clicked=false;
   d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a||mn.contains(a)||a.pathname!==location.pathname||!parse(a.hash))return;
