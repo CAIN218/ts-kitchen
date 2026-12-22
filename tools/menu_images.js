@@ -22,6 +22,6 @@ const JOBS = { 'harajuku-dish-ja': .84, 'harajuku-dish-en': .84, 'roppongi-dish'
     man[n] = { w: r.w, h: r.h };
     console.log(n, r.w + 'x' + r.h, Math.round(buf.length / 1024) + 'KB →', r.f.map((d, i) => { const o = Buffer.from(d, 'base64'); done.push([n + ['', '-' + SMALL][i] + '.webp', o]); return Math.round(o.length / 1024) + 'KB'; }).join(' / '));
   }
-  fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true }); for (const [n, o] of done) fs.writeFileSync(path.join(OUT, n), o);
-  fs.writeFileSync(path.join(OUT, 'menu.json'), JSON.stringify(man, null, 1) + '\n'); await b.close();
+  const NEW = OUT + '.new'; fs.rmSync(NEW, { recursive: true, force: true }); fs.mkdirSync(NEW, { recursive: true }); for (const [n, o] of done) fs.writeFileSync(path.join(NEW, n), o);
+  fs.writeFileSync(path.join(NEW, 'menu.json'), JSON.stringify(man, null, 1) + '\n'); fs.rmSync(OUT, { recursive: true, force: true }); fs.renameSync(NEW, OUT); await b.close();
 })();
