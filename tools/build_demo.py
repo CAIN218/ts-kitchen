@@ -70,11 +70,12 @@ def common(x, lang, page, up):
 # ---------- メニュー ----------
 CAT = {"dish": ("お料理", "Dishes"), "dessert": ("デザート", "Desserts"), "drink": ("ドリンク", "Drinks"), "morning": ("モーニング", "Breakfast")}
 # (種類, 画像の名前 ja, en)。元の画像（本番のメディア https://glutenfree.co.jp/wp-content/uploads/ …）：
-#   harajuku-dish-ja 2026/04/2.png、harajuku-dish-en 2026/04/2-1536x1086.jpg（日英で中身が違う。お店に確認中。STORE_CHECKLIST の 11）、harajuku-dessert 2026/04/sdk.png、
+#   2026-12-23 にお店の Canva の最新版と店ごとに照合（STORE_CHECKLIST の 3・4）。harajuku-dish（日英とも同じ1枚）・harajuku-dessert・roppongi-drink・ueno-morning は Canva から書き出したもの。
+#   残りは本番の画像のまま（Canva と同じ内容で、字がはっきりしている。ueno-drink だけは Canva の新しい版が作りかけに見えるので差し替えていない＝STORE_CHECKLIST の B）：
 #   harajuku-drink 2026/04/Black-White-Natural-Rustic-Coffee-Shop-Drinks-and-Desserts-Cafe-Menu.jpg、roppongi-dish・dessert src/images/menu-roppongi-1・2.jpg、
-#   roppongi-drink 2024/07/240314_GFC_drink-scaled.jpg、ueno-dish 2026/08/1.png、ueno-dessert 2024/12/4b6c78a547aebb8004987e864114fa1b.jpg、
-#   ueno-drink 2024/03/240321_A4_drink_lunch_dinner_ol-scaled.jpg、ueno-morning 2024/03/240313_A2_morning_poster_ol-scaled.jpg
-MENU = {"harajuku": [("dish", "harajuku-dish-ja", "harajuku-dish-en"), ("dessert", "harajuku-dessert", 0), ("drink", "harajuku-drink", 0)],
+#   ueno-dish 2026/08/1.png、ueno-dessert 2024/12/4b6c78a547aebb8004987e864114fa1b.jpg、
+#   ueno-drink 2024/03/240321_A4_drink_lunch_dinner_ol-scaled.jpg
+MENU = {"harajuku": [("dish", "harajuku-dish", 0), ("dessert", "harajuku-dessert", 0), ("drink", "harajuku-drink", 0)],
         "roppongi": [("dish", "roppongi-dish", 0), ("dessert", "roppongi-dessert", 0), ("drink", "roppongi-drink", 0)],
         "ueno": [("dish", "ueno-dish", 0), ("dessert", "ueno-dessert", 0), ("drink", "ueno-drink", 0), ("morning", "ueno-morning", 0)]}
 
@@ -181,6 +182,15 @@ def consulting_page(x, lang):
         x = sub(pat, "" if new is None else phrase.add(f'<body><span lang="{lang}">{new}</span>')[6:] if lang == "ja" else f'<span lang="{lang}">{new}</span>', x)
     return x
 
+STATION = {"harajuku": ("原宿駅 徒歩7分", "7-minute walk from Harajuku Station"), "roppongi": ("六本木駅 7番出口から徒歩2分", "2-minute walk from Roppongi Station, Exit 7"),
+           "ueno": ("末広町駅 2番出口から徒歩2分", "2-minute walk from Suehirocho Station, Exit 2")}   # 2026-12-23 yuga（STORE_CHECKLIST の 19）
+
+def stations(x, lang):
+    """トップの店舗欄の住所の下に、最寄り駅を足す"""
+    for k, v in STATION.items():
+        x = sub(r'(<article class="card on" id="store-' + k + r'">(?:(?!</article>).)*?<div class="addr">(?:(?!</div>).)*)</div>', lambda m: f'{m.group(1)}<span class="st-sta" lang="{lang}">{v[lang == "en"]}</span></div>', x)
+    return x
+
 def text(x, lang, page):
     """文章の直し（tools/demo_text.py）。改行の位置の印は、いったん外して、直したあとに付け直す"""
     todo = (demo_text.JA if lang == "ja" else demo_text.EN).get(page, [])
@@ -258,6 +268,7 @@ def main():
             elif page == "products": x = products_page(x, lang, up)
             elif page == "about": x = about_page(x, lang, up)
             elif page == "consulting": x = consulting_page(x, lang)
+            if not page: x = stations(x, lang)
             x = text(x, lang, page)
             f = out / page / "index.html"; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(x, encoding="utf-8")
             groups["top" if not page else "sub"].append((f, lang, root + up, x))

@@ -39,7 +39,22 @@ yuga「最終改善」の4。直した文の元は `tools/demo_text.py`（元の
 | 会社概要・コンサル | 写真の説明が日本語 | 英語に | 英語の読み上げで読めない |
 | 下層の9ページ | 検索結果の説明なし | 日本語の説明と同じ内容の英語 | 英語だけ抜けていた |
 
-## 2. メニューの注意書き（案。**まだ変えていない**）
+## 1-2. お店のことの答えで直したもの（2026-12-23。デモだけ）
+| ページ | 変更前 | 変更後 |
+|---|---|---|
+| メニュー【アレルギー】 | …限られたスペースでの調理になります為、全ての食事のアレルギーに対する保証はございません。 | …限られたスペースでの調理になります為、**対応できないアレルギーがございます。また、**全ての食事のアレルギーに対する保証はございません。 |
+| メニュー（英語）【アレルギー】 | …because we cook in a limited space, we cannot guarantee every dish with respect to allergens. | …because we cook in a limited space, **there are some allergies we cannot accommodate, and** we cannot guarantee every dish with respect to allergens. |
+| 会社概要 | 世界標準に合わせたアジア初のグルテンフリーレストランとして | 世界標準に合わせたアジア初のグルテンフリー**認証**レストランとして |
+| 会社概要（英語） | As Asia's first gluten-free restaurant built to international standards | As Asia's first **certified** gluten-free restaurant, built to international standards |
+| 会社概要 | 農林水産省主催 Food Action Nippon Award 2019 アマゾン賞 | 農林水産省主催 フード・アクション・ニッポン アワード 2019 受賞（アマゾンジャパン合同会社選出） |
+| 会社概要（英語） | Food Action Nippon Award 2019 (MAFF), Amazon Award | Food Action Nippon Award 2019 (MAFF), selected by Amazon Japan |
+| 受賞の欄・商品 | フードアクションニッポン アワード2019 ほか | フード・アクション・ニッポン アワード 2019 |
+| 会社概要（英語） | Takako Iino, Representative Director | Takako Iino, CEO |
+| 規約 | 題名 | 件名 |
+| お知らせ | 2026.04／2026年4月に原宿店が…／in April 2026 | 2026.04.03／2026年4月3日に原宿店が…／on April 3, 2026 |
+| トップの店舗欄 | （なし） | 最寄り駅（日英）を足した |
+
+## 2. メニューの注意書き（最初の案。答えのあとは、上の 1-2 のとおり今の文に一言足した）
 アレルギーの責任に関わるので、お店の確認のあとに入れる。**保証の対象は、今の文でもはっきりしない**（「どの料理も保証できない」のか「すべてのアレルギーに対応できるとは限らない」のか）。案はどちらかに決めず、今の範囲のまま言い回しだけを直した。
 
 | | 今の文 | 案 |
