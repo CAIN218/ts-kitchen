@@ -38,9 +38,12 @@
 
   /* ── 画像が読めなかった時：案内と、やり直しのボタン ── */
   function urls(p){var f=p.querySelector('.mn-flow'),o=p.querySelector('.mn-open'),seen=function(e){return e&&getComputedStyle(e).display!=='none'};
-    if(seen(f))return ['.t:not(.r)','.t.r'].map(function(k){var t=f.querySelector(k);return t&&(/url\(["']?(.*?)["']?\)/.exec(getComputedStyle(t).backgroundImage)||[])[1]}).filter(Boolean);
+    if(seen(f))return ['.t:not(.r):not(.n)','.t.n','.t.r'].map(function(k){var t=f.querySelector(k);return t&&(/url\(["']?(.*?)["']?\)/.exec(getComputedStyle(t).backgroundImage)||[])[1]}).filter(Boolean);
     return $('img',o).filter(function(i){return seen(i)&&seen(i.parentNode)}).map(function(i){return i.getAttribute('src')})}
-  function watch(p){if(p._ok)return;var left=urls(p).map(function(u){return new Promise(function(ok,ng){var i=new Image();i.onload=ok;i.onerror=ng;i.src=u})});
+  /* 右ページの画像は、そこに近づいてから読む */
+  function more(p){var f=p.querySelector('.mn-flow'),t=f.querySelector('.t.r');if(!t||f.classList.contains('more')||p._io)return;var on=function(){f.classList.add('more');p._ok=false;watch(p)};
+    if(!window.IntersectionObserver)return on();p._io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){p._io.disconnect();on()}},{rootMargin:'0px 0px 900px 0px'});p._io.observe(t)}
+  function watch(p){more(p);if(p._ok)return;var left=urls(p).map(function(u){return new Promise(function(ok,ng){var i=new Image();i.onload=ok;i.onerror=ng;i.src=u})});
     Promise.all(left).then(function(){p._ok=true;var x=p.querySelector('.mn-err');if(x)x.remove()},function(){fail(p)})}
   function fail(p){var x=p.querySelector('.mn-err');if(x)return;x=d.createElement('p');x.className='mn-err';x.setAttribute('role','alert');x.textContent=L('メニューの画像を表示できませんでした。','The menu image could not be loaded.');
     var b=d.createElement('button');b.type='button';b.textContent=L('もう一度読み込む','Try again');x.appendChild(b);p.insertBefore(x,p.firstChild);

@@ -66,13 +66,14 @@ TAN = {"roppongi-dish": "#6d654e", "ueno-dish": "#6a614f"}
 
 def flow(name, rows, size):
     """切り出しの表 → HTML。1つの切り出し（.t）は、同じ画像を背景に置いて位置をずらしたもの"""
-    W, H, cut = size["w"], size["h"], size["cut"]
+    W, H, cut, band = size["w"], size["h"], size["cut"], size["band"]
     n = lambda v: f"{v:.3f}".rstrip("0").rstrip(".")
     def t(box, total):
         _, x, y, w, h = box; right = cut and x >= cut; must(not cut or right or x + w <= cut, f"{name} {box} が左右の境目をまたぐ"); must(x + w <= W and y + h <= H, f"{name} {box} が画像の外")
+        top = right and y + h <= band; h0 = band if top else H   # 右ページの上の帯は、小さな画像（-n）から
         x0, w0 = (x - cut, W - cut) if right else (x, cut or W)
-        px = x0 / (w0 - w) * 100 if w0 > w else 0; py = y / (H - h) * 100 if H > h else 0
-        return (f'<i class="t{" r" if right else ""}" data-b="{x},{y},{w},{h}" style="width:{n(w / total * 100)}%;aspect-ratio:{w}/{h};background-size:{n(w0 / w * 100)}% auto;background-position:{n(px)}% {n(py)}%"></i>')
+        px = x0 / (w0 - w) * 100 if w0 > w else 0; py = y / (h0 - h) * 100 if h0 > h else 0
+        return (f'<i class="t{" n" if top else " r" if right else ""}" data-b="{x},{y},{w},{h}" style="width:{n(w / total * 100)}%;aspect-ratio:{w}/{h};background-size:{n(w0 / w * 100)}% auto;background-position:{n(px)}% {n(py)}%"></i>')
     def item(it, total):
         return t(it, total) if it[0] == "b" else f'<span class="st" style="width:{n(it[1] / total * 100)}%">' + "".join(t(j, it[1]) for j in it[2]) + "</span>"
     out = ""
@@ -98,7 +99,7 @@ def menu_page(x, lang, up):
             f, rows = (f_en, r_en) if i and f_en else (f_ja, r_ja); s = man[f]; cat = CAT[c][i]; two = s["cut"]; ver = "?v=" + bp.ver((R / f"assets/img/menu/{f}.webp").read_bytes())
             alt = T(f"{store}の{cat}のメニュー", f"{cat} menu, {store}"); url = f"{img}{f}.webp{ver}"
             cats += f'<a role="tab" id="tab-{k}-{c}" href="#{k}-{c}" aria-controls="{k}-{c}" aria-selected="{str(m == 0).lower()}">{cat}</a>'
-            css += f"#{k}-{c} .t{{background-image:url({img}{f}{'-l' if two else ''}.webp{ver})}}" + (f"#{k}-{c} .t.r{{background-image:url({img}{f}-r.webp{ver})}}" if two else "")
+            css += f"#{k}-{c} .t{{background-image:url({img}{f}{'-l' if two else ''}.webp{ver})}}" + (f"#{k}-{c} .t.r{{background-image:url({img}{f}-r.webp{ver})}}" if two else "") + (f"#{k}-{c} .t.n{{background-image:url({img}{f}-n.webp{ver})}}" if s["band"] else "")
             half = "".join(f'<img src="{img}{f}-{e}.webp{ver}" width="{w}" height="{s["h"]}" alt="" loading="lazy" decoding="async">' for e, w in (("l", two), ("r", s["w"] - two))) if two else ""
             ps += (f'<div class="mn-p" id="{k}-{c}" role="tabpanel" aria-labelledby="tab-{k}-{c}" data-img="{url}" data-w="{s["w"]}" data-h="{s["h"]}">'
                    f'<a class="mn-open{" two" if two else ""}{" tall" if s["h"] > s["w"] else ""}" href="{url}" aria-label="{alt}{T("を拡大する", " – enlarge")}">'
@@ -125,6 +126,13 @@ def menu_page(x, lang, up):
 # ---------- そのほかのページ ----------
 def news_page(x, lang):
     x = sub(r'<section class="awards-band".*?</section>\n?', "", x)
+    # チラシ：最初に出る画像なので先に読む。画面の細かさに合わせて小さい版も選べるように（tools/demo_images.js）
+    def flyer(m):
+        up, name, w = m.group(2), m.group(3), m.group(5)
+        small = P / "img" / f"{name}-800.webp"; must(small.exists(), f"{small} がない（node tools/demo_images.js）")
+        return (f'<img class="nw-img" fetchpriority="high" src="{up}assets/img/news/{name}.webp" srcset="{up}assets/pub-demo/img/{name}-800.webp 800w, {up}assets/img/news/{name}.webp {w}w"'
+                f' sizes="(max-width:767px) calc(100vw - 40px), 520px"{m.group(4)}width="{w}"')
+    x = re.sub(r'<img (class="nw-img") src="([./]*)assets/img/news/([\w-]+)\.webp"([^>]*?)width="(\d+)"', flyer, x)
     # 原宿店のお知らせからは、原宿店の予約ページへ
     return sub(r'(<a class="nw-btn" href=")https://www\.tablecheck\.com/[^"]+(")', lambda m: m.group(1) + top_new.TC.format(lang=lang, slug="glutenfree-harajuku") + m.group(2), x)
 
@@ -171,11 +179,15 @@ def fonts(kind, files, js):
     run("node", "tools/page_assets.js", "--chars"); new = json.loads(cf.read_text(encoding="utf-8"))
     if kind == "sub":   # フォームの確認画面など、JS が出す言葉
         extra = "".join(re.findall(r"[　-ヿ一-鿿＀-￯]", "".join(re.findall(r"'((?:\\.|[^'\\\n])*)'", bp.strip_comments((R / "assets/warm-c.js").read_text(encoding="utf-8"))))))
+        extra += "".join(re.findall(r"<option[^>]*>(.*?)</option>", "".join(x for *_, x in files), re.S))
+        first = [x for f, l, _, x in files if l == "ja" and f.parent.name not in ("about", "consulting", "privacy")]   # 早く出したいページで使う文字を先のファイルに
+        env["TK_FIRST"] = str(P / "_first.txt"); (P / "_first.txt").write_text(extra + "".join(re.sub(r"<(script|style)\b.*?</\1>|<[^>]+>", "", x, flags=re.S) for x in first), encoding="utf-8")
         for k in ("Zen Kaku Gothic New|400", "Zen Kaku Gothic New|500", "Zen Kaku Gothic New|700"): new["ja"][k] = "".join(sorted(set(new["ja"].get(k, "") + extra)))
     grew = not have or any(set(t) - set(old.get(l, {}).get(k, "")) for l in ("ja", "en") for k, t in new[l].items())
     if not grew: new = old
     cf.write_text(json.dumps({**new, "_page": mark}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     if grew: run(sys.executable, "tools/build_page_fonts.py")
+    (P / "_first.txt").unlink(missing_ok=True)
     return grew
 
 def sub_html(x, up, man, css_tag, js_tag):
@@ -186,6 +198,7 @@ def sub_html(x, up, man, css_tag, js_tag):
     x = re.sub(r'<script src="[^"]*assets/news\.js[^"]*"></script>\s*', "", x)
     x = sub(r'\n?<script src="[^"]*src/script\.js[^"]*"></script>.*?(?=</body>)', "\n", x)
     x = x.replace("<html ", '<html class="lang-stable" ' + " ".join(f'{k}="{v}"' for k, v in bp.ROOT.items()) + " ", 1)
+    x = re.sub(r'<img (?=[^>]*award-)(?![^>]*loading=)', '<img loading="lazy" decoding="async" ', x)   # 受賞マークは下の方なので後から
     return images(x, up, man)
 
 def images(x, up, man):

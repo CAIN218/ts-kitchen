@@ -2,56 +2,67 @@
  "harajuku-dish-ja": {
   "w": 2000,
   "h": 1414,
-  "cut": 1000
+  "cut": 1000,
+  "band": 144
  },
  "harajuku-dish-en": {
   "w": 1536,
   "h": 1086,
-  "cut": 762
+  "cut": 762,
+  "band": 106
  },
  "roppongi-dish": {
   "w": 2000,
   "h": 1414,
-  "cut": 1000
+  "cut": 1000,
+  "band": 100
  },
  "roppongi-dessert": {
   "w": 2000,
   "h": 1414,
-  "cut": 1000
+  "cut": 1000,
+  "band": 0
  },
  "ueno-dish": {
   "w": 2000,
   "h": 1414,
-  "cut": 1000
+  "cut": 1000,
+  "band": 100
  },
  "harajuku-dessert": {
   "w": 1038,
   "h": 576,
-  "cut": 0
+  "cut": 0,
+  "band": 0
  },
  "harajuku-drink": {
   "w": 1414,
   "h": 2000,
-  "cut": 0
+  "cut": 0,
+  "band": 0
  },
  "roppongi-drink": {
   "w": 1810,
   "h": 2560,
-  "cut": 0
+  "cut": 0,
+  "band": 0
  },
  "ueno-dessert": {
   "w": 1220,
   "h": 403,
-  "cut": 0
+  "cut": 0,
+  "band": 0
  },
  "ueno-drink": {
   "w": 1810,
   "h": 2560,
-  "cut": 0
+  "cut": 0,
+  "band": 0
  },
  "ueno-morning": {
   "w": 1810,
   "h": 2560,
-  "cut": 0
+  "cut": 0,
+  "band": 0
  }
 }

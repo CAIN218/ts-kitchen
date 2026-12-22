@@ -49,6 +49,7 @@ def cut(src, cps, name, features, wght=None):
     return (OUT / name).stat().st_size // 1024
 
 chars = json.loads((P / f"chars{SUF}.json").read_text(encoding="utf-8")); chars.pop("_page", None)
+FIRST = {ord(c) for c in Path(os.environ["TK_FIRST"]).read_text(encoding="utf-8")} if os.environ.get("TK_FIRST") else set()   # 先に読む文字（それ以外は別のファイルに）
 css = "/* tools/build_page_fonts.py が作る。手で直さない */\n"
 for key, file in FILES.items():
     fam, w = key.split("|"); ttf = source(file); have = set(TTFont(ttf).getBestCmap())
@@ -57,7 +58,8 @@ for key, file in FILES.items():
     # 半角の英数字は Figtree / Fraunces が先に使われるので入れない
     need = {l: {ord(c) for c in chars[l].get(key, "") if ord(c) > 0x7E} & have for l in ("ja", "en")}
     both, ja = need["en"], need["ja"] - need["en"]   # 英語ページでも使う記号は別にして、英語ページで日本語のフォントを読まない
-    for tag, cps in (("ja", ja), ("sym", both)):
+    parts = (("ja", ja & FIRST), ("more", ja - FIRST), ("sym", both)) if FIRST else (("ja", ja), ("sym", both))
+    for tag, cps in parts:
         if not cps: continue
         name = f"{file}-{TAG}-{tag}.woff2"; kb = cut(ttf, cps, name, ["*"]); print(name, len(cps), f"{kb}KB")
         css += f'@font-face{{font-family:"{fam}";font-style:normal;font-weight:{w};font-display:swap;src:url(fonts/{name}) format("woff2");unicode-range:{ranges(cps)}}}\n'

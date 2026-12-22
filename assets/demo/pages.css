@@ -43,3 +43,6 @@ body[data-page=about]~~ main>.page-hero+.blk{padding-top:clamp(36px,4vw,56px)!im
   .ph2~~ .ph-b{margin-top:0!important}
 }
 body[data-page=about]~~ .philosophy+.biz-sec{background:var(--paper)!important;padding-top:clamp(64px,8vw,112px)!important}
+
+/* お知らせ一覧：タブは JS が出す。出るまで場所を空けておく（一覧があとから下がらないように） */
+html.js~~ .nw .nw-tabs[hidden]{display:flex!important;visibility:hidden}
