@@ -22,9 +22,17 @@ const heads = JSON.parse(fs.readFileSync(path.join(READY, 'heads.json'), 'utf8')
 const CF7 = `<div class="wpcf7 no-js" id="wpcf7-f394-p4224-o1" lang="ja" dir="ltr" data-wpcf7-id="394"><div class="screen-reader-response"><p role="status" aria-live="polite" aria-atomic="true"></p> <ul></ul></div>
 <form action="#wpcf7-f394-p4224-o1" method="post" class="wpcf7-form init" aria-label="コンタクトフォーム" novalidate="novalidate" data-status="init"><fieldset class="hidden-fields-container"><input type="hidden" name="_wpcf7" value="394"><input type="hidden" name="_wpcf7_recaptcha_response" value=""></fieldset>
 %F%<div class="wpcf7-response-output" aria-hidden="true"></div></form></div>
-<script>/* Contact Form 7 の動きのまね。?cf7= で結果を変える */(function(){var q=new URLSearchParams(location.search).get('cf7')||'mail_sent',n=0;window.cf7Sent=[];if(q==='none')return;
-document.addEventListener('change',function(e){if(!e.target.closest('.wpcf7'))return;setTimeout(function(){var t='tok'+(++n);document.querySelector('[name=_wpcf7_recaptcha_response]').value=t;document.dispatchEvent(new CustomEvent('wpcf7grecaptchaexecuted',{detail:{token:t}}))},80)});
-window.wpcf7={submit:function(f){if(q==='hang'){window.cf7Late=function(){cf7Sent.push('遅れて');f.closest('.wpcf7').dispatchEvent(new CustomEvent('wpcf7submit',{bubbles:true,detail:{apiResponse:{status:'mail_sent'}}}))};return}/* 本物と同じく、送信中の印があると何もしない。通信が切れると印が残る */var s=f.wpcf7=f.wpcf7||{status:'init'};if(s.status==='submitting')return Promise.resolve();s.status='submitting';if(q==='offline'&&!cf7Sent.length){cf7Sent.push('切れた');return Promise.reject({code:'fetch_error'})}var ms=q==='slow'?3000:150;setTimeout(function(){s.status=q},ms);var d={};new FormData(f).forEach(function(v,k){d[k]=v});cf7Sent.push(d);setTimeout(function(){f.closest('.wpcf7').dispatchEvent(new CustomEvent('wpcf7submit',{bubbles:true,detail:{apiResponse:{status:q==='offline'||q==='slow'?'mail_sent':q==='other_field'?'validation_failed':q,invalid_fields:q==='validation_failed'?[{field:'your-email',message:'CF7 の日本語の文'}]:q==='other_field'?[{field:'your-tel',message:'画面に無い項目'}]:[]}}}))},ms)}}})()</script>`;
+<script>/* Contact Form 7 と reCAPTCHA の動きのまね（公開されている submit.js・api-fetch.js・recaptcha/index.js の順番どおり）。?cf7= で結果を変える */(function(){
+var q=new URLSearchParams(location.search).get('cf7')||'mail_sent',n=0,first=true;window.cf7Sent=[];window.cf7Calls=0;if(q==='none')return;
+function status(f,s){(f.wpcf7=f.wpcf7||{}).status=s;f.setAttribute('data-status',s)}
+function api(f,data){var m=q;if(first&&/^(offline|http500|badjson)$/.test(q))first=false;else if(/^(offline|http500|badjson|hang.*)$/.test(q))m='mail_sent';
+  return window.fetch('/wp-json/contact-form-7/v1/contact-forms/394/feedback',{method:'POST',body:data,headers:{'x-mode':m}}).then(function(r){if(r.status>=200&&r.status<300)return r.json().catch(function(){throw{code:'invalid_json'}});throw r},function(){throw{code:'fetch_error'}})}
+async function submit(f){if(f.wpcf7&&f.wpcf7.status==='submitting')return;var data=new FormData(f),o={};data.forEach(function(v,k){o[k]=v});status(f,'submitting');cf7Calls++;if(o['your-name'])cf7Sent.push(o);
+  var r=await api(f,data);status(f,{mail_sent:'sent',validation_failed:'invalid'}[r.status]||r.status);f.dispatchEvent(new CustomEvent('wpcf7submit',{bubbles:true,detail:{apiResponse:r}}));if(r.status==='mail_sent')f.reset()}
+function cap(){return new Promise(function(ok){setTimeout(ok,80)}).then(function(){var t='tok'+(++n);document.querySelector('[name=_wpcf7_recaptcha_response]').value=t;document.dispatchEvent(new CustomEvent('wpcf7grecaptchaexecuted',{detail:{token:t}}))})}
+document.addEventListener('change',cap);
+/* 印が取れてから本物の submit を呼び、結果も失敗も返さない。hang の1回目は、cf7Late() を呼ぶまで印が取れない */
+window.wpcf7={submit:function(f){var g=/^hang/.test(q)&&!window.cf7Late?new Promise(function(ok){window.cf7Late=ok}):cap();g.then(function(){return submit(f)}).catch(function(e){console.log('CF7',e&&e.code||e)})}}})()</script>`;
 function cf7Form() {   // ひな形（assets/wp/cf7-form.txt）を、Contact Form 7 が出す形に
   return fs.readFileSync(path.join(READY, 'snippet/cf7-form.txt'), 'utf8').replace(/\[(\w+)(\*?) ?([\w-]*)([^\]]*)\]/g, (m, type, req, name, rest) => {
     const wrap = s => `<span class="wpcf7-form-control-wrap" data-name="${name}">${s}</span>`;
@@ -50,6 +58,12 @@ const file = (f, res) => { if (!fs.existsSync(f) || !fs.statSync(f).isFile()) { 
 const serve = h => new Promise(r => { const s = http.createServer(h).listen(0, '127.0.0.1', () => r([s, `http://127.0.0.1:${s.address().port}`])); });
 const wpServer = mode => serve((q, res) => {
   const p = decodeURIComponent(q.url.split('?')[0]);
+  if (p.startsWith('/wp-json/contact-form-7/')) { const chunks = [], mode = q.headers['x-mode']; q.on('data', c => chunks.push(c)); q.on('end', () => {
+    if (mode === 'offline') return q.socket.destroy();
+    if (mode === 'http500' || mode === 'badjson') { res.writeHead(mode === 'http500' ? 500 : 200, { 'Content-Type': 'text/html' }); return res.end('<p>error</p>'); }
+    const blank = /name="your-name"\r\n\r\n\r\n/.test(Buffer.concat(chunks).toString('utf8')), F = (field, message) => ({ field, message });
+    const r = blank ? { status: 'validation_failed', invalid_fields: [F('your-name', '必須')] } : mode === 'validation_failed' ? { status: mode, invalid_fields: [F('your-email', 'CF7 の日本語の文')] } : mode === 'other_field' ? { status: 'validation_failed', invalid_fields: [F('your-email', 'x'), F('your-tel', '画面に無い項目')] } : { status: mode === 'slow' ? 'mail_sent' : mode, invalid_fields: [] };
+    setTimeout(() => { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(r)); }, mode === 'slow' ? 3000 : 150); }); return; }
   if (p === '/theme.css') return file(path.join(__dirname, 'wp_mock/theme.css'), res);
   if (p.startsWith(UP + 'tsk/')) return file(path.join(R, 'wp-site/tsk', path.normalize(p.slice((UP + 'tsk/').length))), res);
   if (p.startsWith(UP + '2027/01/')) return file(path.join(R, 'wp-site/media', path.basename(p)), res);

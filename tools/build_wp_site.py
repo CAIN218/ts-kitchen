@@ -87,7 +87,8 @@ def js_wp(j, kind):
     a = "setTimeout(function(){c.remove();f.reset();var dn="; z = "body.appendChild(dn);step(3);dn.querySelector('h2').focus({preventScroll:true})},900)})"
     # サーバー側の入力もれ：Contact Form 7 の文はフォーム1つにつき1つの言語なので、デモにある日英の文で知らせる
     says = re.findall(r"tip\((?:el|cb),(L\('[^']*','[^']*'\))\)", j); must(len(says) == 4, "入力もれの文の数")
-    msg = f"el.type==='checkbox'?{says[3]}:el.tagName==='SELECT'?{says[0]}:!el.value.trim()?{says[1]}:el.type==='email'?{says[2]}:x.message"
+    say = re.search(r"o\.textContent=(L\('入力内容をご確認ください。','[^']*'\))", j).group(1)
+    msg = f"el.type==='checkbox'?{says[3]}:el.tagName==='SELECT'?{says[0]}:!el.value.trim()?{says[1]}:el.type==='email'?{says[2]}:{say}"
     one(a, "tkSend(f,function(){c.remove();f.reset();var dn=")
     one(z, "body.appendChild(dn);step(3);dn.querySelector('h2').focus({preventScroll:true})},"
         "function(fs){c.remove();step(1);clear();var bad=[];fs.forEach(function(x){var el=f.querySelector('[data-f=\"'+x.field+'\"]');tip(el,{msg});bad.push(el)});bad[0].focus()},".replace("{msg}", msg) +
@@ -196,18 +197,18 @@ no = lambda *d: [x for x in ALL if x not in d]
 SHOPS = [   # (id, 電話, 郵便番号, 市区, 番地 ja, en, [(曜日, 開く, 閉まる, いつから, いつまで)], 画面に出ているはずの文 ja)
     ("harajuku", "03-6812-9222", "150-0001", ("渋谷区", "Shibuya-ku"), ("神宮前4-28-14 シャンゼリゼ原宿 地下1階", "B1F Champs-Élysées Harajuku, 4-28-14 Jingumae"),
      [(no("Wednesday", "Saturday", "Sunday"), "12:00", "16:00", "", "2026-12-31"), (no("Wednesday", "Saturday", "Sunday"), "17:00", "22:00", "", "2026-12-31"), (["Saturday", "Sunday"], "12:00", "22:00", "", "2026-12-31"), (no("Wednesday"), "12:00", "22:00", "2027-01-01", "")],
-     ["平日ランチ 12:00–16:00（", "平日ディナー 17:00–22:00（", "土・日 12:00–22:00（", "通し営業 12:00–22:00（", "定休日：水曜日", "渋谷区神宮前4-28-14 シャンゼリゼ原宿 地下1階"]),
+     ["平日ランチ 12:00–16:00（", "平日ディナー 17:00–22:00（", "土・日 12:00–22:00（", "通し営業 12:00–22:00（", "定休日：水曜日"]),
     ("roppongi", "03-6874-7719", "106-0032", ("港区", "Minato-ku"), ("六本木7-8-5 2階", "2F, 7-8-5 Roppongi"), [(no("Tuesday"), "12:00", "16:00", "", ""), (no("Tuesday"), "17:00", "22:00", "", "")],
-     ["ランチ 12:00–16:00（", "ディナー 17:00–22:00（", "定休日：火曜日", "港区六本木7-8-5 2階"]),
+     ["ランチ 12:00–16:00（", "ディナー 17:00–22:00（", "定休日：火曜日"]),
     ("ueno", "03-5826-4548", "101-0021", ("千代田区", "Chiyoda-ku"), ("外神田5-3-3", "5-3-3 Sotokanda"), [(ALL, "07:00", "09:30", "", ""), (no("Wednesday"), "12:00", "16:00", "", ""), (no("Wednesday"), "17:00", "22:00", "", "")],
-     ["モーニング 7:00–9:30（", "ランチ 12:00–16:00（", "ディナー 17:00–22:00（", "年中無休（水曜日はモーニングのみ）", "千代田区外神田5-3-3"])]
+     ["モーニング 7:00–9:30（", "ランチ 12:00–16:00（", "ディナー 17:00–22:00（", "年中無休（水曜日はモーニングのみ）"])]
 SHOP_IMG = {"harajuku": "assets/pub/img/harajuku-1448.webp", "roppongi": "assets/img/stores/roppongi.webp", "ueno": "assets/img/stores/ueno.webp"}
 
 def restaurants(x, lang):
     i = int(lang == "en"); home = CONF["site"] + site_path(lang, ""); same = CONF["site"] + site_path("ja", ""); out = []
     for k, tel, zip_, city, street, hours, seen in SHOPS:
         a = x.index(f'id="store-{k}"'); block = x[a:x.index("</article>", a)]; plain = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s.replace("</td><td>", " ")))
-        want = [tel, zip_] + ([street[1], city[1]] if i else seen); lost = [w for w in want if w not in plain(block)]; must(not lost, f"構造化データとトップの文が違う（{lang}/{k}）：{lost}")
+        want = [tel, zip_] + ([street[1], city[1]] if i else seen + [city[0] + street[0]]); lost = [w for w in want if w not in plain(block)]; must(not lost, f"構造化データとトップの文が違う（{lang}/{k}）：{lost}")
         shown = set(re.findall(r"\d{1,2}:\d\d–\d{1,2}:\d\d", plain(block))); have = {f"{o.lstrip('0')}–{c.lstrip('0')}" for _, o, c, _, _ in hours}; must(shown == have, f"営業時間が違う（{lang}/{k}）：{shown ^ have}")
         spec = lambda d, o, c, f, u: {"@type": "OpeningHoursSpecification", "dayOfWeek": d, "opens": o, "closes": c, **({"validFrom": f} if f else {}), **({"validThrough": u} if u else {})}
         name = re.sub(r"<[^>]+>", "", re.search(r"<h3><span[^>]*>(.*?)</span>", block, re.S).group(1)); acts = re.findall(r'href="([^"]+)"', block[block.index('class="acts"'):])
