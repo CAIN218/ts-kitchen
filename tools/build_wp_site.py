@@ -79,7 +79,7 @@ def css_wp(s):
 def js_wp(j, kind):
     def one(old, new, n=1): nonlocal j; must(j.count(old) == n, f"{kind}.js の「{old[:60]}」が {j.count(old)} か所（{n} のはず）"); j = j.replace(old, new)
     sub_only = int(kind == "sub")
-    one("d.body.getAttribute('data-page')", "d.documentElement.getAttribute('data-page')", 2)
+    one("d.body.getAttribute('data-page')", "d.documentElement.getAttribute('data-page')", 3)
     j = re.sub(r"(?<=[',])body>", ".tsk-root>", j); must(not re.search(r"body\s*>", bp.strip_comments(j)), f"{kind}.js に body> が残る")
     j, n = re.subn(r"\bd\.body\.appendChild\(", ROOT + ".appendChild(", j); must(n == 2 + sub_only, f"{kind}.js の body への追加が {n} か所")
     one("d.querySelector('link[href*=\"assets/pub-demo/\"]')", "d.getElementById('tsk-css')")   # 予備のフォント（speed.js）は、まとめた CSS を手がかりに探す
