@@ -43,7 +43,7 @@ module.exports = async ({ demo, sites, url, H, watch, note, pixels, OUT, chromiu
       for (let i = 0; i < sa.length; i++) { const all = [[0, 0, 5000, 20000]], n = await pixels(sa[i], sx[i], name.includes('拡大') || name.includes('写真') || name.includes('メニュー') ? all : []); if (n) { note(label, `画面${i + 1}が${n < 0 ? '大きさから' : n + '画素'}違う`); const f = path.join(OUT, label.replace(/[ /（）]/g, '-') + i); fs.writeFileSync(f + '-demo.png', sa[i]); fs.writeFileSync(f + '-wp.png', sx[i]); } } }
   });
   /* WordPress だけの動き：Contact Form 7 で送る所 */
-  for (const [m, site] of Object.entries(sites)) for (const lang of LANGS) {
+  for (const [m, site] of Object.entries(sites)) if (m !== 'real') for (const lang of LANGS) {
     const form = (name, q, check, opt) => todo.push(async b => { const p = await open(b, site, lang, 'media' + q, MOBILE, { label: `フォーム ${name}`, ...opt }); try { const r = await check(p); if (r !== true) note(`フォーム ${m} ${lang} ${name}`, JSON.stringify(r)); } finally { await p.context().close(); } });
     const send = async p => { await fill(p); await p.click('.wc3-next'); await p.click('.wc3-send'); };
     form('送った中身', '', async p => { await send(p); await p.waitForSelector('.wc3-done'); const r = await p.evaluate(() => cf7Sent); return r.length === 1 && r[0]['tk-type'] === 'ケータリング・お弁当 / Catering & Bento' && r[0]['tk-company'] === 'テスト会社' && r[0]['your-name'] === 'テスト "太郎" <b>' && r[0]['your-email'] === 'test@example.com' && r[0]['your-subject'] === '件名のテスト' && r[0]['your-message'].replace(/\r/g, '') === '1行目\n2行目' && r[0]['tk-agree'] === '1' && r[0]._wpcf7_recaptcha_response.startsWith('tok') || r; });

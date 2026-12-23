@@ -4,6 +4,8 @@
  * 手で直さない。元は GitHub の assets/wp/tsk-site.php と tools/build_wp_site.py。
  *
  * 本文に「tsk:page=…」の印がある固定ページにだけ効く。印の無いページ（今の公開中のページを含む）には何もしない。
+ * 例外は1つ：トップページが新しいものになっている間だけ、古い日本語トップのアドレスを / へ移す（トップを戻せば止まる）。
+ * 新しい日本語のページに ?lang=en が付いて来た時は、英語のページへ移す（前の英語の入口）。
  * すること：<html> の印・title・head（説明・canonical・hreflang・OGP・構造化データ・アイコン・CSS・JS）を入れ、
  * テーマや Elementor の CSS・JS と、本文の記号や写真を勝手に書き換える動きを、このページでだけ止める。
  */
@@ -95,7 +97,8 @@ function tsk_site_setup() {
 	remove_action( 'wp_head', 'wp_site_icon', 99 );
 	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 	remove_action( 'wp_print_styles', 'print_emoji_styles' );
-	foreach ( array( 'wptexturize', 'wpautop', 'convert_smilies', 'capital_P_dangit', 'wp_filter_content_tags' ) as $name ) {
+	// 最後の1つは AddToAny の共有ボタン。CSS を外すと見えないのに、Tab や読み上げで止まる空のリンクが4つ残るため
+	foreach ( array( 'wptexturize', 'wpautop', 'convert_smilies', 'capital_P_dangit', 'wp_filter_content_tags', 'A2A_SHARE_SAVE_add_to_content' ) as $name ) {
 		$priority = has_filter( 'the_content', $name );
 		if ( false !== $priority ) {
 			remove_filter( 'the_content', $name, $priority );
@@ -106,6 +109,37 @@ function tsk_site_setup() {
 	add_action( 'wp_footer', 'tsk_site_dequeue', 19 );
 }
 add_action( 'wp', 'tsk_site_setup', PHP_INT_MAX );
+
+/** 古い日本語トップ（/ja/・/ja/home-ja/。Polylang を止めると /home-ja/）を / へ。トップページの本文が新しいものの時だけ */
+function tsk_site_old_address() {
+	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- 下の3つと比べるだけ
+	if ( ! in_array( $path, array( 'ja', 'ja/home-ja', 'home-ja' ), true ) || is_preview() ) {
+		return;
+	}
+	$top = 'page' === get_option( 'show_on_front' ) ? get_post( (int) get_option( 'page_on_front' ) ) : null;
+	if ( $top && 'publish' === $top->post_status && false !== strpos( $top->post_content, '<!-- tsk:page=ja/home -->' ) ) {
+		header( 'Cache-Control: no-cache' ); // 元に戻した時に、見る人の端末に転送が残らないように
+		wp_safe_redirect( home_url( '/' ), 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'tsk_site_old_address', 0 );
+
+/** 前の英語ページの入口（/menu/?lang=en など）を、新しい英語のページへ。英語のページが公開されている時だけ */
+function tsk_site_old_english() {
+	$page = tsk_site_page();
+	if ( ! $page || is_preview() || ! isset( $_GET['lang'] ) || 'en' !== $_GET['lang'] || 0 !== strpos( $page['id'], 'ja/' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		return;
+	}
+	$path = 'ja/home' === $page['id'] ? 'en' : 'en/' . substr( $page['id'], 3 );
+	$to   = get_page_by_path( $path );
+	if ( $to && 'publish' === $to->post_status && false !== strpos( $to->post_content, '<!-- tsk:page=en/' ) ) {
+		header( 'Cache-Control: no-cache' );
+		wp_safe_redirect( home_url( '/' . $path . '/' ), 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'tsk_site_old_english', 0 );
 
 /** テーマ・Elementor・ほかのプラグインの CSS と JS を外す。残すのは、ログイン中の管理バーと、お問い合わせのページのフォーム・reCAPTCHA だけ */
 function tsk_site_dequeue() {

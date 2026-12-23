@@ -2,6 +2,7 @@
 /* WordPress に入れる一式（wp-site/）を、手元の「WordPress に似せたページ」で確かめる。サイトには何もしない。
      python tools/build_wp_site.py                          （先に作る）
      node tools/wp_check.js [--widths 375,390] [--langs ja,en] [--pages top,menu] [--modes hestia,clean] [--skip-look] [--skip-actions] [--no-build]
+     node tools/wp_check.js --site http://localhost:8960     （手元に作った本物の WordPress と比べる。docs/WP_SITE.md の5。フォームの送信は別に確かめる）
    速く終わらせるには、幅などで分けて同時に動かす（1つ目が作り終えてから、残りは --no-build を付ける）
    見ること：demo/ と wp-site/ を同じ幅で開き、(1) 全部の要素の位置・大きさ・見た目の指定 (2) 画面の画像 (3) リンク先と文章
              (4) メニュー・店舗の切り替え・拡大・お知らせ・フォームなどの動き、が同じか。
@@ -10,7 +11,7 @@
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > -1 ? process.argv[i + 1] : d; }, flag = k => process.argv.includes('--' + k);
 const R = path.resolve(__dirname, '..'), OUT = path.join(R, '.shots/wp'), READY = path.join(OUT, 'ready');
-const WIDTHS = arg('widths', '375,390,430,768,1440').split(',').map(Number), LANGS = arg('langs', 'ja,en').split(','), MODES = arg('modes', 'hestia,clean').split(',');
+const SITE = arg('site', ''), WIDTHS = arg('widths', '375,390,430,768,1440').split(',').map(Number), LANGS = arg('langs', 'ja,en').split(','), MODES = arg('modes', 'hestia,clean').split(',');
 const ALL = ['', 'menu', 'products', 'about', 'consulting', 'media', 'news', 'news/harajuku-all-day-dining', 'news/harajuku-desserts', 'privacy'];
 const PAGES = arg('pages', '') ? arg('pages').split(',').map(p => p === 'top' ? '' : p) : ALL;
 const UP = '/wp-content/uploads/', TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
@@ -117,7 +118,7 @@ function compare(label, a, b, demo, wp) {
 
 (async () => {
   const b = await chromium.launch(); differ = await b.newPage(); await differ.goto('about:blank');
-  const [ds, demo] = await demoServer(), servers = [ds], sites = {}; for (const m of MODES) { const [s, u] = await wpServer(m); servers.push(s); sites[m] = u; }
+  const [ds, demo] = await demoServer(), servers = [ds], sites = {}; if (SITE) { if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(SITE)) throw new Error('--site は、このパソコンの中の WordPress だけ'); MODES.splice(0, MODES.length, 'real'); sites.real = SITE; } else for (const m of MODES) { const [s, u] = await wpServer(m); servers.push(s); sites[m] = u; }
   const watch = (p, label) => { p.on('pageerror', e => note(label, 'script のエラー', e.message)); p.on('response', r => { if (r.status() >= 400 && !/favicon\.ico/.test(r.url())) note(label, r.status(), r.url()); }); p.on('requestfailed', r => { if (!/ERR_ABORTED/.test((r.failure() || {}).errorText)) note(label, '読めない', r.url()); }); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) note(label, m.text()); }); };
   const url = (site, lang, page) => (site === demo ? demo + '/demo' : site) + (lang === 'en' ? '/en/' : '/') + (page ? page + '/' : ''), H = w => w < 700 ? 812 : w < 1000 ? 1024 : 900;
   let count = 0;
