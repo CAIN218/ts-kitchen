@@ -42,6 +42,9 @@ footer.fx~~ a:focus-visible{outline:2px solid #e3b566!important;outline-offset:2
 /* 短いページでも、フッターの下に余白を残さない（中身が画面より短い時だけ、フッターが画面の下まで下がる） */
 body:has(>footer.fx)~~{min-height:100vh;min-height:100svh}
 body>footer.fx~~{position:sticky!important;top:100vh}
+/* スマホのトップ：LINE などアプリの中のブラウザは、スクロール中に上下のバーが出入りすると 100svh も変わり、写真が伸び縮みして下の中身ごと動く。
+   最初の高さ（--fv-h。site.js）で止める。script が動かない時は今まで通り */
+@media(max-width:767px) and (orientation:portrait),(min-width:560px) and (max-width:1023px) and (max-height:500px){.hero~~{height:var(--fv-h,100svh)!important}}
 /* 店舗の情報へ飛んだ時、固定のヘッダーに店名が隠れないように */
 [id^=store-]~~{scroll-margin-top:16px!important}
 main:focus{outline:none!important}
