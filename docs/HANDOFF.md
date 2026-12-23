@@ -307,3 +307,4 @@ researcher・brand-strategist・art-director・ux-designer・ui-designer・conte
 - 2026-12-23（yuga が iPhone で確認）：`docs/IPHONE_CHECKLIST.md` の14項目がすべて「できた」。**これでデザイン・UI・UX の改善は終了**。残りは、店舗への確認23件と WordPress の移行準備（反映・公開は yuga の OK のあと）。
 - 2026-12-23（yuga の答え23件。デモだけ）：最寄り駅、受賞の正式な名前、アジア初の**認証**レストラン、英語の肩書き CEO、4月3日、件名、メニューの注意書き（対応できないアレルギーがある）を直し、メニュー画像を**お店の Canva の最新版**と店ごとに照合して4枚差し替えた（原宿の料理・デザート、六本木のドリンク、上野のモーニング）。内容・残り・Canva の誤りらしい所は `docs/STORE_CHECKLIST.md`。
 - 2026-12-23（yuga「メニューは日付が最新のもの使って」「たかちゃんに見せるように更新していいよ」）：上野のドリンクも Canva の最新版（10月7日）に差し替えた。**お店に見せているページ `warm-c/`（URL は同じ）を `demo/` と同じ内容にした**。組み立ての材料だった前の `warm-c/` は `base/` に移し、これからは `tools/share.py` を動かした時だけ `warm-c/` が変わる（`docs/BUILD.md` の5）。WordPress は変えていない。
+- 2026-12-23（yuga「全部おすすめ」）：WordPress に入れる一式（PR #153）の方針5つを決定（`docs/RELEASE_CHECKLIST.md` の1）。次は、このパソコンの中に練習用の WordPress を作って試す。公開中のサイトへの反映は、まだ OK をもらっていない。
