@@ -20,9 +20,10 @@
       var p=real.apply(this,arguments);
       if(/contact-forms(\/|%2F)\d+(\/|%2F)feedback(?!\/|%2F)/i.test(String(u&&u.url||u))&&o&&/post/i.test(o.method||'')){
         var me=++flight,of=live;if(of)of.seen=true;
-        /* 返事が届いたのに結果の知らせが無い（サーバーのエラー・読めない返事）か、通信が切れた */
+        /* 通信が切れた・サーバーのエラー・読めない返事。どれも Contact Form 7 は途中でやめて、結果を知らせない。
+           読める返事なら必ず結果の知らせ（wpcf7submit）が来るので、ここでは何もしない（時間では決めない） */
         var lost=function(){var w=form();if(me!==flight)return;if(w&&busy(w))w.wpcf7.status='init';if(of)of.fail()};
-        p.then(function(r){return r.clone().text()}).then(function(){setTimeout(lost,1000)},lost)}
+        p.then(function(r){return r.ok&&r.clone().text().then(function(t){try{return !!JSON.parse(t).status}catch(e){return false}})}).then(function(good){if(!good)lost()},lost)}
       return p};
     window.fetch.tk=1}
   window.tkSend=function(f,ok,bad,ng){

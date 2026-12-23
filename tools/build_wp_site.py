@@ -270,7 +270,7 @@ def main():
             s = re.sub(r"\{\{IMG:([\w.-]+)\}\}", lambda m: full.get(m.group(1), slash(o.media_base) + m.group(1)), f.read_text(encoding="utf-8")).replace("{{ASSETS}}", slash(o.assets_base)).replace("{{CF7}}", o.cf7); must("{{" not in s, f"{f.name} に印が残る")
             t = to / f.relative_to(out); t.parent.mkdir(parents=True, exist_ok=True); put(t, s)
         print("貼るだけの形：", to)
-        if any("date to be added on publication" in f.read_text(encoding="utf-8") for f in (to / "pages").rglob("*.html")): print("注意：プライバシーポリシーの制定日が、まだ仮の文のまま（公開の前に tools/privacy_content.json を直して作り直す）")
+        if any(re.search("公開する日を入れ|date to be added on publication", re.sub(r"<[^>]+>", "", f.read_text(encoding="utf-8"))) for f in (to / "pages").glob("*/privacy.html")): print("注意：プライバシーポリシーの制定日が、まだ仮の文のまま（公開の前に tools/privacy_content.json を直して作り直す）")
 
 def css_wp_free(s):
     """assets/wp/wp.css は、強さを自分で書いてあるので、余白だけ取る"""
