@@ -582,6 +582,15 @@
   var d=document;
   /* プライバシーポリシーの目次：PC では開いておく（スマホは閉じた形から） */
   var toc=d.querySelector('.pv-toc');if(toc&&window.matchMedia){var mq=matchMedia('(min-width:1101px)'),set=function(){toc.open=mq.matches};set();mq.addEventListener?mq.addEventListener('change',set):mq.addListener(set)}
+  /* トップ（指で触る画面）：最初の画面の高さを開いた時の高さで止める（使うのは site.css の --fv-h）。測り直すのは、画面を回すなどで幅が変わった時だけ
+     （幅は拡大しても変わらない clientWidth で見る） */
+  var hero=d.body.getAttribute('data-page')==='index'&&d.querySelector('.hero');
+  if(hero&&window.matchMedia&&matchMedia('(hover:none) and (pointer:coarse)').matches){
+    var r=d.documentElement,w=r.clientWidth,wait=0,
+        hold=function(){wait=0;r.style.setProperty('--fv-h',hero.getBoundingClientRect().height+'px')};
+    hold();
+    addEventListener('resize',function(){if(r.clientWidth===w&&!wait)return;w=r.clientWidth;r.style.removeProperty('--fv-h');clearTimeout(wait);wait=setTimeout(hold,300)});
+  }
   /* お問い合わせ：エラーの文と入力欄を、読み上げでつなぐ */
   var f=d.querySelector('form.cf7.wc3');
   if(f&&window.MutationObserver){var n=0,base=function(l){return l&&l.querySelector('select,textarea,input')};
