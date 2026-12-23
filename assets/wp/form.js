@@ -1,0 +1,57 @@
+/* お問い合わせの送信（WordPress 用。デモには使わない）。
+   画面に出ている3段階のフォームの内容を、隠してある Contact Form 7 のフォームに写して送り、結果を画面に戻す。
+   tkSend(画面のフォーム, 送れた時, 入力に問題があった時([{field,message}]), 送れなかった時)
+   決まり：
+   - 隠したフォームに中身を入れておくのは、結果を待っている間だけ。終わったら空にする。あきらめた回が遅れて動き出しても、
+     空のまま送られて Contact Form 7 に断られるので、同じ問い合わせが2通届いたり、直す前の中身が届いたりしない
+   - 結果を待っている間は「入力画面に戻る」も止める（送った中身と画面の中身が食い違わないように）
+   - 返事が遅いだけの時は待ち続ける。通信そのものを見張り、切れた時・サーバーのエラーの時だけ知らせる
+     （Contact Form 7 はこの2つを画面に知らせず「送信中」のまま止まり、次の送信も受け付けなくなる）
+   - reCAPTCHA の印が取れない時の判断は Contact Form 7 に任せる。断られたら、入力を残したまま知らせる */
+(function(){
+  var d=document,live=null,flight=0;
+  function form(){return d.querySelector('.tk-cf7 form.wpcf7-form')}
+  function busy(w){return !!(w.wpcf7&&w.wpcf7.status==='submitting')}
+  function field(w,n){return w.querySelector('[name="'+n+'"]')}
+  /* 送信の通信だけを見張る。Contact Form 7 は同時に1つしか送らないので、始まった時に待っている回のものと決まる */
+  function watch(){
+    if(window.fetch.tk)return;var real=window.fetch;
+    window.fetch=function(u,o){
+      var p=real.apply(this,arguments);
+      if(/contact-forms(\/|%2F)\d+(\/|%2F)feedback(?!\/|%2F)/i.test(String(u&&u.url||u))&&o&&/post/i.test(o.method||'')){
+        var me=++flight,of=live;if(of)of.seen=true;
+        /* 通信が切れた・サーバーのエラー・読めない返事。どれも Contact Form 7 は途中でやめて、結果を知らせない。
+           読める返事なら必ず結果の知らせ（wpcf7submit）が来るので、ここでは何もしない（時間では決めない） */
+        var lost=function(){var w=form();if(me!==flight)return;if(w&&busy(w))w.wpcf7.status='init';if(of)of.fail()};
+        p.then(function(r){return r.ok&&r.clone().text().then(function(t){try{return !!JSON.parse(t).status}catch(e){return false}})}).then(function(good){if(!good)lost()},lost)}
+      return p};
+    window.fetch.tk=1}
+  window.tkSend=function(f,ok,bad,ng){
+    var w=form(),back=d.querySelector('.wc3-back'),me={seen:false},over=false,sent=false,tm=[];
+    if(live||!w||!window.wpcf7||typeof window.wpcf7.submit!=='function'||!window.fetch)return ng();
+    var names=[].map.call(f.querySelectorAll('[data-f]'),function(i){return i.getAttribute('data-f')});
+    function empty(){names.forEach(function(n){var t=field(w,n);if(t){if(t.type==='checkbox')t.checked=false;else t.value=''}})}
+    function end(fn,a){if(over)return;over=true;live=null;tm.forEach(clearTimeout);d.removeEventListener('wpcf7submit',got);d.removeEventListener('wpcf7grecaptchaexecuted',ready);empty();if(back)back.disabled=false;fn(a)}
+    function got(e){if(!w.parentNode||!w.parentNode.contains(e.target))return;var r=e.detail&&e.detail.apiResponse||{},x=r.invalid_fields||[];
+      if(r.status==='mail_sent')end(ok);
+      else if(r.status==='validation_failed'&&x.length&&x.every(function(i){return names.indexOf(i.field)>=0}))end(bad,x);
+      else end(ng)}
+    function send(){if(sent||over||me.seen)return;sent=true;window.wpcf7.submit(w);
+      /* 通信が始まらないまま止まった時（reCAPTCHA が読めないなど） */
+      tm.push(setTimeout(function(){if(me.seen)return;if(busy(w))w.wpcf7.status='init';end(ng)},20000))}
+    function ready(){tm.push(setTimeout(send,0))}
+    function start(){
+      if(busy(w)){tm.push(setTimeout(start,200));return}   /* あきらめた回が、空のまま今ちょうど送られている：終わるのを待つ */
+      var miss=[].some.call(f.querySelectorAll('[data-f]'),function(i){var t=field(w,i.getAttribute('data-f'));if(!t)return true;
+        if(i.type==='checkbox'){t.checked=i.checked;return false}
+        var v=i.tagName==='SELECT'?i.options[i.selectedIndex].getAttribute('data-send'):i.value;t.value=v;
+        return t.tagName==='SELECT'&&t.value!==v});   /* 種類の選択肢が Contact Form 7 と違っていたら、送らずに知らせる */
+      if(miss)return end(ng);
+      d.addEventListener('wpcf7submit',got);live=me;
+      /* reCAPTCHA の印は2分で切れるので、送る直前に取り直す（取れない時も5秒で先へ） */
+      var cap=field(w,'_wpcf7_recaptcha_response');
+      if(cap){d.addEventListener('wpcf7grecaptchaexecuted',ready);tm.push(setTimeout(send,5000))}
+      w.dispatchEvent(new Event('change',{bubbles:true}));
+      if(!cap)send()}
+    me.fail=function(){end(ng)};if(back)back.disabled=true;watch();start()};
+})();

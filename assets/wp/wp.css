@@ -1,0 +1,39 @@
+/* WordPress に入れる時だけの指定（tools/build_wp_site.py が top.css・sub.css の先頭に付ける。デモには使わない）。
+   しくみ：下の「打ち消し」は ID 1つ分の強さ。サイトの指定は、組み立ての時に全部 ID 2つ分だけ強くするので、
+   テーマ（Hestia）・Elementor の指定 ＜ 打ち消し ＜ サイトの指定 の順になり、デモと同じ見た目になる。
+   「all:revert」は使わない：HTML に書いた言語（lang）・写真の幅と高さ・svg の線の指定まで消えて、書体や改行が変わってしまうため、1つずつ戻す */
+html:not(#_),body:not(#_),body:not(#_) .tsk-root,
+body:not(#_) .tsk-root :not(svg *),
+body:not(#_) .tsk-root :not(svg,svg *,img)::before,
+body:not(#_) .tsk-root :not(svg,svg *,img)::after{display:revert;position:revert;inset:revert;float:revert;clear:revert;box-sizing:revert;min-width:revert;min-height:revert;max-width:revert;max-height:revert;margin:revert;padding:revert;border:revert;border-radius:revert;border-collapse:revert;border-spacing:revert;outline:revert;outline-offset:revert;background:revert;box-shadow:revert;opacity:revert;visibility:revert;overflow:revert;clip:revert;clip-path:revert;mask:revert;z-index:revert;color:revert;font:revert;letter-spacing:revert;word-spacing:revert;text-align:revert;text-decoration:revert;text-transform:revert;text-indent:revert;text-shadow:revert;text-overflow:revert;text-wrap:revert;text-rendering:revert;white-space:revert;word-break:revert;overflow-wrap:revert;hyphens:revert;vertical-align:revert;line-height:revert;-webkit-font-smoothing:revert;-webkit-text-size-adjust:revert;-webkit-tap-highlight-color:revert;list-style:revert;content:revert;cursor:revert;pointer-events:revert;user-select:revert;touch-action:revert;appearance:revert;resize:revert;table-layout:revert;columns:revert;flex:revert;flex-flow:revert;order:revert;align-content:revert;align-items:revert;align-self:revert;justify-content:revert;justify-items:revert;justify-self:revert;gap:revert;grid:revert;grid-area:revert;object-fit:revert;object-position:revert;contain-intrinsic-size:revert;transform:revert;transition:revert;animation:revert;filter:revert;backdrop-filter:revert;will-change:revert;scroll-behavior:revert;scroll-margin:revert;scroll-padding:revert}
+html:not(#_),body:not(#_),body:not(#_) .tsk-root,
+body:not(#_) .tsk-root :not(svg,svg *,img),
+body:not(#_) .tsk-root :not(svg,svg *,img)::before,
+body:not(#_) .tsk-root :not(svg,svg *,img)::after{width:revert;height:revert;aspect-ratio:revert}
+
+/* hidden の印（1月1日の営業時間、店舗の切り替えなど）は、上の display の打ち消しで効かなくなるので戻す */
+body:not(#_) .tsk-root [hidden]{display:none}
+
+/* 外側に箱が増えても、短いページのフッターが画面の下まで届くように（デモでは body が同じ役目） */
+body:not(#_#_) .tsk-root{display:block;margin:0;padding:0}
+
+/* お問い合わせ：画面に出すのはデモと同じ3段階のフォーム。Contact Form 7 の本物は隠しておき、送る時だけ使う。
+   script が動かない時は、逆に Contact Form 7 のほうを見せる */
+html.js:not(#_#_) .tk-cf7{display:none!important}
+html:not(.js):not(#_#_) :is(.wc-steps,.wc3-body){display:none!important}
+html:not(#_#_) .tk-cf7 :is(label,input:not([type=checkbox],[type=submit]),select,textarea){display:block;width:100%;box-sizing:border-box;font:inherit}
+html:not(#_#_) .tk-cf7 :is(input:not([type=checkbox],[type=submit]),select,textarea){min-height:44px;margin:4px 0 16px;padding:8px 12px;border:1px solid #4a5567;background:#fdfaf4;color:#1c2b45}
+html:not(#_#_#_#_#_#_) .tk-cf7 [type=submit]{min-height:48px;padding:10px 32px;border:1px solid #1c2b45;border-radius:999px!important;background:#1c2b45;color:#fdfaf4;font:inherit;font-weight:700;cursor:pointer}
+html:not(#_#_) .tk-cf7 p{margin:0 0 16px}
+html:not(#_#_) .tk-cf7 form.init .wpcf7-response-output{display:none}
+/* 送れなかった時の知らせ：入力もれの知らせと同じ見た目に */
+html:not(#_#_#_) .wc3-confirm .wpcf7-response-output{margin:16px 0 0;padding:14px 18px;border:0;border-radius:0;background:rgba(176,58,46,.10);color:#8a2a20;font-size:15px;font-weight:500;line-height:1.6}
+/* サイトには「今の言語でないものを隠す」指定がある。Contact Form 7 の外側の箱には lang が付き、予備のフォームは日英を並べて出すので、ここでは隠さない */
+html:not(#_#_#_) .tk-cf7 .wpcf7[lang]{display:block!important}
+html:not(#_#_#_) .tk-cf7 span[lang]{display:inline!important}
+html:not(#_#_) .tk-cf7 .screen-reader-response{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html:not(#_#_) .tk-cf7 .hidden-fields-container{display:none}
+
+/* 新しいページには、サイト共通のポップアップと reCAPTCHA の印を出さない（今の公開中のページと同じ） */
+body:not(#_#_) :is(.pum,.pum-overlay){display:none!important}
+body:not(#_#_) .grecaptcha-badge{visibility:hidden!important}

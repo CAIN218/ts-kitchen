@@ -1,0 +1,23 @@
+{
+ "site": "https://glutenfree.co.jp",
+ "assets_base": "https://glutenfree.co.jp/wp-content/uploads/tsk/",
+ "media_base": null,
+ "replaced": {},
+ "paths": {
+  "ja": "/",
+  "en": "/en/",
+  "pages": {
+   "": "",
+   "menu": "menu/",
+   "products": "products/",
+   "about": "about/",
+   "consulting": "consulting/",
+   "media": "media/",
+   "news": "news/",
+   "news/harajuku-all-day-dining": "news/harajuku-all-day-dining/",
+   "news/harajuku-desserts": "news/harajuku-desserts/",
+   "privacy": "privacy/"
+  }
+ },
+ "cf7": null
+}
