@@ -110,6 +110,19 @@ function tsk_site_setup() {
 }
 add_action( 'wp', 'tsk_site_setup', PHP_INT_MAX );
 
+/** 移す。home_url() は Polylang が /ja/ などに書き換えることがある（自分へ戻って回り続ける）ので、設定の「サイトアドレス」をそのまま使う */
+function tsk_site_go( $path ) {
+	$to  = untrailingslashit( get_option( 'home' ) ) . $path;
+	$now = (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- 比べるだけ
+	if ( trim( $now, '/' ) === trim( (string) wp_parse_url( $to, PHP_URL_PATH ), '/' ) ) {
+		return;
+	}
+	header( 'Cache-Control: no-store' ); // 元に戻した時に、見る人の端末に転送が残らないように
+	if ( wp_safe_redirect( $to, 301 ) ) {
+		exit;
+	}
+}
+
 /** 古い日本語トップ（/ja/・/ja/home-ja/。Polylang を止めると /home-ja/）を / へ。トップページの本文が新しいものの時だけ */
 function tsk_site_old_address() {
 	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- 下の3つと比べるだけ
@@ -118,9 +131,7 @@ function tsk_site_old_address() {
 	}
 	$top = 'page' === get_option( 'show_on_front' ) ? get_post( (int) get_option( 'page_on_front' ) ) : null;
 	if ( $top && 'publish' === $top->post_status && false !== strpos( $top->post_content, '<!-- tsk:page=ja/home -->' ) ) {
-		header( 'Cache-Control: no-cache' ); // 元に戻した時に、見る人の端末に転送が残らないように
-		wp_safe_redirect( home_url( '/' ), 301 );
-		exit;
+		tsk_site_go( '/' );
 	}
 }
 add_action( 'template_redirect', 'tsk_site_old_address', 0 );
@@ -134,9 +145,7 @@ function tsk_site_old_english() {
 	$path = 'ja/home' === $page['id'] ? 'en' : 'en/' . substr( $page['id'], 3 );
 	$to   = get_page_by_path( $path );
 	if ( $to && 'publish' === $to->post_status && false !== strpos( $to->post_content, '<!-- tsk:page=en/' ) ) {
-		header( 'Cache-Control: no-cache' );
-		wp_safe_redirect( home_url( '/' . $path . '/' ), 301 );
-		exit;
+		tsk_site_go( '/' . $path . '/' );
 	}
 }
 add_action( 'template_redirect', 'tsk_site_old_english', 0 );
