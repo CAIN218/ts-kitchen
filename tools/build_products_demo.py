@@ -301,7 +301,7 @@ def main():
         p.write_text(p.read_text(encoding="utf-8").replace("Iino Co., Ltd.", "Iino Corporation"), encoding="utf-8")
     for p in ja_pages():
         p.write_text(phrase.add(p.read_text(encoding="utf-8")), encoding="utf-8")
-    import top_new  # トップの新しい案（new.html。デモだけ）
+    import top_new  # トップの完成候補（demo.html。デモだけ）
     top_new.main()
 
 if __name__ == "__main__": main()
