@@ -1,4 +1,4 @@
-"""トップの新しい案（base/new.html・base/en/new.html）を、できあがったトップページから作る。デモだけ。
+"""トップの完成候補（base/demo.html・base/en/demo.html）を、できあがったトップページから作る。デモだけ。
 2026-12-22 yuga：横に流れるスライドに店舗と料理の写真を混ぜ、店舗には店名を写真になじむ文字で入れる。
 「お店で買える商品」はかごの写真1枚にし、PC では公式SNSと同じ帯に並べる。
 いつものURL（warm-c/）はお店に見せている間は変えない。yuga の OK が出たら、apply() を index.html に当てる"""
@@ -109,7 +109,7 @@ def improve(x, lang, up, names):
     return x.replace('aria-label="受賞・認証"', f'aria-label="{T("受賞・認証", "Awards and certification")}"', 1)
 
 def pages(lang):
-    """今のトップ（index.html）から、案（new）と改善版（demo）の中身を作る。公開用にまとめる前のもの"""
+    """今のトップ（index.html）から、改善版（demo）の中身を作る。公開用にまとめる前のもの"""
     import phrase
     d, up = (C, '../') if lang == 'ja' else (C / 'en', '../../')
     src = (d / 'index.html').read_text(encoding='utf-8')
@@ -117,14 +117,13 @@ def pages(lang):
     names = re.findall(r'<li><a href="products/#\w+">.*?<span lang="\w+">(.*?)</span></a></li>', re.search(r'<ul class="shop-list">.*?</ul>', src, re.S).group(0))
     assert len(names) == 4
     demo = improve(phrase.strip(new) if lang == 'ja' else new, lang, up, [phrase.strip(k) for k in names])
-    return new, phrase.add(demo) if lang == 'ja' else demo
+    return phrase.add(demo) if lang == 'ja' else demo
 
 def main():
     for lang, d in (('ja', C), ('en', C / 'en')):
-        for file, x in zip(('new.html', 'demo.html'), pages(lang)):
-            x, c = re.subn(r'(<a href=")(en/|\.\./)("[^>]*hreflang=)', lambda m: m.group(1) + m.group(2) + file + m.group(3), x)
-            assert c >= 1, 'lang link'
-            (d / file).write_text(x, encoding='utf-8')
-    # 公開用（まとめた CSS・JS、小さい画像）にするのは改善版だけ。new.html と index.html は開発用のまま
+        x, c = re.subn(r'(<a href=")(en/|\.\./)("[^>]*hreflang=)', r'\1\2demo.html\3', pages(lang))
+        assert c >= 1, 'lang link'
+        (d / 'demo.html').write_text(x, encoding='utf-8')
+    # 公開用（まとめた CSS・JS、小さい画像）にするのは改善版だけ。index.html は開発用のまま
     import build_public
     build_public.build([(C / 'demo.html', '../'), (C / 'en' / 'demo.html', '../../')])

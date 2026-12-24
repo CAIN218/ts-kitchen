@@ -259,7 +259,7 @@ def main():
         base, out, root = (C, D, "../") if lang == "ja" else (C / "en", D / "en", "../../")
         for page in [""] + PAGES:
             depth = page.count("/") + 1 if page else 0; up = "../" * depth
-            x = common((top_new.pages(lang)[1] if not page else (base / page / "index.html").read_text(encoding="utf-8")), lang, page, up)
+            x = common((top_new.pages(lang) if not page else (base / page / "index.html").read_text(encoding="utf-8")), lang, page, up)
             if page == "menu": x = menu_page(x, lang, up)
             elif page.startswith("news"): x = news_page(x, lang)
             elif page == "privacy": x = privacy_page(x, lang)

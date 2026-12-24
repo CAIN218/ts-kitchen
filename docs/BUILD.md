@@ -65,5 +65,5 @@
 ## 5. お店に見せているページ（warm-c/。2026-12-23）
 公開の場所は https://cain218.github.io/ts-kitchen/warm-c/ （前と同じ）。`demo/` と同じ内容の写し。
 - **yuga の OK が出た時だけ** `python3 tools/share.py` を1回動かし、`warm-c/` と `assets/pub-share/` をいっしょにコミットする。動かすまでは、`demo/` を作り直しても変わらない。
-- 前に見せていた `demo.html`・`new.html` は、トップへ移るだけのページにしてある。
+- `warm-c/` の `demo.html`・`new.html`（前に見せていたリンク）は、トップへ移るだけのページにしてある。古い案の `base/new.html` は使わなくなったので 2026-12-24 に消した。
 - 前の `warm-c/`（組み立ての材料）は `base/` に移した。
