@@ -9,6 +9,7 @@ JA = {
     "": _AWARD + _OPEN + [
         ("他のアレルギーにも</span></b>", "その他の食物アレルギーについて</span></b>"),
         ("ご予約は5日前まで", "ご注文は5日前まで"),
+        ("グルテンフリーが基本、他のアレルギーにも対応", "すべてグルテンフリーベース"), ("ベジタリアン・ヴィーガンもご相談ください", "ヴィーガン、ベジタリアンやその他アレルギーにも可能な限り対応します"),   # 7（2026-12-24 yuga の文）
         (">ご相談</span></a>", ">ケータリングのご相談</span></a>"),
         ("無料相談を予約", "無料相談を申し込む"),
     ],
@@ -41,6 +42,7 @@ EN = {
         ("（L.O. ", " (last order "), ("）</td>", ")</td>"),
         ("Other allergies</span></b>", "Other food allergies</span></b>"),
         (">Ask us</span></a>", ">Ask about catering</span></a>"),
+        ("Gluten-free at its core, with other allergies accommodated", "All our catering starts from a gluten-free base"), ("Vegetarian and vegan options available", "We accommodate vegan and vegetarian diets and other allergies as far as possible"),   # 7
         ("businesses who would", "businesses that would"),
         ("Available at Our Restaurants", "Available at our restaurants"), ("Follow Us", "Follow us"), ("View All", "View all"),
     ],
