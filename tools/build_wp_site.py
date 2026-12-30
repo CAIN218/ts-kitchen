@@ -6,7 +6,7 @@
 
 wp-site/pages/<言語>/*.html  固定ページの本文に貼る（<!-- wp:html --> で包んである）
 wp-site/snippet/tsk-site.php WPCode の PHP スニペット。印（tsk:page=…）のあるページにだけ、<html> の印・head・読み込みを入れる
-wp-site/tsk/                 CSS・JS・フォント。フォルダごとサーバーに置く
+wp-site/tsk/                 CSS・JS・フォント。tools/build_wp_plugin.py で zip にして入れる
 wp-site/media/               メディアに入れる写真（tsk-v2-…）
 """
 import argparse, html, json, posixpath, re, shutil
@@ -233,7 +233,7 @@ def main():
     must(all(u.startswith("https://") for u in NEW.values()), "replaced には https:// からのアドレスを書く")
     for u in filter(None, (o.media_base, o.assets_base, *NEW.values())): must(re.fullmatch(r"(?:https://[\w.-]+/|/)?[\w./-]+", u), f"アドレスの形：{u}")
     must(not o.out or (o.cf7 and not re.search(r'id="(394|8a2859b)"', o.cf7) and re.fullmatch(r'\[contact-form-7 id="\w+" title="[^"\[\]\\]*"\]', o.cf7)), "新しく作ったフォームのショートコードを、wp_site.json の cf7 か --cf7 に入れる（今のフォーム 394 は使わない）")
-    out = R / "wp-site"; must(bool(o.out) == bool(o.media_base), "--media-base と --out は一緒に使う"); shutil.rmtree(out, ignore_errors=True)
+    out = R / "wp-site"; must(not o.out or o.media_base, "--out には写真のアドレスが要る（--media-base か wp_site.json の media_base）"); shutil.rmtree(out, ignore_errors=True)
     T = out / "tsk"; [(out / d).mkdir(parents=True) for d in ("pages/ja", "pages/en", "snippet", "tsk/fonts", "tsk/fonts-all", "tsk/img", "media")]
     put = lambda f, s: f.write_text(s, encoding="utf-8", newline="\n")
     # CSS・JS・フォント
