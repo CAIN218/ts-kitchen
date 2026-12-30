@@ -12,7 +12,7 @@ node tools/wp_check.js                        # 手元の「WordPress に似せ�
 | できるもの | 中身 | 入れる場所 |
 |---|---|---|
 | `wp-site/media/` | 写真74枚（`tsk-v2-…`。前に入れた `tsk-…` と名前が重ならないように） | メディア |
-| `wp-site/tsk/` | CSS 2つ・JS 2つ・フォント・アイコン | ファイルを置くだけのプラグイン `tsk-assets`（`python tools/build_wp_plugin.py` → `wp-site/tsk-assets.zip`）。**止める・消すと新しいサイトの見た目が崩れる** |
+| `wp-site/tsk/` | CSS 2つ・JS 2つ・フォント・アイコン | ファイルを置くだけのプラグイン `tsk-assets`（`python tools/build_wp_plugin.py` → `wp-site/tsk-assets.zip`）。**消すと新しいサイトの見た目が崩れる**（止めただけならファイルは残る）。中身を変えて入れ直す時は `build_wp_plugin.py` の `Version` を上げる |
 | `wp-site/snippet/tsk-site.php` | `<html>` の印、title、head、読み込み | WPCode の PHP スニペット |
 | `wp-site/snippet/cf7-form.txt` | フォームのひな形（文は `demo/` から写す） | Contact Form 7 に**新しく作るフォーム**（今の 394 は変えない） |
 | `wp-site/pages/ja/`・`en/` | 本文（`<!-- wp:html -->` で包んである） | 固定ページ（テンプレートは Elementor Canvas） |
@@ -37,7 +37,7 @@ python tools/build_wp_site.py --out .shots/wp-final
 1. UpdraftPlus でバックアップ
 2. 写真をメディアへ。2560px より大きい画像は WordPress が `-scaled` を作るが、使うのは元の名前のほう（道具はそのアドレスを書く）。名前の後ろに `-1` が付いたものが無いか見る
 3. **今のフォーム 394 を複製して、新しいフォームを作る**（394 を直すと、今のお問い合わせページがすぐ変わってしまう）。ひな形を入れ替え、メールの設定をする。**件名の欄は必須ではないので、メールの件名は `[your-subject]` だけにしない**（空のことがある。例：`お問い合わせ：[tk-type] [your-subject]`）
-4. 「貼るだけの形」を作る → `tools/build_wp_plugin.py` で zip を作り、「プラグインを追加」→「プラグインのアップロード」で入れて有効に → スニペットを入れて有効に（種類は「PHP Snippet」、場所は「Run Everywhere」のまま。最初の `<?php` は WPCode が自動で外す）
+4. 「貼るだけの形」を作る → `tools/build_wp_plugin.py` で zip を作り、「プラグインを追加」→「プラグインのアップロード」で入れて有効に → **ここで yuga の OK を別にもらってから**、スニペットを入れて有効に（種類は「PHP Snippet」、場所は「Run Everywhere」のまま。最初の `<?php` は WPCode が自動で外す）
 5. ページを**下書き**で入れる。ブロックエディターの「コードエディター」に丸ごと貼り、保存する。**保存のあと、もう一度コードエディターの中身を取り出して、元のファイルと同じか比べる**（管理者でない人が保存すると、フォームや svg が消えることがある）
    **公開中の5ページにあたる下書きは、別の名前（`tsk-check-…`）で入れる。** WordPress はアドレスからページを探す時に下書きかどうかを見ないので、同じ名前だと公開中のページと取り違えるおそれがある
 6. プレビューで確かめる（印は本文を見て決めるので、下書きでも同じ見た目になる）
