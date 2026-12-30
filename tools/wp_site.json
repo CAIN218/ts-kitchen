@@ -1,7 +1,7 @@
 {
  "site": "https://glutenfree.co.jp",
- "assets_base": "https://glutenfree.co.jp/wp-content/uploads/tsk/",
- "media_base": null,
+ "assets_base": "https://glutenfree.co.jp/wp-content/plugins/tsk-assets/",
+ "media_base": "https://glutenfree.co.jp/wp-content/uploads/2026/12/",
  "replaced": {},
  "paths": {
   "ja": "/",
@@ -19,5 +19,5 @@
    "privacy": "privacy/"
   }
  },
- "cf7": null
+ "cf7": "[contact-form-7 id=\"fdf6467\" title=\"お問い合わせ（新サイト）\"]"
 }
