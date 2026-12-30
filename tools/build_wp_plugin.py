@@ -16,7 +16,7 @@ PHP = """<?php
 need = [T / n for n in ("top.css", "top.js", "sub.css", "sub.js", "fonts-rest.css")]
 if any(not f.is_file() or not f.stat().st_size for f in need): raise SystemExit("CSS・JS が足りない。先に tools/build_wp_site.py")
 files = sorted(f for f in T.rglob("*") if f.is_file())
-if len(files) < 100 or any(f.suffix not in {".css", ".js", ".woff2", ".webp", ".jpg", ".png", ".svg", ".txt"} for f in files): raise SystemExit("入れてよいファイルか確かめる： " + str({f.suffix for f in files}))
+if len(files) < 100 or any(not f.stat().st_size or f.suffix not in {".css", ".js", ".woff2", ".webp", ".jpg", ".png", ".svg", ".txt"} for f in files): raise SystemExit("入れてよいファイルか、空でないか確かめる： " + str({f.suffix for f in files}))
 with zipfile.ZipFile(O, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("tsk-assets/tsk-assets.php", PHP)
     for f in files: z.write(f, "tsk-assets/" + f.relative_to(T).as_posix())
