@@ -93,7 +93,7 @@ def js_wp(j, kind):
     one(z, "body.appendChild(dn);step(3);dn.querySelector('h2').focus({preventScroll:true})},"
         "function(fs){c.remove();step(1);clear();var bad=[];fs.forEach(function(x){var el=f.querySelector('[data-f=\"'+x.field+'\"]');tip(el,{msg});bad.push(el)});bad[0].focus()},".replace("{msg}", msg) +
         "function(){b.disabled=false;b.classList.remove('sending');b.textContent=L('送信する','Send');var o=c.querySelector('.wpcf7-response-output');if(o)o.remove();"
-        "o=d.createElement('div');o.className='wpcf7-response-output ng';o.setAttribute('role','alert');o.textContent=L('メッセージの送信に失敗しました。後でまたお試しください。','There was an error trying to send your message. Please try again later.');b.parentNode.appendChild(o);b.focus()})})")
+        "o=d.createElement('div');o.className='wpcf7-response-output ng';o.setAttribute('role','alert');o.textContent=L('送信できませんでした。あとでお試しください。それでも送信できなかった場合はお手数ですが、61@glutenfree.co.jp へ直接メールでご連絡ください。','Your message could not be sent. Please try again later. If it still cannot be sent, please email us directly at 61@glutenfree.co.jp.');b.parentNode.appendChild(o);b.focus()})})")
     j, n = re.subn(r"\+'</p><p class=\"wc3-demo\">'\+L\('[^']*','[^']*'\)\+'</p>'", "+'</p>'", j); must(n == 1, "デモの文")
     one("d=document,f=d.querySelector('form.cf7.wc3');if(!f)return;", "d=document,f=d.querySelector('form.cf7.wc3');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault()});")
     if sub_only:   # ?cat= と ?page= は WordPress が別の意味で使う（カテゴリ・ページ分割）ので、名前を変える
