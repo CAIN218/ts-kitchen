@@ -150,13 +150,20 @@ function tsk_site_old_english() {
 }
 add_action( 'template_redirect', 'tsk_site_old_english', 0 );
 
-/** テーマ・Elementor・ほかのプラグインの CSS と JS を外す。残すのは、ログイン中の管理バーと、お問い合わせのページのフォーム・reCAPTCHA だけ */
+/** Turnstile は、隠してあるフォームの中では自動で出さない。送る時に form.js が確認画面のほうに出す */
+function tsk_site_turnstile( $html ) {
+	$page = tsk_site_page();
+	return $page && preg_match( '~/media$~', $page['id'] ) ? preg_replace( '~(<div class="[^"]*)\bcf-turnstile\b~', '$1', $html ) : $html;
+}
+add_filter( 'wpcf7_form_elements', 'tsk_site_turnstile', 20 );
+
+/** テーマ・Elementor・ほかのプラグインの CSS と JS を外す。残すのは、ログイン中の管理バーと、お問い合わせのページのフォーム・reCAPTCHA・Turnstile だけ */
 function tsk_site_dequeue() {
 	$page = tsk_site_page();
 	$form = $page && preg_match( '~/media$~', $page['id'] );
 	foreach ( array( wp_styles(), wp_scripts() ) as $list ) {
 		foreach ( (array) $list->queue as $handle ) {
-			$keep = 'admin-bar' === $handle || ( $form && $list instanceof WP_Scripts && preg_match( '~^(contact-form-7|google-recaptcha|wpcf7-)~', $handle ) );
+			$keep = 'admin-bar' === $handle || ( $form && $list instanceof WP_Scripts && preg_match( '~^(contact-form-7|google-recaptcha|cloudflare-turnstile|wpcf7-)~', $handle ) );
 			if ( ! $keep ) {
 				$list->dequeue( $handle );
 			}
