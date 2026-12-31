@@ -567,14 +567,14 @@ for name in PAGES:
                         g_old, g_new = '<span lang="en">I agree to the GDPR terms</span>', '<span lang="en">I have read the <a class="pv-link" href="../privacy/" target="_blank" rel="noopener">Privacy Policy<span class="vh"> (opens in a new tab)</span></a> and agree that what I write, including anything about allergies or health, will be used to reply to me</span>'
                     assert g_old in x, 'media: gdpr'
                     x = x.replace(g_old, g_new, 1)
-                    # 健康のことは必要な時だけ書いてもらう一文と、reCAPTCHA の表示（マークを隠す時に Google が求める文）
+                    # 健康のことは必要な時だけ書いてもらう一文と、Turnstile の表示（2026-12-31 に reCAPTCHA から変更）
                     T_ = lambda a, b: a if lang == 'ja' else b
                     x, n = re.subn(r'(<textarea rows="6" required)(></textarea></label></p>)', lambda m: m.group(1) + ' aria-describedby="msg-note"' + m.group(2)
                                    + f'\n    <p class="f-note" id="msg-note"><span lang="{lang}">' + T_('アレルギーや病気のことは、ご相談に必要な場合だけお書きください。', 'Please mention allergies or medical conditions only if we need to know for your inquiry.') + '</span></p>', x, count=1)
                     assert n == 1, 'media: health note'
                     x, n = re.subn(r'(<button type="button" class="btn wc3-next">.*?</button></p>)', lambda m: m.group(1)
-                                   + f'\n    <p class="f-note"><span lang="{lang}">' + T_('このサイトは reCAPTCHA で保護されています。', 'This site is protected by reCAPTCHA.') + '</span></p>', x, count=1, flags=re.S)
-                    assert n == 1, 'media: recaptcha note'
+                                   + f'\n    <p class="f-note"><span lang="{lang}">' + T_('このサイトは Cloudflare Turnstile で保護されています。', 'This site is protected by Cloudflare Turnstile.') + '</span></p>', x, count=1, flags=re.S)
+                    assert n == 1, 'media: turnstile note'
                 if look == 'c' and name == 'index':
                     # 9回目：FV の文字（H1〜注記）を .fv8-panel で包む。試し案 ?fv=8 で「下からふわっと出る板」にするため。写真1枚の案（fv=7）では display:contents で今まで通り
                     x = re.sub(r'(<div class="hero-in">.*?</p>\n)(\s*<p lang="(?:ja|en)" class="hero-sub">.*?<div class="sub">.*?</div>)', lambda m: m.group(1) + '<div class="fv8-panel">' + m.group(2) + '</div>', x, count=1, flags=re.S)

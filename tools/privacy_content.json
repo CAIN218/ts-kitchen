@@ -41,7 +41,7 @@
     [
      "情報の一部は、アメリカ合衆国など日本の外で扱われることがあります。",
      "- Google アナリティクス（Google）：サイトの利用状況を知るため。Cookie を使い、見たページや端末の種類などを送ります。お名前やメールアドレス、お問い合わせの内容は送りません。EU・EEA、英国、スイスからご覧の場合は、使わないようにしています（端末の時間帯の設定で判断します）。止めたい方は、[Google のオプトアウト アドオン](https://tools.google.com/dlpage/gaoptout?hl=ja)をご利用ください。[Google によるデータの使い方](https://policies.google.com/technologies/partner-sites?hl=ja)",
-     "- reCAPTCHA（Google）：お問い合わせフォームを、自動の迷惑送信から守るため。Cookie を使い、端末の情報や操作のしかたを送ります。",
+     "- Turnstile（Cloudflare）：お問い合わせフォームを、自動の迷惑送信から守るため。IPアドレスや、端末・ブラウザの情報を送ります。",
      "- TableCheck（株式会社TableCheck）：ご予約の受付のため。入力された情報は、TableCheck と当社らの両方で扱います。[TableCheck のプライバシーポリシー](https://www.tablecheck.com/ja/policy/privacy)",
      "- ロリポップ！（GMOペパボ株式会社）：サイトとメールのサーバー。",
      "Instagram、YouTube、Google マップへはリンクだけを置いています。開くまで、情報は送られません。"
@@ -131,7 +131,7 @@
     [
      "Some information may be handled outside Japan, including in the United States.",
      "- Google Analytics (Google): to understand how the site is used. It uses cookies and sends information such as the pages you view and your type of device. It does not send your name, email address or the contents of your inquiry. For visitors from the EU, EEA, UK and Switzerland, we aim not to use it (we judge this by your device’s time zone setting). To opt out, please use [Google’s opt-out add-on](https://tools.google.com/dlpage/gaoptout?hl=en). [How Google uses data](https://policies.google.com/technologies/partner-sites?hl=en)",
-     "- reCAPTCHA (Google): to protect the inquiry form from automated spam. It uses cookies and sends information about your device and how you use the form.",
+     "- Turnstile (Cloudflare): to protect the inquiry form from automated spam. It sends your IP address and information about your device and browser.",
      "- TableCheck (TableCheck Inc.): to accept reservations. The information you enter is handled by both TableCheck and us. [TableCheck Privacy Policy](https://www.tablecheck.com/en/policy/privacy)",
      "- Lolipop! (GMO Pepabo, Inc.): servers for the site and email.",
      "We only link to Instagram, YouTube and Google Maps. No information is sent to them until you open those links."

@@ -144,7 +144,7 @@ def cf7_form():
             out.append(f'<span lang="{l}">' + re.sub(r'href="([^"]*)"', lambda h: f'href="{posixpath.join(CONF["site"] + "/", link(h.group(1), l, "media")) if "://" not in h.group(1) else h.group(1)}"', re.sub(r"<wbr[^>]*>", "", m.group(1))) + "</span>")
         t = "<br>".join(out); must(not re.search(r"[\[\]{}]", t), "ひな形で意味を持つ記号"); return t
     t = (W / "cf7-form.txt").read_text(encoding="utf-8")
-    for k, v in {"KINDS": " ".join(f'"{x}"' for x in kinds().values()), "NOTE": pick(r'id="msg-note"><span[^>]*>(.*?)</span></p>'), "AGREE": pick(r'<p class="chk"><label><input type="checkbox"> <span[^>]*>(.*?)</span></label>'), "CAPTCHA": pick(r'<p class="f-note"><span[^>]*>([^<]*(?:<wbr[^>]*>[^<]*)*reCAPTCHA.*?)</span></p>')}.items(): t = t.replace("{{" + k + "}}", v)
+    for k, v in {"KINDS": " ".join(f'"{x}"' for x in kinds().values()), "NOTE": pick(r'id="msg-note"><span[^>]*>(.*?)</span></p>'), "AGREE": pick(r'<p class="chk"><label><input type="checkbox"> <span[^>]*>(.*?)</span></label>'), "CAPTCHA": pick(r'<p class="f-note"><span[^>]*>([^<]*(?:<wbr[^>]*>[^<]*)*Cloudflare Turnstile.*?)</span></p>')}.items(): t = t.replace("{{" + k + "}}", v)
     must("{{" not in t, "ひな形に印が残る"); return t
 
 def contact(b):
