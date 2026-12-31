@@ -8,7 +8,7 @@ PHP = """<?php
 /**
  * Plugin Name: 【消さないでください】新しいサイトのデザイン用ファイル
  * Description: 新しいサイトの見た目に使うファイル（CSS・JS・文字の形）を置いてあるだけのプラグインです。動くプログラムは入っていません。停止・削除すると、サイトの見た目が崩れます。
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: Gluten Free T's Kitchen
  * Update URI: false
  */

@@ -29,7 +29,7 @@ html:not(#_#_) .tk-cf7 form.init .wpcf7-response-output{display:none}
 /* 送れなかった時の知らせ：入力もれの知らせと同じ見た目に */
 html:not(#_#_#_) .wc3-confirm .wpcf7-response-output{margin:16px 0 0;padding:14px 18px;border:0;border-radius:0;background:rgba(176,58,46,.10);color:#8a2a20;font-size:15px;font-weight:500;line-height:1.6}
 /* Turnstile：疑わしい時だけ出る確認。ふだんは場所を取らない */
-html:not(#_#_#_) .wc3-confirm .tk-human>p{margin:0;outline:0}
+html:not(#_#_#_) .wc3-confirm .tk-human>p{margin:0;outline:0!important}
 html:not(#_#_#_) .wc3-confirm .tk-human.on{margin:24px 0 0}
 html:not(#_#_#_) .wc3-confirm .tk-human.on>p{margin:0 0 12px;font-size:15px;font-weight:500;line-height:1.6;color:#1c2b45}
 /* サイトには「今の言語でないものを隠す」指定がある。Contact Form 7 の外側の箱には lang が付き、予備のフォームは日英を並べて出すので、ここでは隠さない */
