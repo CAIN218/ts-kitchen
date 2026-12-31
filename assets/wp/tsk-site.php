@@ -152,7 +152,8 @@ add_action( 'template_redirect', 'tsk_site_old_english', 0 );
 
 /** Turnstile は、隠してあるフォームの中では自動で出さない。送る時に form.js が確認画面のほうに出す */
 function tsk_site_turnstile( $html ) {
-	return tsk_site_page() ? str_replace( 'wpcf7-turnstile cf-turnstile', 'wpcf7-turnstile', $html ) : $html;
+	$page = tsk_site_page();
+	return $page && preg_match( '~/media$~', $page['id'] ) ? preg_replace( '~(<div class="[^"]*)\bcf-turnstile\b~', '$1', $html ) : $html;
 }
 add_filter( 'wpcf7_form_elements', 'tsk_site_turnstile', 20 );
 
